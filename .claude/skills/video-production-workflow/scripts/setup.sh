@@ -2,7 +2,7 @@
 # One-time setup for a machine: Python tools, the animation compositor and the cutout model. All free. Safe to run again.
 #   bash scripts/setup.sh            everything needed for a film
 #   bash scripts/setup.sh --rank     also the model that ranks sounds by how they sound (about 750 MB)
-#   bash scripts/setup.sh --3d       also Blender as a Python module, for 3D props (about 400 MB)
+#   bash scripts/setup.sh --3d       also Blender as a Python module, for 3D props (about 1 GB)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; export VIDEO_HOME="${VIDEO_HOME:-$HOME/.cache/video-studio}"; mkdir -p "$VIDEO_HOME/models"
 [ -x "$VIDEO_HOME/venv/bin/python" ] || python3 -m venv "$VIDEO_HOME/venv"

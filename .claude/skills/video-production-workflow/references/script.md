@@ -9,6 +9,7 @@ Three things go to the user together, and then the work waits for approval. The 
 4. Delivery instructions
 5. Suno prompt
 6. What to send
+7. Revisions
 
 ## 1. Length
 
@@ -28,6 +29,8 @@ Put only the spoken words in `script.txt`, one phrase per line, then run:
 python scripts/voice.py plan projects/<slug>/script.txt --seconds 60
 ```
 
+Add `--times` to see when each line starts, for the direction table and the Suno structure. Aim for the middle of the range it prints. A minute holds about 12 to 16 short lines and as many facts, so choose the facts before you write instead of trimming a long draft.
+
 A calm or dramatic voice needs fewer words. Set `--wpm` to match the pace you ask for.
 
 ## 2. Writing the script
@@ -40,12 +43,13 @@ A calm or dramatic voice needs fewer words. Set `--wpm` to match the pace you as
 | Turn | 20% | What went wrong, or surprised everyone |
 | Proof | 15% | A number, a document, a consequence |
 | Meaning | 15% | What it says about people |
-| Callback | 5 to 10% | The opening image again, now understood differently |
+| Callback | 5 to 10% | The opening image again, now understood differently. Often the last line |
 | Call to action | last 2 to 3 s, optional | Built from the same visual world |
 
 This is a shape, not a form to fill in. A film over 3 minutes repeats object, turn and proof in chapters. Each chapter opens a new question before the last one is fully closed.
 
 - Try at least three hooks and keep the one that is most surprising and still exactly true. Patterns: *Everyone knows X. Almost no one knows Y.* / *What if [a feeling] could become [a thing]?* / *Most [things] come from A. This one came from B.*
+- **End late.** Resolve the tension as close to the last word as possible. The usual weak ending answers the question and then explains it for two more lines. Meaning can come before the final beat, or be left to the viewer.
 - Write for the ear: short sentences, one idea in each, everyday words, no brackets, no lists. Read it aloud in your head and cut every word that is not missed.
 - Prefer nouns that can be cut out and verbs that can be animated. Write the picture beside each line. If a line has no picture, rewrite it.
 - Mark one word per line that carries the emphasis. It will get the accent colour and the big move.
@@ -54,7 +58,7 @@ This is a shape, not a form to fill in. A film over 3 minutes repeats object, tu
 
 ## 3. Accuracy pass
 
-Go through the finished script line by line and write the fact number from `research.md` next to each claim. A line without a number is opinion, or it is cut. Shortening often breaks facts ("the first computer" for "one of the first computers"), so check the final wording and not the draft. Also check what a listener would *conclude* from a line, because a true sentence can still mislead.
+Go through the finished script line by line and write the fact number from `research.md` next to each claim. A line without a number is opinion, or it is cut. Shortening often breaks facts ("the first computer" for "one of the first computers"), so check the final wording and not the draft. Also check what a listener would *conclude* from a line, because a true sentence can still mislead. Figures of speech count too: "the thread held" is fine when the ledger shows what held and why, and wrong when it only sounds good. Note such lines in the ledger under "Wording to be careful with".
 
 ## 4. Delivery instructions
 
@@ -68,7 +72,7 @@ General directions such as "engaging and dynamic" help nobody. Say what to do on
 | **Pacing** | Words a minute overall, which lines are slower or faster, and the target length |
 | **Emphasis** | The one word per line to lean on, and how: slower, lower, quieter or louder |
 | **Pauses** | Where and how long, in seconds. A pause before a reveal, a longer one after it |
-| **Pronunciation** | Every name, place, term, number, year and abbreviation, spelled as it sounds: "Raytheon: RAY-thee-on". Say how years and numbers are read |
+| **Pronunciation** | Every name, place, term, number, year and abbreviation, spelled as it sounds: "Raytheon: RAY-thee-on". Say how years and numbers are read. If no source gives the sound of a name, write the natural reading and say it is not confirmed |
 
 Also give a **short voice brief** (2 to 3 sentences) to paste into an AI voice tool's style box. The user picks the tool, so keep it general and explain how to use pauses if the tool ignores marks: full stops, line breaks or separate takes.
 
@@ -105,7 +109,7 @@ Tie each section to a moment in the script ("near silence for the line about the
 
 ## 6. What to send
 
-Save `script.md` (the full package) and `script.txt` (spoken words only) in the project folder, send `script.md`, and show the script itself in the message. Order:
+Save `script.md` (the full package) and `script.txt` (spoken words only) in the project folder, send `script.md`, and show the script itself in the message, with one line that says what else is in the file. The rest would bury the one thing they have to judge. If there is no way to send files, give the path. Order of `script.md`:
 
 1. The script, clean, ready to copy
 2. Script with direction: line, picture idea, emphasis, pause, fact numbers
@@ -116,4 +120,17 @@ Save `script.md` (the full package) and `script.txt` (spoken words only) in the 
 
 End with one question: is the script approved, or what should change? Do not start pictures, and do not ask for the voiceover yet in a way that skips the approval.
 
-**After approval,** ask for two files: the voiceover (clean WAV) and the Suno track (instrumental).
+**After approval,** the user goes off to record, often on a phone. So put what they will paste into the message itself, each in its own block: the script, the voice brief, and the Suno style, exclusions and structure. Mention the two or three delivery notes that matter most and point to `script.md` for the rest. Then ask for two files: the voiceover (clean WAV) and the Suno track (instrumental).
+
+## 7. Revisions
+
+When the user asks for changes:
+
+- Keep what they praised word for word, and note it in `PROJECT.md`, so a later rewrite does not lose it.
+- Change what they asked for, and nothing else without saying so.
+- Give the version a number, keep the old wording in `PROJECT.md`, and mark the new lines when you show the script.
+- Run the accuracy pass and the length check on the new lines.
+- Update the delivery directions and the Suno prompt wherever the change moves the emotion or the timing. In the message, show the script and only the directions that changed. The full package stays up to date in `script.md`.
+- Say in a sentence or two why the new version works better, then ask for approval again.
+
+If `script.md` or another project file is missing, rebuild it from what you have and tell the user it replaces the earlier one.

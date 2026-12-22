@@ -10,7 +10,7 @@
 | Target duration | 35 s |
 
 ## Approvals
-| Checkpoint | Version shown | Approved |
+| Checkpoint | Version shown, date | Result, in the user's words |
 |---|---|---|
 | Script | v1, sent 2026-12-20 |  |
 | Rough preview |  |  |

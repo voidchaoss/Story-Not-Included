@@ -42,7 +42,7 @@ Record every approval in `P/PROJECT.md` with the date and their words.
 
 ## Starting and resuming
 
-**First, always:** look for `projects/*/PROJECT.md`. If the message belongs to an existing project (a file arrives, "looks good", "change the second scene"), read that file and continue from its stage. Conversations end and get summarised. The project file is the memory of the project, so update it at every stage change, before you end your turn.
+**First, always:** look for `projects/*/PROJECT.md`. If the message belongs to an existing project (a file arrives, "looks good", "change the second scene"), read that file and continue from its stage. Conversations end and get summarised. The project file is the memory of the project, so update it at every stage change, before you end your turn. Days can pass at a stop, and a cloud machine may be gone by then. So if the project folder is in a repository, commit it at every stop and push it where this session is allowed to push. Copy files the user uploads into `P` straight away.
 
 **A new topic:** go to stage 1. Copy `<skill>/assets/starter/PROJECT.md` into the new project folder once you have the answers.
 
@@ -57,7 +57,7 @@ Before any work, including research, know two things:
 1. **Orientation:** 9:16 or 16:9
 2. **Duration**
 
-Ask for both in one short message and stop. Ask only for what is missing: "a 60-second vertical video about X" answers both, so confirm in a line and start. Do not add other questions here. Audience, style, angle and look are your decisions, and the user judges them at the script and the preview.
+Ask for both in one short message and stop. Ask only for what is missing: "a 60-second vertical video about X" answers both, so confirm in a line and start (the line can open the message that brings the script). Do not add other questions here. Audience, style, angle and look are your decisions, and the user judges them at the script and the preview.
 
 Useful to mention only if it applies: vertical films up to 3 minutes count as YouTube Shorts.
 
@@ -80,7 +80,7 @@ Read [`references/script.md`](references/script.md). Deliver one package:
 
 Before sending, check each line of the final wording against the ledger.
 
-**Stop. Ask whether the script is approved.** Do not start pictures. After approval, ask for:
+**Stop. Ask whether the script is approved.** Do not start pictures. After approval, put the script, voice brief and Suno prompt into the message as blocks to copy, and ask for:
 
 - the voiceover: one clean WAV, no music or effects
 - the Suno track: instrumental, and a one-sentence reminder about rights if they earn from the channel
@@ -135,7 +135,7 @@ Watch the film as frames: a sheet of the whole film, a full-size still from ever
 
 ### Final render
 
-`render.py final`, then `render.py verify --like P`, then look at stills from the finished file itself. If only part of the film changed since the last render, `--redo` saves the rest. Send the file and stop: **ask whether the film is approved.** Small changes now are still normal. Fix, re-render the part, send again.
+`render.py final`, then `render.py verify --like P`, then look at stills from the finished file itself. Save four to six of the best ones in `P/stills/` and check that `PROJECT.md` holds the film's colours with hex values and its fonts. The film itself is too large for the repository, and stage 5 may start days later on another machine: these stills are then all that is left of its look. If only part of the film changed since the last render, `--redo` saves the rest. Send the file and stop: **ask whether the film is approved.** Small changes now are still normal. Fix, re-render the part, send again.
 
 ## Stage 5: Publishing
 
@@ -165,7 +165,7 @@ Then ask whether anything should change, and mark the project closed when they a
 - Plain words. They care about the film, not about file formats or code.
 - Before a long wait (preview or final render), say how long and what comes next.
 - Be exact about what you did and did not check. You see frames, not motion, and you cannot hear. Never promise views.
-- Send files with the session's file tool. If a video is too large for the repository, say so and tell them to keep their copy.
+- Send files with the session's file tool. Without one, give the path, and paste short text files. If a video is too large for the repository, say so and tell them to keep their copy.
 
 **Setup message, as a model for length:**
 
@@ -187,7 +187,7 @@ Then ask whether anything should change, and mark the project closed when they a
 | | |
 |---|---|
 | `references/` | `research.md`, `script.md`, `images.md`, `motion.md`, `engine.md`, `sound.md`, `publish.md`. Read each one when its stage begins |
-| `scripts/` | `setup.sh`, `render.py`, `voice.py`, `music.py`, `images.py`, `cutout.py`, `fonts.py`, `sfx.py`, `soundmix.py`, `check_picture.py`, `check_sound.py`. Each explains itself at the top or with `--help` |
+| `scripts/` | `setup.sh`, `render.py`, `sources.py`, `voice.py`, `music.py`, `images.py`, `cutout.py`, `fonts.py`, `sfx.py`, `soundmix.py`, `check_picture.py`, `check_sound.py`. Each explains itself at the top or with `--help` |
 | `scripts/engine/` | The 2.5D engine (`stage.py`, `kit.py`, `compositor.cpp`) and the sound tools (`soundstage.py`) |
 | `assets/starter/` | A small working film, mix and `PROJECT.md` to copy for each project |
 | `assets/fonts/` | Starter fonts with their open licences |

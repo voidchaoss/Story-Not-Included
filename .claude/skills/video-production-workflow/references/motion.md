@@ -109,7 +109,7 @@ Use at least four kinds in a film of a minute or more, chosen by the story: a ne
 
 A limited palette with **one** accent. Colour carries the turn of the story: warm to cold, colour to grey. Light moves too: a lamp switches on, window shadows drift. One finish over everything: grain, slight vignette, softened edges.
 
-**Each film gets its own look.** Process and quality stay the same, but palette, type, textures, recurring object and transitions are chosen from the topic. Read the "Look" line of earlier `PROJECT.md` files in the repo and do something different. Channels whose videos look made from one template can lose monetisation ([YouTube](https://support.google.com/youtube/answer/1311392)), and viewers tire of them before that.
+**Each film gets its own look.** Process and quality stay the same, but palette, type, textures, recurring object and transitions are chosen from the topic. Write the palette with hex values and the font names into `PROJECT.md`, because the thumbnail needs them later. Read the "Look" line of earlier `PROJECT.md` files in the repo and do something different. Channels whose videos look made from one template can lose monetisation ([YouTube](https://support.google.com/youtube/answer/1311392)), and viewers tire of them before that.
 
 ## 9. Planning a film
 

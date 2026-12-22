@@ -4,7 +4,7 @@ Needs words.json (from voice.py check). --cues lists every sound and how far it 
 import collections, json, os, sys
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfiltfilt
-R = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__); T = R + "/.mix/"; SR = 48000; M = sf.read(R + "/mix.wav")[0]; N = len(M)
+R = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] not in ("-h", "--help") else sys.exit(__doc__); T = R + "/.mix/"; SR = 48000; M = sf.read(R + "/mix.wav")[0]; N = len(M)
 S = {f[5:-4]: sf.read(T + f)[0] for f in sorted(os.listdir(T)) if f.startswith("stem_")}; V = S["voice"]; O = sum(x for k, x in S.items() if k != "voice"); rms = lambda x: 10 * np.log10((x ** 2).mean() + 1e-12) if len(x) else -120.
 Q = np.load(T + "solo.npy", allow_pickle=True); HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
 import render

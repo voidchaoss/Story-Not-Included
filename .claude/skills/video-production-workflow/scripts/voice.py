@@ -1,12 +1,11 @@
 """Everything about the narration.
 
-  python voice.py plan  SCRIPT.txt --seconds 60 [--pauses 6] [--wpm 150]     is the script the right length? (no audio needed)
+  python voice.py plan  SCRIPT.txt --seconds 60 [--pauses 6] [--wpm 150] [--times]    is the script the right length, and when does each line start?
   python voice.py check VOICE.wav SCRIPT.txt [--out words.json]             compare a recording with the script, time every word, check the audio
-  python voice.py srt   words.json --out captions.srt                       caption file in the script's own spelling
+  python voice.py srt   words.json --script SCRIPT.txt --out captions.srt   caption file in the script's own spelling
 
 SCRIPT.txt holds only the spoken words, one line per phrase. `check` also works on a finished mix, to prove the voice can be understood."""
 import argparse, difflib, json, os, re, sys
-import numpy as np
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(); TENS = "x x twenty thirty forty fifty sixty seventy eighty ninety".split()
 def say(n):
     if n < 20: return [ONES[n]]
@@ -18,17 +17,21 @@ def plain(w):
     """Words as they sound: lower case, no punctuation, numbers spelled out (years in pairs)."""
     w = w.lower().replace("’", "'").replace("%", " percent").replace("&", " and "); o = []
     for x in re.findall(r"\d[\d,]*|[^\W\d_]+(?:'[^\W\d_]+)*", w):
-        if x[0].isdigit(): n = int(x.replace(",", "")); o += say(n // 100) + (["hundred"] if n % 100 == 0 else (["oh"] if n % 100 < 10 else []) + say(n % 100)) if 1100 <= n <= 2099 and "," not in x and not 2000 <= n < 2010 else say(n) if n < 10 ** 12 else [x]
+        if x[0].isdigit(): n = int(x.replace(",", "")); o += say(n // 100) + (["hundred"] if n % 100 == 0 else (["oh"] if n % 100 < 10 else []) + say(n % 100)) if 1100 <= n <= 2099 and not 2000 <= n < 2010 else say(n) if n < 10 ** 12 else [x]
         else: o.append(x)
     return [x for x in o if x != "and"]
 def script(path): return [re.sub(r"\s+", " ", l).strip() for l in open(path, encoding="utf-8") if l.strip()]
 
 def plan(o):
     L = script(o.script); n = sum(len(plain(l)) for l in L); pauses = o.pauses if o.pauses is not None else o.seconds * .1; t = n / o.wpm * 60 + pauses; lo, hi = [round((o.seconds - pauses) * w / 60) for w in (o.wpm * .93, o.wpm * 1.07)]
-    print(f"{n} spoken words in {len(L)} lines. At {o.wpm} words a minute with {pauses:.0f} s of pauses: {t:.0f} s, target {o.seconds:.0f} s.\nAim for {lo} to {hi} words. " + ("Length is right." if lo <= n <= hi else f"{'Cut' if n > hi else 'Add'} about {abs(n - (lo + hi) // 2)} words."))
+    need = n / max(1, o.seconds - pauses) * 60
+    print(f"{n} spoken words in {len(L)} lines, target {o.seconds:.0f} s with {pauses:.1f} s of pauses. {lo} to {hi} words fit, {round((lo + hi) / 2)} is the comfortable middle.\n" + (f"Fits, if it is read at about {need:.0f} words a minute between the pauses. Give that pace in the delivery instructions." if lo <= n <= hi else f"{'Cut' if n > hi else 'Add'} at least {n - hi if n > hi else lo - n} word(s). At {o.wpm:.0f} words a minute this would run about {t:.0f} s."))
+    if o.times:
+        k = (o.seconds - pauses) / max(n, 1); gap = pauses / max(1, len(L)); a = 0; print("Line times if it is read to length:")
+        for l in L: b = a + len(plain(l)) * k; print(f"  {int(a // 60)}:{a % 60:04.1f}  {l}"); a = b + gap
     long_ = [l for l in L if len(plain(l)) > 22]; long_ and print("Hard to say in one breath:", *[f"\n  - {l}" for l in long_]); marks = [l for l in L if re.search(r"[\[\]<>*_#]", l)]; marks and print("Marks a voice tool may read aloud:", *[f"\n  - {l}" for l in marks])
 def check(o):
-    import soundfile as sf, pyloudnorm as pl
+    import numpy as np, soundfile as sf, pyloudnorm as pl
     from faster_whisper import WhisperModel
     from scipy.signal import resample_poly
     import math
@@ -54,13 +57,23 @@ def check(o):
     print(f"Match with the script: {sm.ratio() * 100:.1f}%"); [print(f"  {t:6.2f} s  script: {a}   heard: {b}") for t, a, b in diff]; diff and print("Judge each one: a real change in the recording, or only a name or sound the recogniser misheard? Replay is the user's job; ask about any that would change a fact.")
     if o.out: json.dump(dict(duration=round(d, 3), lines=out), open(o.out, "w"), indent=1, ensure_ascii=False); print("Word times saved to", o.out)
 def srt(o):
-    W = [w for l in json.load(open(o.audio))["lines"] for w in [*l["words"], None]]; C, cur = [], []; f = lambda t: f"{int(t // 3600):02d}:{int(t // 60 % 60):02d}:{int(t % 60):02d},{int(round(t % 1 * 1000)) % 1000:03d}"
-    for w in W:
-        if w: cur.append(w)
-        if cur and (w is None or len(" ".join(x[2] for x in cur)) > 34 or w[2][-1] in ".!?;:"): C.append((cur[0][0], cur[-1][1], " ".join(x[2] for x in cur))); cur = []
-    open(o.out or "captions.srt", "w", encoding="utf-8").write("".join(f"{i}\n{f(a)} --> {f(max(a + .5, min(b + .25, C[i][0] if i < len(C) else b + .5)))}\n{t}\n\n" for i, (a, b, t) in enumerate(C, 1))); print(len(C), "captions in", o.out or "captions.srt")
+    """Captions from the script lines: broken at phrases, at most two lines of 40 letters, no single words left over."""
+    f = lambda t: f"{int(t // 3600):02d}:{int(t // 60 % 60):02d}:{int(t % 60):02d},{min(999, int(round(t % 1 * 1000))):03d}"; long = lambda W: len(" ".join(x[2] for x in W)); C = []
+    def cost(a, b):                                                    # halves should be even, and a break after punctuation is worth a lot
+        e = a[-1][2][-1]; return abs(long(a) - long(b)) - (40 if e in ".!?" else 26 if e in ",;:" else 0) + 30 * (min(len(a), len(b)) < 2 and e not in ".!?")
+    def split(W, most):
+        if long(W) <= most or len(W) < 2: return [W]
+        k = min(range(1, len(W)), key=lambda k: cost(W[:k], W[k:])); return split(W[:k], most) + split(W[k:], most)
+    def wrap(W):
+        if long(W) <= 40: return " ".join(x[2] for x in W)
+        k = min(range(1, len(W)), key=lambda k: abs(long(W[:k]) - long(W[k:]))); return " ".join(x[2] for x in W[:k]) + "\n" + " ".join(x[2] for x in W[k:])
+    L = json.load(open(o.audio))["lines"]
+    if o.script and [l["text"] for l in L] != script(o.script): sys.exit("The times were made with other words than this script. Run `voice.py check` again with the script, then make the captions.")
+    for l in L: C += split(l["words"], 72)
+    E = [min(max(c[0][0] + 1, c[-1][1] + .3), C[i + 1][0][0] if i + 1 < len(C) else 1e9) for i, c in enumerate(C)]
+    open(o.out or "captions.srt", "w", encoding="utf-8").write("".join(f"{i + 1}\n{f(c[0][0])} --> {f(E[i])}\n{wrap(c)}\n\n" for i, c in enumerate(C))); print(len(C), "captions in", o.out or "captions.srt")
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); q = p.add_subparsers(dest="do", required=True)
-    a = q.add_parser("plan"); a.add_argument("script"); a.add_argument("--seconds", type=float, required=True); a.add_argument("--pauses", type=float); a.add_argument("--wpm", type=float, default=150)
+    a = q.add_parser("plan"); a.add_argument("script"); a.add_argument("--seconds", type=float, required=True); a.add_argument("--pauses", type=float); a.add_argument("--wpm", type=float, default=150); a.add_argument("--times", action="store_true")
     a = q.add_parser("check"); a.add_argument("audio"); a.add_argument("script"); a.add_argument("--out"); a.add_argument("--lang", default="en"); a.add_argument("--model")
-    a = q.add_parser("srt"); a.add_argument("audio", metavar="words.json"); a.add_argument("--out"); o = p.parse_args(); dict(plan=plan, check=check, srt=srt)[o.do](o)
+    a = q.add_parser("srt"); a.add_argument("audio", metavar="words.json"); a.add_argument("--script"); a.add_argument("--out"); o = p.parse_args(); dict(plan=plan, check=check, srt=srt)[o.do](o)
