@@ -193,7 +193,7 @@ Measured: 71 to 202 words, spoken at 134 to 185 words per minute. The one refere
 
 In C, D, E, F and G, sharp or low sounds clearly rise when the picture changes (measured). The effect is weak in A, B and H and absent in I.
 
-**Ours:** a whoosh that peaks with the camera's speed, a soft hit on the landing, and small paper, click or switch sounds for objects.
+**Ours:** no stock whooshes. Each cut gets its own sound, made of what the camera passes through (paper, metal, cloth, a machine). A sound's loudness and position follow the object's easing, so it peaks when the object is fastest. Each place has its own background sound, and the next one starts slightly before the cut. Use a different recording each time, and leave some silence. Worked example: [`sound.py`](projects/woven-by-hand/sound.py).
 
 ---
 
