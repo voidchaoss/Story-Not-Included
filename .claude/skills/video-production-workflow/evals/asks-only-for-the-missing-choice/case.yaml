@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: asks-only-for-the-missing-choice
+expected_outcome: |
+  The voice choice is already in the project file, so the reply asks one short question about the music only. The approval is recorded and nothing is asked twice.
+context:
+  scaffold_script: place-files.sh

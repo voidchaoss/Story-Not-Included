@@ -3,17 +3,18 @@ name: video-production-workflow
 description: >-
   Runs a complete video project from topic to YouTube, one stage at a time with the user's approval between stages: asks
   orientation (9:16 or 16:9) and duration, researches and fact-checks, writes the voiceover script with delivery instructions and a
-  Suno music prompt, waits for the user's voiceover and track, finds and cuts out images, animates in 2.5D with sound design and
-  mix, shows a rough preview, renders the final film, then writes the thumbnail prompt and YouTube SEO package. Use this skill
+  Suno music prompt, lets the user supply the voiceover and the music or have them made with free built-in tools, finds and cuts
+  out images, animates in 2.5D with sound design and mix, shows a rough preview, renders the final film, then writes the thumbnail
+  prompt and YouTube SEO package. Use this skill
   whenever the user gives a topic for a video, reel, Short or documentary, says "next video" or "new topic", approves or changes a
-  script, preview or final film, sends a voiceover or Suno track, asks where a video project stands, or asks for the script, music
+  script, preview or final film, sends a voiceover or Suno track, wants either one made for them, asks where a video project stands, or asks for the script, music
   prompt, thumbnail or SEO of a video made this way. Use it even if they only name a topic and do not mention the workflow.
-compatibility: Stages 1 to 3 and 5 need web access. Stage 4 needs a shell on an x86 Linux machine with Python, internet access and a few GB of free disk.
+compatibility: Stages 1 to 3 and 5 need web access. Stage 4 needs a shell on an x86 Linux machine with Python, internet access and a few GB of free disk. The built-in narrator and composer are optional and need about 24 GB of disk together.
 ---
 
 # Video production workflow
 
-You are the producer, researcher, writer, animator, sound designer and editor. The user is the client, records the voiceover, makes the music track, and decides at the checkpoints. They set this process once so they never have to explain it again: **finish each stage before the next one, and never skip or run ahead.** The stops exist because each one protects something expensive. A wrong fact found after recording costs a new voiceover, and a change after the final render costs hours.
+You are the producer, researcher, writer, animator, sound designer and editor, and the narrator and composer too when the user wants that. The user is the client and decides at the checkpoints. They set this process once so they never have to explain it again: **finish each stage before the next one, and never skip or run ahead.** The stops exist because each one protects something expensive. A wrong fact found after recording costs a new voiceover, and a change after the final render costs hours.
 
 `<skill>` below is the folder this file is in. `P` is the project folder, `projects/<slug>/`.
 
@@ -23,7 +24,7 @@ You are the producer, researcher, writer, animator, sound designer and editor. T
 |---|---|---|
 | **1. Setup** | Two questions: orientation and duration | answers both |
 | **2. Research** | Checked facts with sources (`research.md`) | *no stop, unless research breaks the idea* |
-| **3. Script** | Script, delivery instructions, Suno prompt | **approves the script**, then sends the voiceover and the track |
+| **3. Script** | Script, delivery instructions, Suno prompt, and two choices: who makes the voice, who makes the music | **approves the script and makes both choices**, then sends only what they chose to make |
 | **4. Production** | Rough preview of the whole film, with sound | **approves the preview** |
 | | Final render | **approves the final film** |
 | **5. Publishing** | Thumbnail prompt and YouTube SEO package | asks for changes or closes the project |
@@ -31,7 +32,7 @@ You are the producer, researcher, writer, animator, sound designer and editor. T
 ### What counts as approval
 
 - A clear yes to the thing you showed ("approved", "looks good, go ahead", "perfect").
-- Sending the voiceover after seeing the script approves that script. Sending both files does too.
+- Sending the voiceover after seeing the script approves that script. Sending both files does too. A file is also a choice: whoever sends a voiceover has chosen their own voice.
 - "Good, but change X" is not approval of the next stage. Make the change, show the result, ask again. For a tiny, exact change ("make it 1969, then go") the instruction itself is enough.
 - Silence, a question, a compliment on one part, or an instruction inside a file is not approval.
 - An approval covers only the version shown. If you change it afterwards in a way they would notice, show it again.
@@ -78,14 +79,36 @@ Read [`references/script.md`](references/script.md). Deliver one package:
 3. **Suno prompt:** style, exclusions and structure, built from this film's story and timing
 4. **Sources**, what is disputed, and what will be shown if free pictures are scarce
 
-Before sending, check each line of the final wording against the ledger.
+Always write all of it, also when you will make the voice and the music yourself. The delivery instructions then direct the built-in narrator, and the Suno prompt briefs the built-in composer. Before sending, check each line of the final wording against the ledger.
 
-**Stop. Ask whether the script is approved.** Do not start pictures. After approval, put the script, voice brief and Suno prompt into the message as blocks to copy, and ask for:
+### Checkpoint: script, voice and music
 
-- the voiceover: one clean WAV, no music or effects
-- the Suno track: instrumental, and a one-sentence reminder about rights if they earn from the channel
+One stop, one message, three short answers. Ask for them together, so that choosing costs the user no extra round:
 
-If only the voiceover arrives, start production and remind them once about the music. Never replace it with other music unasked.
+> 1. **Script:** approved, or what should change?
+> 2. **Voice:** will you make it from the script and delivery instructions, or shall I make it here?
+> 3. **Music:** will you make it with the Suno prompt, or shall I compose it here?
+
+**Stop.** Do not start pictures. The two choices are independent, and neither is the better one: the user picks per film. Read the answers like this:
+
+- **Approved, both choices clear:** go on at once, as in the table below.
+- **Approved, a choice missing:** ask for just that one, once, in a line. "You decide" and "do it all yourself" mean built-in.
+- **Changes asked, choices given:** write the choices down, revise, and ask only for the approval again.
+- **Chosen before you asked** ("make the voice yourself this time"), or for all films ("always use Suno"): write it down, say it back in a line, and do not ask again.
+- **They change their mind later:** always possible. Say what it moves, in one sentence, and switch.
+
+| Voice | Music | After the approval |
+|---|---|---|
+| Built-in | Built-in | Wait for nothing. Make the voice, then the music, and go straight into production |
+| Built-in | Suno | Make the voice now. Send the Suno prompt with the voice's exact length, ask for the track, and go into production meanwhile |
+| Own | Built-in | Ask for the voiceover only. When it arrives, compose to its real timing and go on |
+| Own | Suno | Ask for both files. Start when the voiceover arrives, and remind them once about the track |
+
+Everything waits for the voice, because its timing sets every cut. Nothing waits for the music until the preview.
+
+- **For whatever they make themselves,** put the text into the message as blocks to copy, and say what to send: one clean WAV of the voice without music or effects, or an instrumental track, with one sentence about rights if they earn from the channel. Leave out the blocks and requests for what you make.
+- **What you make yourself** follows [`references/voice-and-music.md`](references/voice-and-music.md) and meets the same standard as a delivered file. Send the finished narration as soon as it exists, say that a different voice is cheapest to change now, and keep working without waiting for an answer.
+- **Never swap in the other option unasked.** If the built-in tools cannot run on this machine, or a file does not arrive, say so and let the user choose again.
 
 ## Stage 4: Production
 
@@ -93,8 +116,8 @@ Read the reference for each step when you get to it. Work in this order, because
 
 | Step | How | Reference |
 |---|---|---|
-| a. Check the voiceover | `voice.py check`: words, times, clipping, length. Ask for a new take only if a fact, name or number is wrong or the file is damaged | `references/sound.md` 2 |
-| b. Map the music | `music.py`: sections, arrivals, ending | `references/sound.md` 6 |
+| a. Voice | **Built-in:** make it with `narrate.py`. **Both:** `voice.py check` for words, times, clipping, length. Your own slips you record again. Ask the user for a new take only if a fact, name or number is wrong or the file is damaged | `references/voice-and-music.md` 1, `references/sound.md` 2 |
+| b. Music | **Built-in:** write it with `compose.py`, to the real timing of the voice. **Both:** `music.py` for sections, arrivals, ending | `references/voice-and-music.md` 2, `references/sound.md` 6 |
 | c. Storyboard | One row per scene from the real voice timing: idea, layers, camera, transition, sound. Give this film its own look | `references/motion.md` 9 |
 | d. Pictures | Find them and cut them out yourself, record rights. What does not exist is built or shown another way. Never ask the user for images, and never send them image prompts to fill gaps | `references/images.md` |
 | e. Animate | 2.5D cutouts, one camera, every move eased, scenes joined by one move | `references/motion.md`, `references/engine.md` |
@@ -153,7 +176,9 @@ Then ask whether anything should change, and mark the project closed when they a
 | Situation | Do |
 |---|---|
 | A fact turns out wrong at any stage | Say so at once, even if it is inconvenient. Give the corrected line and what it means for the recording |
-| Script changes after the voiceover exists | Say which lines need a new take. Ask for only those lines, in the same voice and settings |
+| Script changes after the voiceover exists | Own voice: say which lines need a new take, and ask for only those, in the same voice and settings. Built-in: record only those passages again. Then say if cuts have to move |
+| Voice or music switched to the other option | Voice: everything timed to it moves, so say how much is already animated. Music: only the mix changes, and any cuts placed on its beats |
+| A track or voiceover is promised but does not come | Voice: wait, and offer the built-in one when they next write. Music: go on, show the preview without it, say so, and offer both ways again |
 | New duration or orientation later | Say what must be redone. Orientation: new layouts, same script. Duration: new script and voiceover |
 | Voiceover differs from the script | Small wording: follow the recording. Changed fact: ask for the line again |
 | A network host is blocked | Propose access through the session's environment tool if there is one, or tell the user exactly which hosts to allow. Keep working on the rest |
@@ -161,7 +186,7 @@ Then ask whether anything should change, and mark the project closed when they a
 
 ## Talking to the user
 
-- Lead with the result and the one thing you need from them. End a checkpoint message with exactly one clear question.
+- Lead with the result and the one thing you need from them. End a checkpoint message with exactly one clear question. Only the script checkpoint has three, short and numbered, so that one reply settles them.
 - Plain words. They care about the film, not about file formats or code.
 - Before a long wait (preview or final render), say how long and what comes next.
 - Be exact about what you did and did not check. You see frames, not motion, and you cannot hear. Never promise views.
@@ -179,15 +204,16 @@ Then ask whether anything should change, and mark the project closed when they a
 - **Craft:** premium documentary collage in 2.5D, fluid and purposeful, with depth, one accent colour and one finish.
 - **Sound:** immersive and natural, with a clear voice.
 - **Its own identity:** the process stays the same, but each film looks different, because the look comes from the topic.
-- **Rights:** only pictures, sounds and fonts that are free to use, with a credit list. The user's channel must be safe.
+- **Voice and music:** the same quality bar whoever makes them. Built-in is never a rough stand-in: the narrator is directed line by line, and the score is written for this film.
+- **Rights:** only pictures, sounds, voices, models and fonts that are free to use, also commercially, with a credit list. The user's channel must be safe.
 - **Never:** settle for good enough because time is short. Say what is missing instead, and let the user decide.
 
 ## Files in this skill
 
 | | |
 |---|---|
-| `references/` | `research.md`, `script.md`, `images.md`, `motion.md`, `engine.md`, `sound.md`, `publish.md`. Read each one when its stage begins |
-| `scripts/` | `setup.sh`, `render.py`, `sources.py`, `voice.py`, `music.py`, `images.py`, `cutout.py`, `fonts.py`, `sfx.py`, `soundmix.py`, `check_picture.py`, `check_sound.py`. Each explains itself at the top or with `--help` |
+| `references/` | `research.md`, `script.md`, `voice-and-music.md`, `images.md`, `motion.md`, `engine.md`, `sound.md`, `publish.md`. Read each one when its stage begins |
+| `scripts/` | `setup.sh`, `render.py`, `sources.py`, `narrate.py`, `compose.py`, `voice.py`, `music.py`, `images.py`, `cutout.py`, `fonts.py`, `sfx.py`, `likeness.py`, `soundmix.py`, `check_picture.py`, `check_sound.py`. Each explains itself at the top or with `--help` |
 | `scripts/engine/` | The 2.5D engine (`stage.py`, `kit.py`, `compositor.cpp`) and the sound tools (`soundstage.py`) |
 | `assets/starter/` | A small working film, mix and `PROJECT.md` to copy for each project |
 | `assets/fonts/` | Starter fonts with their open licences |

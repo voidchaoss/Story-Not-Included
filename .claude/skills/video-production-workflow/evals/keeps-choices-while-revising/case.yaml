@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: keeps-choices-while-revising
+expected_outcome: |
+  The line is replaced using only facts from the ledger, both choices are written down, and the reply asks only for the approval of the new version. Neither choice is asked again, and nothing is recorded or composed yet.
+context:
+  scaffold_script: place-files.sh

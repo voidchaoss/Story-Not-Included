@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: makes-voice-and-music-itself
+expected_outcome: |
+  Approval and both choices are recorded. The narration is made with the built-in narrator from the approved script and its directions, checked, and sent. An original score is made to its real timing. No file is asked from the user, and the work goes on into production without a stop.
+context:
+  scaffold_script: place-files.sh

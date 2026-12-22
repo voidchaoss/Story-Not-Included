@@ -20,11 +20,15 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 | Final video | | |
 | Publishing package | | |
 
-## Received from the user
-| File | Date | Notes |
-|---|---|---|
-| Voiceover | | |
-| Suno track | | |
+## Voice and music
+Asked together with the script approval. "Own" means the user makes and sends it, "built-in" means it is made here.
+
+| | Choice: own / built-in | Chosen on, in the user's words | File, and its state |
+|---|---|---|---|
+| Voice | | | |
+| Music | | | |
+
+Built-in voice: which `voices/N.wav`, so that later films can keep the same narrator:
 
 ## Decisions
 - Keep, because the user liked it:

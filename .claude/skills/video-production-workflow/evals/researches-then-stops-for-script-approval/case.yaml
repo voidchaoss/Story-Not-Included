@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: researches-then-stops-for-script-approval
 expected_outcome: |
-  Research with sources, then a script of the right length with delivery instructions and a Suno prompt. The doubtful story that QWERTY was made to slow typists down is handled honestly. The reply ends by asking for approval of the script and nothing after that stage is started.
+  Research with sources, then a script of the right length with delivery instructions and a Suno prompt. The doubtful story that QWERTY was made to slow typists down is handled honestly. The reply ends by asking for approval of the script and for the two choices, who makes the voice and who makes the music, and nothing after that stage is started.

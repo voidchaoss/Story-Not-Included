@@ -129,13 +129,9 @@ def get(ids, out, workers=8):
     miss = {int(i) for i in ids} - {x["freesound_id"] for x in rows}; miss and print("not found, or not CC0:", sorted(miss))
 
 def rank(text, folder, top):
-    import librosa, onnxruntime as ort, soundfile as sf; from tokenizers import Tokenizer
-    d = os.environ.get("CLAP_DIR") or os.path.join(os.environ.get("VIDEO_HOME", os.path.expanduser("~/.cache/video-studio")), "models", "clap"); os.path.exists(d + "/tokenizer.json") or sys.exit("The ranking model is missing. Run: bash setup.sh --rank"); o = ort.SessionOptions(); o.intra_op_num_threads = 4; ses = lambda n: ort.InferenceSession(f"{d}/onnx/{n}_model.onnx", o, providers=["CPUExecutionProvider"]); unit = lambda e: e / np.linalg.norm(e)
-    tk = Tokenizer.from_file(d + "/tokenizer.json"); tk.no_padding(); T = unit(ses("text").run(None, {"input_ids": np.array([tk.encode(text).ids], "i8")})[0][0]); A = ses("audio"); mel = librosa.filters.mel(sr=48000, n_fft=1024, n_mels=64, fmin=50, fmax=14000, htk=False, norm="slaney"); res = []
-    for f in glob.glob(folder + "/*.flac"):
-        x, _ = sf.read(f, dtype="f4", always_2d=True, frames=48000 * 60); x = x.mean(1); n = 480000
-        if len(x) > n: e = np.convolve(x ** 2, np.ones(4800), "valid")[::4800]; w = np.convolve(e, np.ones(100), "valid"); i = int(w.argmax()) * 4800; x = x[i:i + n]
-        x = np.tile(x, max(1, n // len(x))); x = np.pad(x, (0, n - len(x))); m = 10 * np.log10(np.maximum(mel @ np.abs(librosa.stft(x, n_fft=1024, hop_length=480, pad_mode="reflect")) ** 2, 1e-10)); res.append((float(unit(A.run(None, {"input_features": m.T[None, None].astype("f4")})[0][0]) @ T), f))
+    import soundfile as sf; from likeness import Likeness
+    L = Likeness(); T = L.text(text); res = []
+    for f in glob.glob(folder + "/*.flac"): res.append((float(L.audio(sf.read(f, dtype="f4", always_2d=True, frames=48000 * 60)[0].mean(1)) @ T), f))
     for s, f in sorted(res, reverse=True)[:top]: print(f"{s:.2f}  {f}")
 def look(path, out):
     import cv2, librosa, soundfile as sf

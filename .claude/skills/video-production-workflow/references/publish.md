@@ -39,10 +39,10 @@ Check every claim in the title, description, thumbnail and comment against `rese
 | **Captions** | `captions.srt` from `voice.py srt words.json --script script.txt`. Read it once before sending |
 | **Pinned comment** | One question that people can really answer, or a surprising fact that did not fit |
 | **Settings** | Category, language, made for kids or not, AI use, playlist, end screen idea |
-| **Credits** | Picture credits that a licence requires, sound credits if any, music |
+| **Credits** | Picture credits that a licence requires, sound credits if any, music. Built-in voice and music need no credit by licence. Offer an honest line anyway ("Narration: AI voice. Music: original AI-assisted score"), and never describe them as human |
 | **Share text** | One short post for other platforms, if useful |
 
-**AI use.** YouTube Studio asks about it during upload. Yes is required for realistic content that was generated or altered with AI: a real person seeming to say or do something they did not, a realistic scene that never happened, and AI-made music when it is *the main focus of the video* ([YouTube](https://support.google.com/youtube/answer/14328491)). Clearly stylised animation and background music usually do not need it. A voiceover that imitates a real person other than the user does. Give a recommendation for this film with the reason, and leave the decision to the user, since only they know how the voice was made. YouTube also adds a label by itself when it detects significant photorealistic AI that was not declared ([YouTube](https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/)). The user can check the notices in the Content list after uploading and correct a wrong label there.
+**AI use.** YouTube Studio asks about it during upload. Yes is required for realistic content that was generated or altered with AI: a real person seeming to say or do something they did not, a realistic scene that never happened, and AI-made music when it is *the main focus of the video* ([YouTube](https://support.google.com/youtube/answer/14328491)). Clearly stylised animation and background music usually do not need it. A voiceover that imitates a real person other than the user does. Give a recommendation for this film with the reason, and leave the decision to the user. If the voice and music are built-in, say so plainly here: an AI narrator designed from a description, which imitates no real person, and an AI-composed background score. If they are the user's, only they know how they were made. YouTube also adds a label by itself when it detects significant photorealistic AI that was not declared ([YouTube](https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/)). The user can check the notices in the Content list after uploading and correct a wrong label there.
 
 **If it is a Short** (vertical, up to 3 minutes):
 
@@ -52,7 +52,7 @@ Check every claim in the title, description, thumbnail and comment against `rese
 | End screen | Suggest a **related video** link instead |
 | Chapters | Leave them out and say so in one line |
 | Thumbnail | 9:16, uploaded in YouTube Studio on a computer ([YouTube](https://support.google.com/youtube/answer/72431)) |
-| Music rights | Over 1 minute, an active copyright claim blocks the Short worldwide ([YouTube](https://support.google.com/youtube/answer/15424877)). Remind the user to be sure of them |
+| Music rights | Over 1 minute, an active copyright claim blocks the Short worldwide ([YouTube](https://support.google.com/youtube/answer/15424877)). Suno: remind the user to be sure of their plan. Built-in: free for commercial use, but nobody can promise that a claim never happens, so suggest checking the upload before making it public |
 
 **Honesty.** There is no search-volume data in this workflow unless a tool provides it. Choose phrases by looking at how people word the topic (search suggestions, titles of existing videos, questions in forums) and say that they are judgement, not measured demand. Never promise views.
 

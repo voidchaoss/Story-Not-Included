@@ -8,7 +8,7 @@ The user's standard, in short: varied, natural, immersive sound where every effe
 3. The cue sheet
 4. Finding sounds
 5. Building `mix.py`
-6. The Suno track
+6. The music track
 7. Balance
 8. Checks
 9. What you cannot do
@@ -27,14 +27,16 @@ Layer important moments from two or three different things: a touch (short, brig
 
 ## 2. The voice
 
+For the user's recording and for the built-in narrator alike (making it: `voice-and-music.md` 1):
+
 ```bash
 $PY voice.py check P/voice.wav P/script.txt --out P/words.json
 ```
 
 Read the report before anything else:
 
-- **Words differ in a way that changes a fact, name or number:** stop and ask the user for a new take of that line, quoting it. Offer to work around small slips by following the recording.
-- **Clipped, noisy, music underneath, wrong file:** say so at once, before building on it.
+- **Words differ in a way that changes a fact, name or number:** built-in voice: record that passage again. User's voice: stop and ask for a new take of that line, quoting it. Offer to work around small slips by following the recording.
+- **Clipped, noisy, music underneath, wrong file:** tell the user at once, before building on it.
 - **Length:** the film follows the voiceover. If it is more than about 10% off the agreed length, tell the user and go on, unless it crosses a limit that matters (3 minutes for a vertical Short).
 - Never cut, stretch or re-voice the user's narration without saying so. Lengthening or tightening pauses between lines is normal editing. Keep `words.json` in step by running the check on the edited file.
 
@@ -73,7 +75,9 @@ Start from the starter's file. One line per cue, with its reason.
 
 `$PY soundmix.py P` writes `mix.wav` and the separate layers used by the check.
 
-## 6. The Suno track
+## 6. The music track
+
+The same for a Suno track and a built-in score (writing one: `voice-and-music.md` 2).
 
 ```bash
 $PY music.py P/music.wav --out P/music.json
@@ -83,8 +87,8 @@ $PY music.py P/music.wav --out P/music.json
 - Match arrivals to story turns. Move the track or cut it on a beat, with short crossfades. Where possible, let cuts of the picture fall on beats between phrases.
 - Stop the music, or take it down to one instrument, before the line that matters most.
 - End on the track's own ending: line up its last chord with the last picture, and join on a beat earlier in the track.
-- If vocals are present, use the parts without them, or ask for an instrumental version.
-- **No track yet:** start with pictures and effects, tell the user it is missing, and ask once more when the preview is due. Do not swap in other music without asking.
+- If vocals are present, use the parts without them. Otherwise write that section again (built-in) or ask for an instrumental version (Suno).
+- **The user's track is not here yet:** start with pictures and effects, tell them it is missing, and ask once more when the preview is due, offering the built-in score as the other way. Do not swap it in without a yes.
 
 ## 7. Balance
 
