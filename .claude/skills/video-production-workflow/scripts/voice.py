@@ -16,7 +16,7 @@ def say(n):
 def plain(w):
     """Words as they sound: lower case, no punctuation, numbers spelled out (years in pairs)."""
     w = w.lower().replace("’", "'").replace("%", " percent").replace("&", " and "); o = []
-    for x in re.findall(r"\d[\d,]*|[^\W\d_]+(?:'[^\W\d_]+)*", w):
+    for x in re.findall(r"\d[\d,]*|[\u3040-\u30ff\u3400-\u9fff]|(?:(?![\u3040-\u30ff\u3400-\u9fff])[^\W\d_])+(?:'[^\W\d_]+)*", w):
         if x[0].isdigit(): n = int(x.replace(",", "")); o += say(n // 100) + (["hundred"] if n % 100 == 0 else (["oh"] if n % 100 < 10 else []) + say(n % 100)) if 1100 <= n <= 2099 and not 2000 <= n < 2010 else say(n) if n < 10 ** 12 else [x]
         else: o.append(x)
     return [x for x in o if x != "and"]

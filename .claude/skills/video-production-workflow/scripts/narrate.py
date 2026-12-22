@@ -21,7 +21,7 @@ voice.txt is the script with directions:
 Whole numbers and years are read normally in English (1969: nineteen sixty nine). Everything else unusual needs a 'say' line.
 '#' starts a new passage and says how to act it. [0.7] is a pause in seconds. 'say' changes only what is spoken, never the script.
 Takes about 3 minutes per minute of narration and take, plus loading. Run it in the background."""
-import argparse, json, os, re, shutil, subprocess, sys, time, warnings
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, time, warnings
 HERE = os.path.dirname(os.path.abspath(__file__)); HOME = os.environ.get("VIDEO_HOME", os.path.expanduser("~/.cache/video-studio")); PY = HOME + "/ai/bin/python"
 if len(sys.argv) > 1 and not {"-h", "--help"} & set(sys.argv) and os.path.realpath(sys.prefix) != os.path.realpath(HOME + "/ai"):
     if not os.path.exists(PY): sys.exit("The narrator is not installed. Run: bash scripts/setup.sh --voice")
@@ -49,7 +49,7 @@ def read(path):
         p["text"] = " ".join(b[0] for b in p["bits"]); s = p["text"]
         for a, b in cfg["say"]: s = re.sub(r"(?<!\w)" + re.escape(a) + r"(?!\w)", b, s)
         if cfg["language"].lower() == "english": s = re.sub(r"(?<![\w$£€.,])\d[\d,]*(?![\w%.,]*\d|[%\w])", lambda m: " ".join(number(m[0])) + ("," if m[0].endswith(",") else ""), s)     # 1969 -> nineteen sixty nine. Left as digits, a year can come out as "one nine six nine"
-        p["said"] = s; p["words"] = len(s.split()); p["pace"] = pace(p["how"]); left = re.findall(r"\S*\d\S*", s)
+        p["said"] = s; p["words"] = len(plain(s)); p["pace"] = pace(p["how"]) if " " in s.strip() else (0, 9999); left = re.findall(r"\S*\d\S*", s)
         if left: print(f"NOTE: write a 'say:' line for {', '.join(left)}, so that it is read the way you mean.")
     if not P: sys.exit("No text found in " + path)
     long_ = [i + 1 for i, p in enumerate(P) if p["words"] > 70]
@@ -59,9 +59,9 @@ def read(path):
 def plain(x): import voice; return voice.plain(x)
 def number(x): import voice; y = x.rstrip(","); return voice.say(int(y.replace(",", ""))) if "," in y else voice.plain(y)     # 1,969 is an amount, 1969 a year
 def pace(how):
-    """The words a minute a direction asks for, as (lowest, highest). Breaths inside the passage count."""
+    """The words a minute a direction asks for while speaking, as (lowest, highest)."""
     h = how.lower(); slow, fast = re.search(r"\b(slow|slowly|unhurried|lingering)\b", h), re.search(r"\b(fast|faster|quick|quickly|rapid)\b", h)
-    return (0, 9999) if bool(slow) == bool(fast) else (0, 165) if slow else (150, 9999)
+    return (0, 9999) if bool(slow) == bool(fast) else (0, 190) if slow else (165, 9999)
 
 class Actor:
     """One model does both jobs: it designs a voice from words, then keeps that voice while following a direction for each passage."""
@@ -75,12 +75,12 @@ class Actor:
         s.m = Qwen3TTSModel.from_pretrained(HOME + "/models/voice", device_map="cpu", dtype=torch.bfloat16, attn_implementation="sdpa"); s.m.model.generate_speaker_prompt = lambda p: [None] * len(p["ref_code"]); s.tok = lambda x: s.m._tokenize_texts([x])[0]
     def speak(s, jobs, anchor=None, seed=1):
         """jobs: [(text, direction)]. anchor: (wav path, its text) fixes the voice. Returns audio, or None for a take that ran away."""
-        n = len(jobs); cap = max(len(a.split()) for a, _ in jobs) * 9 + 40; k = {}; code = None
+        n = len(jobs); size = lambda a: len(plain(a)) * 9; cap = max(size(a) for a, _ in jobs) + 40; k = {}; code = None
         if anchor: code = s.m.model.speech_tokenizer.encode([anchor[0]]).audio_codes[0]; k = dict(ref_ids=[s.tok(s.m._build_ref_text(anchor[1]))] * n, voice_clone_prompt=dict(ref_code=[code] * n, ref_spk_embedding=[None] * n, x_vector_only_mode=[False] * n, icl_mode=[True] * n))
         s.t.manual_seed(seed); how = lambda d: s.tok(s.m._build_instruct_text((s.cfg["voice"].rstrip(". ") + ". " + d).strip()))
         out, _ = s.m.model.generate(input_ids=[s.tok(s.m._build_assistant_text(a)) for a, _ in jobs], instruct_ids=[how(d) for _, d in jobs], languages=[s.cfg["language"].title()] * n, **k, **s.m._merge_generate_kwargs(max_new_tokens=cap)); R = []
         for c, (a, _) in zip(out, jobs):
-            if len(c) >= len(a.split()) * 9 + 38 or len(c) < 3: R.append(None); continue
+            if len(c) >= size(a) + 38 or len(c) < 3: R.append(None); continue
             w, sr = s.m.model.speech_tokenizer.decode([{"audio_codes": s.t.cat([code, c]) if anchor else c}]); w = w[0]; R.append(w[int(len(code) / (len(code) + len(c)) * len(w)):] if anchor else w)
         return R
 
@@ -105,6 +105,9 @@ def quiet(x):
     h = 240; F = np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)); q = np.r_[0, F < max(F.max() * 10 ** (-38 / 20), 1e-5), 0]; d = np.diff(q.astype(int)); return [(a * h, b * h) for a, b in zip(np.where(d == 1)[0], np.where(d == -1)[0]) if b - a >= 4]
 def trim(x):
     Q = quiet(x); a = Q[0][1] if Q and Q[0][0] == 0 else 0; b = Q[-1][0] if Q and Q[-1][1] >= len(x) - 480 else len(x); return max(0, a - 480), min(len(x), b + 1200)
+def tempo_of(x, words):
+    """Words a minute while speaking. Silences over a quarter of a second do not count, because the script sets those."""
+    a, b = trim(x); return round(words / max(.3, (b - a - sum(min(v, b) - max(u, a) for u, v in quiet(x) if min(v, b) - max(u, a) > SR / 4)) / SR) * 60)
 def shape(x, p, heard, plain, scale):
     """Set the pauses the script asks for inside a passage. They go where the narrator already breathes."""
     import numpy as np
@@ -134,7 +137,7 @@ def finish(parts, P, out, seconds, plain):
         full = len(y) / SR; pause = (len(build(1.2)) - len(y)) / SR * 5; scale = float(np.clip(1 + (seconds - full) / max(pause, .1), .75, 1.35)); y = build(scale); tempo = float(np.clip(len(y) / SR / seconds, .95, 1.06)); note = f" | pauses x{scale:.2f}, speed x{tempo:.2f}"
     else: tempo = 1.
     y = sosfiltfilt(butter(2, 65, "high", fs=SR, output="sos"), y); tmp = out + ".tmp.wav"; sf.write(tmp, y / max(1, np.abs(y).max() / .95), SR, subtype="FLOAT")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-af", (f"atempo={tempo:.4f}," if abs(tempo - 1) > .004 else "") + "aresample=48000:resampler=soxr:precision=28", "-c:a", "pcm_f32le", tmp + "2.wav"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-af", "aresample=48000:resampler=soxr:precision=28" + (f",atempo={tempo:.4f}" if abs(tempo - 1) > .004 else ""), "-c:a", "pcm_f32le", tmp + "2.wav"], check=True, timeout=600, stdin=subprocess.DEVNULL)     # in this order: speed before resampling freezes ffmpeg 6
     y, sr = sf.read(tmp + "2.wav"); os.remove(tmp); os.remove(tmp + "2.wav"); y *= 10 ** ((-19 - pl.Meter(sr).integrated_loudness(y)) / 20); y = np.where(np.abs(y) > .6, np.sign(y) * (.6 + .19 * np.tanh((np.abs(y) - .6) / .19)), y); sf.write(out, y, sr, subtype="PCM_24"); return len(y) / sr, note
 
 def voices(o):
@@ -155,7 +158,7 @@ def pitch(x):
 def make(o):
     import numpy as np, soundfile as sf
     cfg, P = read(o.plan); work = os.path.join(os.path.dirname(os.path.abspath(o.out)), ".voice"); os.makedirs(work, exist_ok=True); log = work + "/takes.json"; t0 = time.time()
-    old = json.load(open(log)) if os.path.exists(log) else {}; key = lambda p: re.sub(r"\W+", "", p["said"].lower())[:80] + "|" + p["how"] + "|" + (o.as_ or o.engine) + "|" + cfg["voice"]; redo = {int(x) for x in o.redo.split(",") if x}; T = {}; todo = []
+    old = json.load(open(log)) if os.path.exists(log) else {}; who = hashlib.md5(open(o.as_, "rb").read()).hexdigest()[:10] if o.as_ and os.path.exists(o.as_) else o.engine; key = lambda p: re.sub(r"\W+", "", p["said"].lower())[:80] + "|" + p["how"] + "|" + who + "|" + cfg["voice"]; redo = {int(x) for x in o.redo.split(",") if x}; T = {}; todo = []
     for i, p in enumerate(P, 1):
         T[i] = [t for t in old.get(key(p), []) if os.path.exists(work + "/" + t["file"])]
         if i in redo or not T[i]: todo.append(i)
@@ -170,13 +173,13 @@ def make(o):
                 B = jobs[a:a + 6]; R = A.speak([(P[i - 1]["said"], P[i - 1]["how"]) for i, _ in B], (o.as_, ref), seed + a); made.update({j: x for j, x in zip(B, R) if x is not None}); print(f"  recorded {min(a + 6, len(jobs))} of {len(jobs)} takes, {time.time() - t0:.0f} s", flush=True)
             del A
     J = Judge() if made and o.engine == "quick" else J if made else None; anchor = J.who(sf.read(o.as_)[0]) if J and ref else None
-    for (i, k), x in sorted(made.items()): f = f"{i:03d}-{int(time.time() * 1000) % 10 ** 9}.wav"; sf.write(f"{work}/{f}", x, SR, subtype="FLOAT"); T[i].append(dict(file=f, new=True, pace=round(P[i - 1]["words"] / max(.3, (np.subtract(*trim(x)[::-1])) / SR) * 60), **J(x, P[i - 1]["said"], cfg["language"], anchor)))
-    parts = []; print("\n #  take    words  same voice  natural  words/min")
+    for (i, k), x in sorted(made.items()): f = f"{i:03d}-{int(time.time() * 1000) % 10 ** 9}.wav"; sf.write(f"{work}/{f}", x, SR, subtype="FLOAT"); T[i].append(dict(file=f, new=True, pace=tempo_of(x, P[i - 1]["words"]), **J(x, P[i - 1]["said"], cfg["language"], anchor)))
+    parts = []; print("\n #  take    words  same voice  natural  speed while speaking")
     for i, p in enumerate(P, 1):
         if not T[i]: sys.exit(f"Passage {i} failed every time. Shorten it, or write difficult words as they sound with 'say:'.")
         C = [t for t in T[i] if t.get("new")] if i in redo else T[i]; off = lambda t: max(0, t["pace"] - p["pace"][1], p["pace"][0] - t["pace"]); best = max(C or T[i], key=lambda t: (t["words"] >= .97, t["natural"] + 1.5 * min(t["same"] or 1, .8) + 4 * min(t["words"], .97) - off(t) / 60))
         T[i].remove(best); T[i].insert(0, best); [t.pop("new", None) for t in T[i]]; parts.append((sf.read(f"{work}/{best['file']}")[0], best["heard"])); warn = [f"heard: {'; '.join(best['differs'])}"] if best["differs"] else []; warn += ["voice drifted, redo"] * ((best["same"] or 1) < .65) + ["sounds unnatural, redo"] * (best["natural"] < 3.6) + [f"{'faster' if best['pace'] > p['pace'][1] else 'slower'} than directed"] * (off(best) > 0)
-        print(f"{i:2}  1 of {len(T[i])}  {best['words']:5.0%}  {best['same'] if best['same'] is not None else '-':>8}  {best['natural']:8}  {best['pace']:7}   {'  '.join(warn)}"); old[key(p)] = T[i]
+        print(f"{i:2}  1 of {len(T[i])}  {best['words']:5.0%}  {best['same'] if best['same'] is not None else '-':>8}  {best['natural']:8}  {best['pace']:7} words/min   {'  '.join(warn)}"); old[key(p)] = T[i]
     json.dump(old, open(log, "w"), ensure_ascii=False)
     import voice; d, note = finish(parts, P, o.out, o.seconds, voice.plain); print(f"\n{o.out}: {d:.1f} s{f', target {o.seconds:.0f} s' if o.seconds else ''}{note} | made in {time.time() - t0:.0f} s\nNow run voice.py check on it with script.txt, as for any voiceover. A difference in 'heard' is a wrong word or the recogniser's spelling: decide for each one.")
     if o.seconds and abs(d - o.seconds) > .05 * o.seconds: print(f"It is {d - o.seconds:+.1f} s off. Write 'slower' or 'faster' into the directions, or change the words, instead of stretching it more.")

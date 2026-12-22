@@ -29,7 +29,7 @@ Put only the spoken words in `script.txt`, one phrase per line, then run:
 python scripts/voice.py plan projects/<slug>/script.txt --seconds 60
 ```
 
-Add `--times` to see when each line starts, for the direction table and the Suno structure. Aim for the middle of the range it prints. A minute holds about 12 to 16 short lines and as many facts, so choose the facts before you write instead of trimming a long draft.
+When the pauses are written, add them up and run it again with `--pauses`, because directed pauses often come to more than the 10% it assumes. Add `--times` to see when each line starts, for the direction table and the Suno structure. Aim for the middle of the range it prints. Settle the length before you send the script: once it is approved and recorded, the film is as long as the voice. A minute holds about 12 to 16 short lines and as many facts, so choose the facts before you write instead of trimming a long draft.
 
 A calm or dramatic voice needs fewer words. Set `--wpm` to match the pace you ask for.
 
@@ -66,7 +66,7 @@ General directions such as "engaging and dynamic" help nobody. Say what to do on
 
 | | What to give |
 |---|---|
-| **Vocal character** | Age range, warmth, texture, accent if it matters, who they are talking to. One sentence of image: "someone telling a friend a secret across a kitchen table" |
+| **Vocal character** | Man, woman or either, age range, warmth, texture, accent if it matters, who they are talking to. One sentence of image: "someone telling a friend a secret across a kitchen table" |
 | **Tone** | Overall, and where it changes |
 | **Emotion** | Beat by beat, with the line where each shift happens |
 | **Pacing** | Words a minute overall, which lines are slower or faster, and the target length |
@@ -124,14 +124,14 @@ Save `script.md` (the full package) and `script.txt` (spoken words only) in the 
 
 End with the three numbered questions from `SKILL.md` stage 3: script, voice, music. Give each choice the one fact that helps to decide:
 
-> **Voice.** Make it yourself, in any tool or with your own voice, and send me one WAV. Or I make it here with a free AI narrator that follows the delivery instructions.
+> **Voice.** Make it yourself, in any tool or with your own voice, and send me one WAV. Or I make it here with a free AI narrator that follows the delivery instructions. Tell me if you want a man or a woman, otherwise I choose what suits the story.
 > **Music.** Make it with the Suno prompt and send me the track. Or I compose an original score here with a free music model, fitted to the voice.
 
 Leave out a question that is already answered, now or by a standing choice in `PROJECT.md` or in what you remember of the user, and say in a line what you will do instead. Do not start pictures, and do not ask for files before the script is approved.
 
 **A voice sample helps more than words.** If the built-in narrator already runs on this machine, make two or three with `narrate.py voices` while you finish the script, and attach the best one, about 10 seconds long. Do not hold the script back for it.
 
-**After approval,** act on the choices (table in `SKILL.md`). The user often records on a phone. So put what they will paste into the message itself, each in its own block, and only for what they make: the script and the voice brief for their own voice, the Suno style, exclusions and structure for their own music. Mention the two or three delivery notes that matter most and point to `script.md` for the rest. Then ask for exactly the files that are theirs: the voiceover (clean WAV), the track (instrumental). If nothing is theirs, ask for nothing: say what you are making now and when they will next hear from you.
+**After approval,** act on the choices (table in `SKILL.md`). The user often records on a phone. So put what they will paste into the message itself, each in its own block, and only for what they make: the script and the voice brief for their own voice, the Suno style, exclusions and structure for their own music. The voice brief is for AI voice tools. Someone who speaks it themselves only needs the notes. Mention the two or three delivery notes that matter most and point to `script.md` for the rest. Then ask for exactly the files that are theirs: the voiceover (clean WAV), the track (instrumental). If nothing is theirs, ask for nothing: say what you are making now and when they will next hear from you.
 
 ## 7. Revisions
 
@@ -142,6 +142,6 @@ When the user asks for changes:
 - Give the version a number, keep the old wording in `PROJECT.md`, and mark the new lines when you show the script.
 - Run the accuracy pass and the length check on the new lines.
 - Update the delivery directions and the Suno prompt wherever the change moves the emotion or the timing. In the message, show the script and only the directions that changed. The full package stays up to date in `script.md`.
-- Say in a sentence or two why the new version works better, then ask for approval again. Repeat the voice and music questions only if they are still open.
+- Say in a sentence or two why the new version works better, then ask for approval again. Repeat the voice and music questions only if they are still open. If the user makes the voice or the music, ask them to wait for the approved version, so they do not record or generate twice.
 
 If `script.md` or another project file is missing, rebuild it from what you have and tell the user it replaces the earlier one.

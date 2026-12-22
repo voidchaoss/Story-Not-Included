@@ -1,7 +1,7 @@
 """STARTER MIX. Run with: python soundmix.py PROJECT. One line per sound, each with its reason.
 
-voice.wav  the user's voiceover          words.json  its word times (voice.py check)
-music.*    the user's Suno track         audio/sfx/  short clips cut with sfx.py"""
+voice.wav  the finished narration         words.json  its word times (voice.py check)
+music.*    the score, Suno or built-in  audio/sfx/  short clips cut with sfx.py"""
 import json, os
 from soundstage import *
 

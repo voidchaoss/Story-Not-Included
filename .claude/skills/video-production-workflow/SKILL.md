@@ -92,7 +92,7 @@ One stop, one message, three short answers. Ask for them together, so that choos
 **Stop.** Do not start pictures. The two choices are independent, and neither is the better one: the user picks per film. Read the answers like this:
 
 - **Approved, both choices clear:** go on at once, as in the table below.
-- **Approved, a choice missing:** ask for just that one, once, in a line. "You decide" and "do it all yourself" mean built-in.
+- **Approved, a choice missing:** act on what is clear and end the same message with that one question. Only a missing voice choice holds up the work. "You decide" and "do it all yourself" mean built-in.
 - **Changes asked, choices given:** write the choices down, revise, and ask only for the approval again.
 - **Chosen before you asked** ("make the voice yourself this time"), or for all films ("always use Suno"): write it down, say it back in a line, and do not ask again.
 - **They change their mind later:** always possible. Say what it moves, in one sentence, and switch.
@@ -104,7 +104,7 @@ One stop, one message, three short answers. Ask for them together, so that choos
 | Own | Built-in | Ask for the voiceover only. When it arrives, compose to its real timing and go on |
 | Own | Suno | Ask for both files. Start when the voiceover arrives, and remind them once about the track |
 
-Everything waits for the voice, because its timing sets every cut. Nothing waits for the music until the preview.
+"Own" covers their real voice and any voice tool they use. Everything waits for the voice, because its timing sets every cut. Nothing waits for the music until the preview. While you wait for a voiceover, the project stays in stage 3. The only thing worth doing meanwhile is installing a built-in tool they chose.
 
 - **For whatever they make themselves,** put the text into the message as blocks to copy, and say what to send: one clean WAV of the voice without music or effects, or an instrumental track, with one sentence about rights if they earn from the channel. Leave out the blocks and requests for what you make.
 - **What you make yourself** follows [`references/voice-and-music.md`](references/voice-and-music.md) and meets the same standard as a delivered file. Send the finished narration as soon as it exists, say that a different voice is cheapest to change now, and keep working without waiting for an answer.
