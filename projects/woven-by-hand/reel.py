@@ -101,7 +101,7 @@ def s1(S, t):
         S.word(WF("WOVEN", "hero", 8.8), ox, oy + 5.75, -1.0, fn=rise(t, 2.40, 3.6, .035, .62), tint=CREAM, shadow=(.07, -.12, 14, .7))
         for i in range(0, 7, 2): S.ribbon(tex("thread"), sag(st[i], st[i + 1], -.10, 12), .24, b=ez(t, 2.45 + i * .06, .35), shadow=(.03, -.07, 5, .7))
         S.quad(tex("handL"), ox - 2.0, oy - 1.9 + mix(-2.6, 0, pull), 1.0, w=8.6, r=(0, 0, 10 + drift(t, 8, 1.2)), flip=True, anchor=(.75, .3), shadow=(.35, -.5, 34, .55, -1), tint=(1.06, .98, .86))
-        E = (ex, ey + .40 + P3, 3.0); S.quad(tex("glow"), ex, ey + P3, 2.94, w=2.6, h=3.4, tint=PAPER, op=.30 * ez(t, 2.9, .8), blend=1); S.quad(tex("disc"), ex, ey + P3, 2.97, w=1.26, sx=.168, op=ez(t, 2.7, .7), tint=tuple(c * k for c, k in zip(PAPER, (.84, .87, .95))), dof=eye <= 0)
+        E = (ex, ey + .40 + P3, 3.0); S.quad(tex("glow"), ex, ey + P3, 2.94, w=2.6, h=3.4, tint=PAPER, op=.30 * ez(t, 2.9, .8), blend=1); S.quad(tex("disc"), ex, ey + P3, 2.97, w=1.26, sx=.168, op=ez(t, 2.7, .7), tint=tuple(c * k for c, k in zip(PAPER, (.90, .90, .88))), dof=eye <= 0)
         needle(S, E, 10.0, 0, [st[6], (ox + 1.7, oy - 4.0, 0), (ox + 3.0, oy - .8 + P3 * .6, 1.6), (ex + 1.5, ey + 1.75 + P3, 2.7), (ex + .28, ey + .85 + P3, 2.9)], [(ex - .30, ey + .56 + P3, 3.12), (ex - 1.1, ey + .95 + P3 + drift(t, 11, .1), 3.2), (ex - 2.3, ey + .55 + P3 + drift(t, 12, .16), 3.2)], .15, eye_y=.40)
         S.quad(tex("handR"), ox + .75, oy - 2.1 + mix(-2.6, 0, pull), 3.3, w=8.8, r=(0, 0, 12 + (1 - pull) * 10 + drift(t, 9, 1.0)), anchor=(.05, .35), shadow=(.35, -.5, 34, .55, -1.5), tint=(1.06, .98, .86))
         S.word(WF("by hand", "voice", 8.0), ox, oy - 5.75, .5, fn=focusin(t, 2.68, 2.4, .035, .55), tint=(RED[0] * 1.2, RED[1] * 1.3, RED[2] * 1.3), shadow=(.07, -.1, 14, .9))
@@ -148,7 +148,7 @@ def s3(S, t):
         lt = ez(t, 9.5 + i * .012, .5, .25, 1); hl = ez(t, 10.12, .5) if i == 8 else 0
         if hl: S.quad(S.white, -4.75, y + .02, -.05, w=9.9 * hl, h=1.02, anchor=(0, .5), tint=RED, op=(1 - u))
         S.quad(tex(f"code{i:02d}"), -4.55, y, 0, w=10.6, anchor=(0, .5), sx=1 + 5 * u, sy=1 - .86 * u, tint=CREAM, op=(1 - u) * lt * (1 if hot else .72))
-    S.word(WF("CODE", "hero", 9.2), .3, -3.1, 2.2, fn=rise(t, 10.62, 4, .035, .55, out=11.2), tint=CREAM, shadow=(.2, -.3, 24, .85))
+    S.word(WF("CODE", "hero", 8.0), -.25, -2.9, 2.2, fn=rise(t, 10.62, 4, .035, .55, out=11.2), tint=CREAM, shadow=(.2, -.3, 24, .85))
     S.quad(tex("blob"), .5 + 36 * pan * .95, -1.4, 2.0, w=15, h=6.5, tint=(.01, .012, .02), op=.86 * ez(t, 11.05, .5)); S.word(WF("copper", "voice", 8.4), .5 + 36 * pan * .95, -1.4, 2.2, fn=focusin(t, 11.18, 3, .03, .5), tint=hexc("#f0835a"), shadow=(.2, -.3, 24, .85))
     S.fx = dict(scratch=.4, bloom=.08, edge=1)
 
@@ -189,7 +189,7 @@ def s5(S, t):
         for i in range(int(130 / 2.3)): S.quad(tex("ringB"), -40 + i * 2.3, y0 + .9, z + .6, w=1.7, tint=(sh * 1.3,) * 3) if -34 < -40 + i * 2.3 < 36 else None
     for x, y, a in ((-3.6, 11.2, .5), (X2 + 3.4, 11.6, .5)): S.quad(tex("glow"), x, y - 6, -3, w=20, tint=warm, op=.34, blend=1)
     u = SNAP((t - 15.72) / .9); sw = math.exp(-1.7 * max(0, t - 15.9)) * math.cos(5.2 * max(0, t - 15.9)) * 7 * SOFT((t - 15.7) / .5); S.quad(tex("waltham"), 0, 9.9 + (1 - u) * 5, -.6, w=9.6, anchor=(.5, 0), r=(0, 0, -2 + sw), op=clamp((t - 15.72) / .12), shadow=(.4, -.6, 24, .6, -1))
-    S.word(WF("EVERY SINGLE", "hero", 9.6), X2, 8.1, -2.4, fn=rise(t, 17.60, 3, .03, .55), tint=CREAM, shadow=(.1, -.16, 18, .7)); S.word(WF("BIT", "hero", 5.5), X2, 3.9, -2.4, fn=rise(t, 18.24, 4, .03, .55), tint=RED, shadow=(.1, -.16, 18, .7))
+    S.word(WF("EVERY SINGLE", "hero", 9.6), X2, 8.1, -2.4, fn=rise(t, 17.60, 3, .03, .55), tint=CREAM, shadow=(.1, -.16, 18, .7)); S.word(WF("BIT", "hero", 5.4), X2, 3.45, -2.4, fn=rise(t, 18.24, 4, .03, .55), tint=RED, shadow=(.1, -.16, 18, .7))
     b1, b2 = drift(t, 21, .08, 4), drift(t, 22, .08, 4.4); Y = -9.8
     S.quad(tex("weaver1"), -.1, Y + b1, 0, h=15.4, anchor=(.5, 1), r=(0, 0, drift(t, 23, .7, 5)), shadow=(.8, -.5, 50, .6, -1.5), tint=(1.0, .95, .86)); S.quad(tex("weaver2"), X2, Y + b2 - 1.9, .2, h=15.6, anchor=(.5, 1), r=(0, 0, drift(t, 24, .7, 5.3)), shadow=(.8, -.5, 50, .6, -1.5), tint=(1.0, .95, .86))
     h1, h2 = (-1.25, Y + b1 + 8.65, .3), (X2 - .3, Y + b2 + 5.8, .6); S.ribbon(tex("thread"), curve([(-24, -2.5, 1), (-9, -2.6, .8), (h1[0] - .6, h1[1] - .25, .4), h1]), .22, shadow=(.12, -.2, 9, .5)); S.ribbon(tex("thread"), sag(h1, h2, 1.5, 60, .22, t), .22, shadow=(.12, -.2, 9, .5), b=ez(t, 15.0, 1.9, .35, 1, GLIDE)); S.ribbon(tex("thread"), curve([h2, (X2 + 1.6, h2[1] + 1.2 + drift(t, 9, .3, 3), 1.8), (X2 + 5.5, h2[1] + .2, 2.4), (X2 + 24, h2[1] - 1, 3)]), .22, shadow=(.12, -.2, 9, .5))
