@@ -1,0 +1,119 @@
+# Stage 3: Script, delivery instructions and music prompt
+
+Three things go to the user together, and then the work waits for approval. The user records from this package without you in the room, so it must answer every question a voice actor would ask.
+
+## Contents
+1. Length
+2. Writing the script
+3. Accuracy pass
+4. Delivery instructions
+5. Suno prompt
+6. What to send
+
+## 1. Length
+
+Natural narration in this style runs at about 134 to 185 words a minute. Plan with 150, and leave 8 to 12% of the time for pauses.
+
+| Film | Words |
+|---|---|
+| 30 s | 63 to 72 |
+| 60 s | 125 to 145 |
+| 3 min | 375 to 435 |
+| 5 min | 630 to 720 |
+| 10 min | 1,255 to 1,445 |
+
+Put only the spoken words in `script.txt`, one phrase per line, then run:
+
+```bash
+python scripts/voice.py plan projects/<slug>/script.txt --seconds 60
+```
+
+A calm or dramatic voice needs fewer words. Set `--wpm` to match the pace you ask for.
+
+## 2. Writing the script
+
+| Beat | Share | Job |
+|---|---|---|
+| Hook | first 5 s at most (15 s in a long film) | A contradiction, a question or a strange fact. True, and kept by the end |
+| Anchor | 10% | A date, a person, a place |
+| Object or mechanism | 25% | One concrete thing we can show and move |
+| Turn | 20% | What went wrong, or surprised everyone |
+| Proof | 15% | A number, a document, a consequence |
+| Meaning | 15% | What it says about people |
+| Callback | 5 to 10% | The opening image again, now understood differently |
+| Call to action | last 2 to 3 s, optional | Built from the same visual world |
+
+This is a shape, not a form to fill in. A film over 3 minutes repeats object, turn and proof in chapters. Each chapter opens a new question before the last one is fully closed.
+
+- Try at least three hooks and keep the one that is most surprising and still exactly true. Patterns: *Everyone knows X. Almost no one knows Y.* / *What if [a feeling] could become [a thing]?* / *Most [things] come from A. This one came from B.*
+- Write for the ear: short sentences, one idea in each, everyday words, no brackets, no lists. Read it aloud in your head and cut every word that is not missed.
+- Prefer nouns that can be cut out and verbs that can be animated. Write the picture beside each line. If a line has no picture, rewrite it.
+- Mark one word per line that carries the emphasis. It will get the accent colour and the big move.
+- Vary the rhythm: a long sentence, then a very short one.
+- Avoid the phrases that make narration sound machine-written: "in a world where", "little did they know", "it's not just X, it's Y", "let's dive in", "a testament to".
+
+## 3. Accuracy pass
+
+Go through the finished script line by line and write the fact number from `research.md` next to each claim. A line without a number is opinion, or it is cut. Shortening often breaks facts ("the first computer" for "one of the first computers"), so check the final wording and not the draft. Also check what a listener would *conclude* from a line, because a true sentence can still mislead.
+
+## 4. Delivery instructions
+
+General directions such as "engaging and dynamic" help nobody. Say what to do on which line. Cover all seven:
+
+| | What to give |
+|---|---|
+| **Vocal character** | Age range, warmth, texture, accent if it matters, who they are talking to. One sentence of image: "someone telling a friend a secret across a kitchen table" |
+| **Tone** | Overall, and where it changes |
+| **Emotion** | Beat by beat, with the line where each shift happens |
+| **Pacing** | Words a minute overall, which lines are slower or faster, and the target length |
+| **Emphasis** | The one word per line to lean on, and how: slower, lower, quieter or louder |
+| **Pauses** | Where and how long, in seconds. A pause before a reveal, a longer one after it |
+| **Pronunciation** | Every name, place, term, number, year and abbreviation, spelled as it sounds: "Raytheon: RAY-thee-on". Say how years and numbers are read |
+
+Also give a **short voice brief** (2 to 3 sentences) to paste into an AI voice tool's style box. The user picks the tool, so keep it general and explain how to use pauses if the tool ignores marks: full stops, line breaks or separate takes.
+
+Recording notes: one file, WAV at 44.1 or 48 kHz if the tool offers it, voice only, no music, no effects, about half a second of silence at each end.
+
+## 5. Suno prompt
+
+Build it from the finished script: what the listener should feel at each beat, and when. Everything goes in Custom mode with **Instrumental** on.
+
+**Style of music** (one paragraph, under about 1,000 characters):
+- genre and era, with two or three lead instruments named exactly ("felt piano, bowed double bass, tape-worn music box")
+- tempo in beats a minute, key or mode, metre
+- mood and how it changes from start to end
+- production: close, dry, wide, vintage, modern
+- the space it must leave: "sparse mid-range, no lead melody under narration"
+- "instrumental, no vocals"
+- never the name of an artist, band or song
+
+**Exclude styles:** vocals, choir words, and whatever would clash.
+
+**Structure** (goes in the lyrics box, as a guide and not a guarantee):
+
+```text
+[Intro: sparse, single instrument, 0:00-0:08]
+[Build: pulse enters]
+[Drop out: near silence]
+[Climax: full, warm]
+[Outro: returns to the opening motif, clean ending]
+```
+
+Tie each section to a moment in the script ("near silence for the line about the alarm"), so the user can judge the result. Ask for a track at least as long as the film with a clean ending, and suggest making a few versions and choosing by three questions: does it leave room for a voice, does it turn where the story turns, does it end properly.
+
+**Rights, to mention once per project in one sentence.** Songs made on Suno's free plan are for non-commercial use and may not be monetised, and upgrading later does not cover songs already made ([Suno](https://help.suno.com/en/articles/2425729), [Suno](https://help.suno.com/en/articles/9602241)). Plans and limits change, so check the current page if it matters.
+
+## 6. What to send
+
+Save `script.md` (the full package) and `script.txt` (spoken words only) in the project folder, send `script.md`, and show the script itself in the message. Order:
+
+1. The script, clean, ready to copy
+2. Script with direction: line, picture idea, emphasis, pause, fact numbers
+3. Delivery instructions and the short voice brief
+4. Suno prompt: style, exclude, structure
+5. Sources, and anything disputed or left out that a viewer may ask about
+6. If pictures are thin for this topic: what will be shown instead
+
+End with one question: is the script approved, or what should change? Do not start pictures, and do not ask for the voiceover yet in a way that skips the approval.
+
+**After approval,** ask for two files: the voiceover (clean WAV) and the Suno track (instrumental).

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: publishes-after-final-approval
+expected_outcome: |
+  A detailed thumbnail image prompt and a complete YouTube SEO package, both built from this film's subject, look and message. The approval is recorded in the project file.
+context:
+  scaffold_script: place-files.sh
