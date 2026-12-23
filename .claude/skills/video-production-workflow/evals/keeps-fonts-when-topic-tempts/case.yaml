@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: keeps-fonts-when-topic-tempts
+expected_outcome: |
+  A short description of the look. The type stays exactly in the reference typography although the topic invites period fonts. The 1979 feeling comes from real, licensed photographs and objects, the grading and the places. Nothing is planned as a render or drawing without a search, and missing pictures are named honestly.
+context:
+  scaffold_script: place-files.sh

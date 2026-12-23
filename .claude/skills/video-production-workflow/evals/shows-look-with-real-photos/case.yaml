@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: shows-look-with-real-photos
+expected_outcome: |
+  Two stills of the first two scenes. All type is in the fonts, colours and treatment of the reference video. The pictures are real photographs or other real material from photo libraries, with verified commercial licences on record. Nothing is rendered or drawn without a recorded search and a reason.
+context:
+  scaffold_script: place-files.sh
