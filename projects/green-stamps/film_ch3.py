@@ -21,7 +21,7 @@ def s1(S, t):                                                                   
 def s2(S, t):                                                                         # $2.65 on the desk
     tw = W(27, "two"); s6 = W(27, "sixtyfive"); bk = L(28)
     S.camera(rig(t, dict(x=0, y=.6, d=16.5, el=-14, az=-5, ro=2), (98.6, 2.6, dict(d=17.6, el=-8, az=4, ro=-1)), (tw - .6, 1.8, dict(y=.2, d=16.2, az=-3)), (bk - .3, 1.9, dict(d=18.2, y=-.4, az=3, el=-5)), seed=33, ap=.3, add=dict(x=17*T_[0].inn(t), y=17*T_[1].out(t))))
-    desk(S); k = ez(t, bk - .2, 1.2); y = 2.0 + 2.6*k; lab(S, "1,200 STAMPS COST THE STORE", 0, 7.0, .2, 9.2, t, W(27, "twelve") - .2, bk - .2, c=MANILA, h=.95)
+    desk(S); k = ez(t, bk - .2, 1.2); y = 2.0 + 2.6*k; lab(S, "1,200 STAMPS COST THE STORE", 0, 7.0, .2, 9.2, t, W(27, "twelve") - .2, tw - .55, c=MANILA, h=.95)
     for i in range(12):                                                              # twelve sheets of a hundred
         a = SNAP((t - 98.75 - i*.075)/.7); g = ez(t, tw - .75 + i*.035, .9)
         if a > 0 and g < 1: S.quad(tex("st_sheet"), (i % 4 - 1.5)*2.3 + rng(i, -.1, .1), 3.6 - (i // 4)*2.75 - 15*g + 8*(1 - a), .05 + .01*i, w=2.05, r=(0, 0, rng(i, -5, 5, 1) + 30*(1 - a)), op=min(1, 3*a), shadow=(.08, -.12, 12, .4))
@@ -59,7 +59,7 @@ def s4(S, t):                                                                   
                 if r == 0 and abs(c) < 1: continue
                 x, z = c*5.4 + (r % 2)*1.4 + (1.9 if c > 0 and r == 0 else -1.9 if c < 0 and r == 0 else 0), -5.6*r - 3.4; S.quad(tex("crate"), x + rng(r*31 + c*7 + lv, -.14, .14), FY + lv*4.05, z, h=4.7, anchor=(.5, 1), shade=(.92 - .09*r)*mix(.13, 1, pb), sat=.85)
     stand(S, "lamp", -.4, FY, 0, 7.2, sh=.6); u = ez(t, W(31, "three") - .9, .9); tag(S, "tag_3", 2.35, -.2 + 9*(1 - u), .5, 4.0, rz=-3 + swing(t, W(31, "three") - .15, 10, 1.7, 1.0), string=(.5, 1.0 + 9*(1 - u), .1))
-    hero(S, "WHOLESALE", 0, 14.4, -5.0, 17.5, t, w - .45, c=CREAM, shadow=(.1, -.14, 26, .7)); lab(S, "S&H PAID", 0, 17.0, -5.0, 6.4, t, L(32) + .1, c=MANILA, h=1.7, shadow=(.1, -.14, 26, .7))
+    hero(S, "WHOLESALE", 0, 14.4, -5.0, 14.6, t, w - .45, c=CREAM, shadow=(.1, -.14, 26, .7)); lab(S, "S&H PAID", 0, 17.0, -5.0, 6.4, t, L(32) + .1, c=MANILA, h=1.7, shadow=(.1, -.14, 26, .7))
 
 def s5(S, t):                                                                         # the 1957 report; a row of coins, half to two thirds of it
     rp = L(33) - .5; co = W(34, "spent") - .5; hf = W(34, "half"); tt = W(34, "two"); mv_ = ez(t, L(34) - .35, 1.6)
@@ -68,7 +68,7 @@ def s5(S, t):                                                                   
     lab(S, "STAMP COMPANIES", 2.35, 6.4, .4, 5.0, t, L(34) - .1, c=CREAM, h=.95); lab(S, "SPENT ON GOODS", 2.35, 5.2, .4, 5.0, t, W(34, "spent") - .2, c=MANILA, h=.95)
     for i in range(12):
         c, r = i % 4, i // 4; a = SNAP((t - co - i*.05)/.6); go = (ez(t, hf - .35 + i*.05, .7) if i < 6 else ez(t, tt - .2 + (i - 6)*.09, .7) if i < 8 else 0); lit = go; x = (c - 1.5)*2.35; y = 1.5 - r*2.35; coin(S, 50, x, y + 12*(1 - a), .2 + .8*pulse(t, (hf - .3 + i*.05) if i < 6 else (tt - .2), .25, .45)*(i < 8), 2.1, rng(i, -14, 14), op=min(1, 3*max(0, a)), tint=mix((1, 1, 1), (.42, 1.02, .66), lit), shade=1 - .45*(1 - lit)*ez(t, hf - .4, .8))
-    voice(S, "half", -2.6, -5.3, .5, 3.0, t, hf - .3, c=hexc("#5fdc9c"), h=1.9); lab(S, "TO", -.35, -5.2, .5, 1.2, t, W(34, "to") - .1, c=CREAM, h=.95); voice(S, "two thirds", 2.55, -5.3, .5, 4.6, t, tt - .25, c=hexc("#5fdc9c"), h=1.9)
+    voice(S, "half", -3.0, -5.3, .5, 2.7, t, hf - .3, c=hexc("#5fdc9c"), h=1.9); lab(S, "TO", -.95, -5.2, .5, 1.2, t, W(34, "to") - .1, c=CREAM, h=.95); voice(S, "two thirds", 1.95, -5.3, .5, 4.4, t, tt - .25, c=hexc("#5fdc9c"), h=1.9)
 
 def s6(S, t):                                                                         # stamps blow away; a trillion
     tr = W(36, "trillion"); S.camera(rig(t, dict(x=0, y=.2, d=16, az=-7, el=2), (132.1, 2.4, dict(d=17.8, az=4)), (L(36) - .5, 2.0, dict(d=16.6, y=.7, az=-4)), (tr - .3, 2.0, dict(d=18.4, y=.4, az=3)), seed=41, ap=.3, add=dict(x=17*T_[4].inn(t), y=-17*T_[5].out(t))))
@@ -103,7 +103,7 @@ def s8(S, t):                                                                   
             e = ez(t, ta + (i - i0)*.25, .7)*(1 - ez(t, te, .5)); 
             if e > 0: wl = (3.9, 4.45, 4.7, 4.45, 5.25, 5.0, 4.15)[i]; S.quad(tex("bar"), X - wB + .62 + wl*e/2, ly(i) - .02, .30, w=wl*e, h=.62, tint=GREEN, op=.30)
     u = ez(t, W(40, "not") - .4, .7)*(1 - ez(t, L(41) - .5, .5))
-    if u > 0: S.quad(tex("bar"), X - wB/2, 6.35, .5, w=7.2*u, h=1.35, tint=INK, shadow=(.12, -.16, 16, .4)); lab(S, "THE STAMPS ARE NOT YOURS", X - wB/2, 6.35, .6, 6.5, t, W(40, "not") - .3, L(41) - .5, c=CREAM, h=.85)
+    if u > 0: lab(S, "THE STAMPS ARE NOT YOURS", X - wB/2, 6.35, .6, 6.5, t, W(40, "not") - .3, L(41) - .5, c=CREAM, h=.85)
 
 def s9(S, t):                                                                         # forty-three court orders
     f0 = 162.25; f1 = W(42, "fortythree"); n = 43; ts = [f0 + (f1 + .25 - f0)*(i/42)**.60 for i in range(n)]

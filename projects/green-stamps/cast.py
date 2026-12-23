@@ -57,7 +57,7 @@ def build_all():
     for f in range(36): I(f"fire{f:02d}", None, 1., 24)
     paint("blob", disc("#000000", 256, .8)); paint("glow", disc("#fff0cf", 256, 1.2)); paint("gglow", disc("#4fe39a", 256, 1.2)); paint("eglow", disc("#ff9a4a", 256, 1.2)); paint("dot", disc("#ffffff", 128)); paint("string", strand("#d8cbab", twist=9), wrap=True); paint("cord", strand("#f4eee0", 32, 128, 4), wrap=True)
     x = np.linspace(-1, 1, 512); g = np.dstack([np.zeros((512, 8, 3)), np.repeat((np.clip(np.abs(x), 0, 1)**2.4)[:, None], 8, 1)]).astype("f4"); paint("vfade", g)
-    m = np.ones((64, 64, 4), "f4"); paint("bar", m, pad=6); r = np.ones((200, 200, 4), "f4"); yy, xx = np.mgrid[-1:1:200j, -1:1:200j]; r[..., 3] = np.clip((.985 - np.maximum(np.abs(xx), np.abs(yy)))*200, 0, 1)*np.clip((np.maximum(np.abs(xx), np.abs(yy)) - .93)*200, 0, 1); paint("frame", r)
+    m = np.ones((600, 600, 4), "f4"); paint("bar", m, pad=3); r = np.ones((200, 200, 4), "f4"); yy, xx = np.mgrid[-1:1:200j, -1:1:200j]; r[..., 3] = np.clip((.985 - np.maximum(np.abs(xx), np.abs(yy)))*200, 0, 1)*np.clip((np.maximum(np.abs(xx), np.abs(yy)) - .93)*200, 0, 1); paint("frame", r)
     for i, (c, w2) in enumerate((("#ffffff", 6), )):                                  # dashed box for 'something is missing here'
         q = np.zeros((300, 520, 4), "f4"); q[..., :3] = 1
         for x0 in range(0, 520, 52): q[0:12, x0:x0+30, 3] = q[-12:, x0:x0+30, 3] = 1
@@ -66,8 +66,15 @@ def build_all():
 
 # ---------- sets ----------
 def wall(S, n, z=-14, d=18, travel=4, y=0, **k): backdrop(S, n, z, d, y=y, travel=travel, extra=1.7, **k)
-def floor(S, n, y, z=-4, w=44, d=30, haze=.5, **k):
-    S.quad(tex(n), 0, y, z, w=w, h=d, r=(-90, 0, 0), dof=False, **k)
+def _skip0(q):                                                                      # nothing is drawn for a width or height of zero (lines that grow)
+    def f(s, tx, x=0, y=0, z=0, w=None, h=None, *a, **k): return None if (w is not None and w < .004) or (h is not None and h < .004) else q(s, tx, x, y, z, w, h, *a, **k)
+    return f
+if not getattr(Stage, "_skip0", False): Stage.quad = _skip0(Stage.quad); Stage._skip0 = True
+def floor(S, n, y, z=-4, w=44, d=30, haze=.5, op=1., **k):
+    """Lies flat. Built from strips, so the part behind the camera can be left out."""
+    m = 30; q = tex(n); Z = np.linspace(z - d/2, z + d/2, m + 1); P = np.array([(x, y, zz) for zz in Z for x in (-w/2, w/2)], "f8"); uv = np.array([(u, i/m) for i in range(m + 1) for u in (0, 1)], "f4"); dd = -((P - S.C) @ S.R.T)[:, 2]
+    T = [tr for i in range(m) for tr in ((2*i, 2*i + 1, 2*i + 3), (2*i, 2*i + 3, 2*i + 2)) if min(dd[j] for j in tr) > .3]
+    if T: S.add(q, P, uv, T, op=op, dof=False, **k)
     if n == "desk" and haze: S.quad(tex("blob"), 0, y + .6, z - d/2 + 5, w=w*1.6, h=13, op=haze, dof=False)
 def glow(S, x, y, z, w, op, n="glow"): S.quad(tex(n), x, y, z, w=w, h=w, blend=1, op=op, dof=False)
 def pool(S, x, y, z, w, d, op, n="glow"): S.quad(tex(n), x, y, z, w=w, h=d, r=(-90, 0, 0), blend=1, op=op, dof=False)          # light lying on a floor
@@ -85,7 +92,7 @@ def voice(S, s, x, y, z=1, w=6., t=0, t0=0, out=None, c=GREEN, h=99, **k): retur
 def dateline(S, s, x, y, z, t, t0, out=None, w=6., c=CREAM, bg=INK):
     """Caption on a dark paper strip: what and when an archive picture is."""
     wd = textw(s, "mono", w - .7, height=.62); u = ez(t, t0 - .15, .7)*(1 - (ez(t, out, .5) if out else 0)); L_ = wd.w + .7
-    if u > .01: S.quad(tex("bar"), x - L_/2*(1 - u)*0, y, z - .02, w=L_*u, h=wd.em*1.75, tint=bg, shadow=(.08, -.1, 12, .35)); S.word(wd, x, y - wd.em*.30, z, fn=rise(t, t0, wd.em, out=out), tint=c)
+    if u > .01: S.quad(tex("bar"), x - L_/2*(1 - u)*0, y, z - .02, w=L_*u, h=wd.em*1.75*min(1, .12 + 1.5*u), tint=bg, shadow=(.08, -.1, 12, .35)); S.word(wd, x, y - wd.em*.30, z, fn=rise(t, t0, wd.em, out=out), tint=c)
 _CW = {"1": .62, ".": .36, ",": .36, "$": .74, "%": 1.08, " ": .3, "¢": .62}
 def digits(S, s, x, y, z, em, c=INK, op=1., al="c", role="hero", blur=0, **k):
     """A number that may change every frame: every figure keeps its own cell, so nothing jitters."""
@@ -94,6 +101,15 @@ def digits(S, s, x, y, z, em, c=INK, op=1., al="c", role="hero", blur=0, **k):
         if ch != " ": S.word(text(ch, role, em), X + a/2, y - em*.34, z, tint=c, op=op, blur=blur, **k)
         X += a
     return sum(w)
+
+def hud(S, d=9.):                                                                   # a plane fixed to the camera, d away: M for things that pass in front of the lens (half size at d=9: 5.4 x 9.6)
+    R = S.R.T; return R, S.C + R @ np.array([0, 0, -d], "f8")
+def street(S, t, FY=-5.2, road=True, sky="sky", seed=0, ground="cream", shade=.82):
+    S.quad(tex(sky), 0, 12, -72, w=300, h=130, dof=False)
+    for i in range(3): S.quad(tex("cloud"), (-15, 13, 2)[i] + .22*(t % 60 - 30) + seed, (21, 27, 34)[i], -60, w=(20, 26, 18)[i], op=.7 if sky == "sky" else .2)
+    floor(S, ground, FY - .1, z=-26, w=120, d=90, shade=shade)
+    if road:
+        for i in range(8): S.quad(tex("road"), 0, FY - .04, 12 - 10*i, w=7.2, h=10.05, r=(-90, 0, 0), dof=False)
 
 # ---------- the book ----------
 BA = 1840/1290                                                                       # height for a width of 1

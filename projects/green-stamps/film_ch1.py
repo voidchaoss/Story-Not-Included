@@ -45,7 +45,7 @@ def s3(S, t):
         S.quad(tex("cream"), PX, PY, -2.2, w=12.4, h=17.6, r=(0, 0, 0), shadow=(.4, -.5, 40, .6, -.8)); S.quad(tex("bar"), PX, PY + 5.35, -2.15, w=11.2, h=.05, tint=INK); w_ = lambda s, y, ww, t0, c=INK, role="hero", h=99: S.word(textw(s, role, ww, height=h), PX, y, -2.1, tint=c, fn=rise(t, t0, 1))
         w_("1966", PY + 6.0, 6.8, W(6, "1966") - .35); w_("CATALOG", PY + 4.35, 6.4, W(6, "catalog") - .25, DGREEN, "info", 1.35)
         for i, (n, h, x) in enumerate((("lamp", 2.6, -4.3), ("cup", 1.5, -4.2), ("glass", 1.7, 4.3))): S.quad(tex(n), PX + x, PY + (2.2, -1.2, 1.9)[i], -2.12, h=h, sat=.2, op=.42)
-        lab(S, "STAINLESS STEEL COFFEEPOT", PX, -5.55, -1.0, 7.2, t, W(6, "steel") - .2, c=INK, h=.72)
+        lab(S, "STAINLESS STEEL COFFEEPOT", PX, -5.55, -1.0, 7.2, t, W(6, "steel") - .2, L(7) - .35, c=INK, h=.72)
     pool(S, 0, FY + .02, 1, 12, 7, .10*r, "gglow"); lf = add_(t, -10.5, (12.35, 1.9, 10.5)); px = add_(t, 0, (L(6) - .2, 1.5, -.75)); o = ez(t, 12.4, .8)
     stand(S, "pot", px, FY, 0, add_(t, 7.4, (L(6) - .3, 1.5, -.4)), lift=lf if lf < 0 else 0, sh=.6*pg, shade=add_(t, .25, (12.5, 1.6, .85)), op=o)
     sx = add_(t, -6, (13.2, 1.7, 13, GLIDE)); glow(S, sx, 0, .6, 5, .12*pulse(t, 13.2, .8, .9))
@@ -56,7 +56,7 @@ def s3(S, t):
 
 def s4(S, t):
     FY, HH, Wb = -7.0, .86, 5.4; tb = [W(9, "eight") - .45 + i*.33 for i in range(8)]; cnt = sum(ez(t, x + .30, .30, e=SOFT) for x in tb); pull = ez(t, L(11) - .1, 1.6); up = ez(t, W(11, "follow") - .7, 1.9); far = ez(t, W(11, "way") - .5, 1.6)
-    S.camera(rig(t, dict(x=0, y=-3.5, d=15, az=-8, el=7), (22.9, 1.5, dict(y=-2.2)), (24.0, 2.8, dict(y=0, d=18.5, az=4, el=5)), (L(10) + .1, 1.6, dict(y=1.1, d=18.5, az=-5, el=4)), (W(10, "twentyfour") - .8, 1.2, dict(y=1.9, x=.4, d=16, az=2)), (L(11) - .3, 1.9, dict(x=1.0, y=-2.9, z=3.0, d=17, az=9, el=14, f=4)), (W(11, "follow") - .7, 2.0, dict(x=1.2, y=-6.3, z=6.0, d=15, az=0, el=56, f=5)), (W(11, "all") - .5, 2.2, dict(d=10.5, ro=-9, y=-6.4, z=5.2, f=5)), seed=8, ap=.30, add=dict(y=17*A3.inn(t), x=17*OUT.out(t))))
+    S.camera(rig(t, dict(x=0, y=-3.5, d=15, az=-8, el=7), (22.7, 1.4, dict(y=-1.2, d=16.5)), (23.2, 2.4, dict(y=.1, d=18.8, az=4, el=5)), (L(10) + .1, 1.6, dict(y=1.1, d=18.5, az=-5, el=4)), (W(10, "twentyfour") - .8, 1.2, dict(y=1.9, x=.4, d=16, az=2)), (L(11) - .3, 1.9, dict(x=1.0, y=-2.9, z=3.0, d=17, az=9, el=14, f=4)), (W(11, "follow") - .7, 2.0, dict(x=1.2, y=-6.3, z=6.0, d=15, az=0, el=56, f=5)), (W(11, "all") - .5, 2.2, dict(d=10.5, ro=-9, y=-6.4, z=5.2, f=5)), seed=8, ap=.30, add=dict(y=17*A3.inn(t), x=17*OUT.out(t))))
     wall(S, "night", travel=17, y=4); glow(S, 0, 3, -13, 36, .18, "gglow"); floor(S, "desk", FY, z=2, w=70, d=40, shade=.42); pool(S, 0, FY + .03, 2, 26, 20, .14)
     o = ez(t, 23.3, .6)*(1 - ez(t, L(11) - .2, .7)); k = ez(t, W(10, "bought") - .3, 1.0)
     digits(S, f"${int(round(cnt*120))}", add_(t, 0, (W(10, "bought") - .3, 1.1, 0)), 6.55, -4.5, 4.0, CREAM, o, blur=(1 - o)*20); lab(S, "OF SHOPPING", 0, 4.35, -4.4, 7, t, W(9, "shopping") - .3, L(11) - .2, MANILA, h=.9)

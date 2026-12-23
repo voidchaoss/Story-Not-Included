@@ -44,9 +44,9 @@ def s2(S, t):                                                                   
     for i, (x, y) in enumerate(P):
         u = SNAP((t - (t17 + .75 + i*(five - t17 - .85)/4))/.65)
         if u > 0: S.quad(tex(f"week{i+1}"), x, CY + y, .1 + i*.04 + 4*(1 - u), w=2.95, r=(40*(1 - u), 0, rng(i, -5, 5) + 25*(1 - u)), op=min(1, u*3), shadow=(.14, -.2, 16, .4))
-    lab(S, "A CITY FAMILY IN THE 1950s", 0, CY + 6.6, .1, 9.0, t, W(17, "city") - .3, h=.95); voice(S, "of food", 0, CY - 3.55, .8, 4.6, t, W(17, "food") - .45, c=DGREEN)
+    lab(S, "A CITY FAMILY IN THE 1950s", 0, CY + 6.6, .1, 9.0, t, W(17, "city") - .3, h=.95); voice(S, "of food", 0, CY - 3.25, .8, 4.6, t, W(17, "food") - .45, c=DGREEN)
     for i, (n, h, x) in enumerate((("cereal", 3.0, -3.2), ("milk", 2.8, -1.45), ("bread", 1.45, 2.6), ("can1", 1.9, .35), ("can3", 1.9, 4.05))):
-        u = ez(t, t17 - .75 + i*.12, .95); S.quad(tex(n), x, CY - 9.2 + 3.0*u + (0 if n != "bread" else -.2), 1.8 + .3*(i % 2), h=h, anchor=(.5, 1), shadow=(.2, -.2, 18, .35))
+        u = ez(t, t17 - .75 + i*.12, .95); S.quad(tex(n), x, CY - 10.1 + 3.0*u + (0 if n != "bread" else -.2), 1.8 + .3*(i % 2), h=h, anchor=(.5, 1), shadow=(.2, -.2, 18, .35))
 
 def s3(S, t):                                                                         # the redemption center, then a shelf: one lamp, or six glasses
     X2 = 15.5; tl = W(19, "lamp"); six = W(19, "six")
@@ -68,7 +68,7 @@ def s4(S, t):                                                                   
     y6 = W(20, "1896") if True else 0; S.camera(rig(t, dict(x=-1.0, y=3.3, d=7.4, az=5, ro=3), (67.1, 2.9, dict(x=.4, y=2.6, d=9.4, az=-3, ro=1)), (W(20, "company") - .7, 1.9, dict(x=0, y=-.2, d=18.2, az=3, ro=-1)), seed=17, ap=.28, add=dict(y=17*A3.inn(t), x=-17*A4.out(t))))
     wall(S, "wood", -9, 18, 10, shade=.62); glow(S, 0, 3, -8, 24, .16); S.quad(tex("ph_puck"), 0, .9, 0, h=14.6, r=(0, 0, 1.5), shadow=(.4, -.55, 40, .6, -.8))
     a = y6 - .85; u = ez(t, a, .9)
-    if u: S.quad(tex("bar"), 0, -4.35, 1.4, w=9.2*u, h=2.9, tint=INK, shadow=(.2, -.25, 22, .5)); hero(S, "1896", 0, -4.35, 1.5, 6.6, t, a + .2, c=CREAM); lab(S, "THE COMPANY IS FOUNDED", 0, -2.42, 1.6, 7.6, t, a + .1, c=CREAM, h=.82, shadow=(.04, -.06, 14, .95))
+    if u: S.quad(tex("bar"), 0, -4.35, 1.4, w=9.2*ez(t, a, .7), h=.12 + 2.78*ez(t, a + .15, .75), tint=INK, shadow=(.2, -.25, 22, .5)); hero(S, "1896", 0, -4.35, 1.5, 6.6, t, a + .2, c=CREAM); lab(S, "THE COMPANY IS FOUNDED", 0, -2.42, 1.6, 7.6, t, a + .1, c=CREAM, h=.82, shadow=(.04, -.06, 14, .95))
     dateline(S, "PUCK MAGAZINE, 1907", 0, 7.0, 1.4, t, W(20, "old") - .1, w=7.2)
     for i, k in enumerate(("lion", "eagle", "crown")): e = ez(t, 67.3 + i*.2, 2.2); stamp(S, (-4.6, 4.7, 4.4)[i] + (1 - e)*(-5, 5, 5)[i], (-1.6, 4.4, -1.0)[i] + drift(t, i, .3), (3.2, 4.2, 5.0)[i], 2.2, (-14, 12, -20)[i] + drift(t, i + 3, 5), kind=k, shade=.85)
 
