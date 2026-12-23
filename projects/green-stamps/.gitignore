@@ -1,0 +1,9 @@
+# rebuilt from originals/ (make/voice_edit.py, ffmpeg), or too large
+voice.wav
+music.wav
+mix.wav
+audio/
+sounds/
+.render/
+layers/
+assets/raw/*.tif
