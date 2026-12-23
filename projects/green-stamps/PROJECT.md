@@ -1,7 +1,7 @@
 # Who Really Paid for Green Stamps
 
-**Stage now:** 4 Production, checkpoint "rough preview" (animation, sound and mix done)
-**Waiting for:** the user's approval of the rough preview, then the final render
+**Stage now:** 4 Production, final render running
+**Waiting for:** nothing. Next stop: the finished film, for the user's approval
 
 | | |
 |---|---|
@@ -16,7 +16,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 | Checkpoint | Version shown, date | Result, in the user's words |
 |---|---|---|
 | Script | Version 1, 2026-12-23 | approved, 2026-12-23: "Approve, I make both" |
-| Rough preview | Version 1, 2026-12-23 | |
+| Rough preview | Version 1, 2026-12-23 (4:25, commit 26388ad) | approved, 2026-12-23: "Render final version" |
 | Final video | | |
 | Publishing package | | |
 
@@ -25,7 +25,7 @@ Asked together with the script approval. "Own" means the user makes and sends it
 
 | | Choice: own / built-in | Chosen on, in the user's words | File, and its state |
 |---|---|---|---|
-| Voice | own | 2026-12-23: "Approve, I make both" | received 2026-12-23. `originals/narration.flac`, 255.4 s, 24 kHz, clean. One slip at 18.5 s: "one little grown stamp". Patched with the user's own "Green" from another line. **Tell the user and offer a new take of that line.** 13 pauses lengthened (`make/voice_edit.py`), film voice 265.3 s |
+| Voice | own | 2026-12-23: "Approve, I make both" | received 2026-12-23. `originals/narration.flac`, 255.4 s, 24 kHz, clean. One slip at 18.5 s: "one little grown stamp". Patched with the user's own "Green" from another line. Told at the preview, new take offered, preview approved without one. 13 pauses lengthened (`make/voice_edit.py`), film voice 265.3 s |
 | Music | own (Suno) | 2026-12-23: "Approve, I make both" | received 2026-12-23. `originals/background-music.flac`, 230.9 s, C minor, about 92 BPM. Shorter than the film: so it stops after "So who?", at "But hold on" and through chapter 4 (173 to 195 s), and about 6 s of it are heard twice. Placement is at the end of `mix.py`. Never sped up |
 
 Built-in voice: which `voices/N.wav`, so that later films can keep the same narrator:
