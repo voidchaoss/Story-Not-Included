@@ -19,7 +19,7 @@ def s1(S, t):                                                                   
         for n, x, hh, a in (("cl_milk", -1.05, 2.35, mk), ("bread", 2.55, 1.65, br)): u = SNAP((t - a - r*.10)/.7); stand(S, n, x, y, -.1, hh, lift=8*(1 - u), sh=.4*u, op=min(1, 3*max(0, u)), rz=12*(1 - u))
         for i, (n, x) in enumerate((("shelf8", -1.05), ("shelf9", 2.55))): u = SNAP((t - pr - i*.14 - r*.08)/.6); S.quad(tex(n), x, y - .85 + 1.2*(1 - u), .3, w=2.35, op=min(1, 3*max(0, u)), shadow=(.08, -.12, 10, .5))
     for i in range(3): u = SNAP((t - W(86, "stamps") + .55 - i*.12)/.65); stamp(S, 4.55, Y2 + 3.75 + i*.95 + 6*(1 - u), .1 + .1*i, 1.35, (-9, 6, -4)[i] + 40*(1 - u), op=min(1, 3*max(0, u)))
-    e = ez(t, W(86, "stamps") - .3, .7); S.quad(tex("dash"), 4.4, Y2 - 2.35, .1, w=2.5, h=2.2, tint=MAN, op=.9*e); lab(S, "NO STAMPS", 4.4, Y2 - 2.35, .2, 2.2, t, W(86, "stamps") - .2, c=MAN, h=.62)
+    e = ez(t, W(86, "stamps") - .3, .7); S.quad(tex("dash"), 4.4, Y2 - 2.35, .1, w=2.5, h=2.2, tint=MAN, op=.9*e); lab(S, "NO", 4.4, Y2 - 1.95, .2, 2.2, t, W(86, "stamps") - .35, c=MAN, h=.95); lab(S, "STAMPS", 4.4, Y2 - 2.8, .2, 2.3, t, W(86, "stamps") - .2, c=MAN, h=.95)
     lab(S, "SAME PRICES", 0, Y2 + 8.0, .2, 7.4, t, pr + .05, c=CREAM, h=1.35, shadow=SHD)
 
 def s2(S, t):                                                                         # her seventy-two cents; a tag that charges everyone
@@ -32,7 +32,7 @@ def s2(S, t):                                                                   
     for i, (v, w) in enumerate(((50, 1.7), (10, 1.1), (10, 1.1), (1, 1.1), (1, 1.1))):
         u = ez(t, py + i*.13, 1.15, e=SOFT); a = ez(t, py - .25 + i*.05, .3)
         if a > 0 and u < 1: coin(S, v, mix(-1.7, 2.9, u), mix(1.2 + .5*i, FY + 1.3, u) + 3.4*math.sin(math.pi*u), .8 + .1*i, w, 300*u, ry=200*u, op=a*(1 - ez(u, .92, .08)))
-    hero(S, "72¢", 2.3, 5.4, .3, 5.6, t, py + .2, c=CREAM, shadow=SHD); lab(S, "SHE PAYS IT TOO", 2.0, 7.6, .3, 6.0, t, W(87, "she") - .1, c=MAN, h=.95, shadow=SHD)
+    hero(S, "72¢", 2.3, 5.4, .3, 5.6, t, py + .2, c=CREAM, shadow=SHD); lab(S, "MORE", 2.3, 2.9, .3, 4.0, t, py + .35, W(87, "nothing") - .5, c=MAN, h=1.0, shadow=SHD); lab(S, "SHE PAYS IT TOO", 2.0, 7.6, .3, 6.0, t, W(87, "she") - .1, c=MAN, h=.95, shadow=SHD)
     e = ez(t, W(87, "nothing") - .45, .8); x = -4.1; S.quad(tex("dash"), -1.0, 2.0, .3, w=3.4*e, h=4.0*e, tint=MAN, op=.85); lab(S, "NOTHING", -1.0, 2.0, .4, 2.8, t, W(87, "nothing") - .15, c=MAN, h=.8)
     # one tag, everybody
     k = pulse(t, al + .2, .3, .7); u = SNAP((t - tg - .1)/1.0); S.quad(tex("shelf0"), X2, 5.6 + 7*(1 - u) , .5, w=7.6*(1 + .04*k), r=(0, 0, -2 + swing(t, tg + .6, 4, 1.8, .9)), op=min(1, 3*max(0, u)), shadow=(.3, -.4, 30, .5))
@@ -104,7 +104,7 @@ def s6(S, t):                                                                   
     S.quad(tex("desk"), 0, 0, -2.2, w=80, h=70, dof=False, shade=.70); glow(S, 0, 1, -2.1, 26, .15); est(S, 0, 7.75, 1.0, t, 300)
     H1 = HB*(1 - KP); yy = mix(cut + H1/2, 2.0, m); S.quad(tex("bar"), mix(X, 0, m), yy + 1.2*q, .1, w=mix(3.6, 9.4, m), h=mix(H1, 5.8, m)*(1 - .0*q), tint=PAPER, shadow=(.2, -.28, 20, .5)); S.quad(tex("bar"), X - 9*m, Y0 + HB*KP/2 - .35 - 4*m, .12, w=3.85, h=HB*KP, tint=RED, op=1 - m, shadow=(.2, -.28, 20, .5)) if m < 1 else None
     lab(S, "ALMOST", 0, 4.0 + 1.2*q, .3, 4.0, t, r2 + .1, c=INK, h=1.1); hero(S, "$2", 0, 1.45 + 1.2*q, .4, 3.6, t, W(98, "two") - .3, c=INK, h=3.4)
-    lab(S, "FROM THE GROCERY BUSINESS ITSELF", 0, -1.9, .3, 9.4, t, gb, sw_ - .05, c=CREAM, h=1.0, shadow=SHD)
+    lab(S, "FROM THE GROCERY", 0, -1.8, .3, 8.6, t, gb, sw_ - .1, c=CREAM, h=1.2, shadow=SHD); lab(S, "BUSINESS ITSELF", 0, -3.1, .3, 8.6, t, gb + .2, sw_ - .05, c=CREAM, h=1.2, shadow=SHD)
     for s, a0, n, l1, l2, hh in ((-1, sw_ + .1, "store_a_on", "SALES WON", "FROM A RIVAL", 3.0), (1, pf, "till_open", "PROFIT", "GIVEN UP", 3.4)): u = SNAP((t - a0)/.85); stand(S, n, s*2.55, -4.9 - 7*(1 - u), .2, hh, sh=0, op=min(1, 3*max(0, u)), shadow=(.2, -.25, 18, .5)); lab(S, l1, s*2.55, -5.75, .3, 4.6, t, a0 + .2, c=CREAM, h=1.0, shadow=SHD); lab(S, l2, s*2.55, -6.85, .3, 4.6, t, a0 + .35, c=(MAN if s < 0 else LG), h=1.0, shadow=SHD)
 
 SCENES = [(326.05, s1)] + list(zip(C, (s2, s3, s4, s5, s6)))

@@ -71,7 +71,7 @@ def s4(S, t):                                                                   
     S.quad(tex("scale_beam"), 0, py, .2, w=arm*2*1.068, r=(0, 0, -ang), shadow=(.15, -.2, 16, .35)); ly = lambda s: py + s*arm*math.sin(r) - 5.55
     lab(S, "72¢", -arm, ly(-1), .6, 3, t, 299.5, role="hero", h=1.35); lab(S, "$3", arm, ly(1), .6, 2.4, t, 299.6, c=RED, role="hero", h=1.7)
     lab(S, "ON AVERAGE", 0, 7.7, .3, 6.4, t, W(77, "average") - .3, nk, h=1.0); voice(S, "the saver was winning", 0, 6.2, .3, 9.2, t, W(77, "saver") - .4, nk, c=RED)
-    lab(S, "NOT EVERY STUDY AGREED", 0, 7.0, .3, 9.4, t, nk + .15, h=1.25)
+    lab(S, "NOT EVERY STUDY AGREED", 0, 7.0, .3, 8.7, t, nk + .15, h=1.25)
 
 def s5(S, t):                                                                         # out West: four percent
     un = W(79, "university") - .5; f4 = W(79, "four") - .3; at_ = L(80) - .4; th = W(80, "three") - .3; f8 = W(80, "four") - .3; Y2 = -20.
@@ -80,7 +80,7 @@ def s5(S, t):                                                                   
     m = ez(t, f4 - .35, 1.2); mx = ez(t, un - .1, 1.3); S.quad(tex("map_west"), 5.0*mix(1, .62, mx) - 1.2 + 1.2*mx, mix(.0, 1.4, mx) + 1.6*m, -.6, h=mix(14.5, 12.0, mx) - 2.6*m, r=(0, 0, -2 + drift(t, 3, 1)), shadow=(.25, -.35, 28, .45))
     lab(S, "OUT WEST", 0, 7.7, .2, 7.2, t, W(79, "out") - .2, un - .1, h=1.7)
     u = SNAP((t - un)/.9); S.quad(tex("repnm"), -.6 - 1.2*m - 11*(1 - u), .3 + 3.0*m, .3, w=6.6 - 1.6*m, r=(0, 0, 3 - 16*(1 - u) + 1.5*m), op=min(1, 3*max(0, u)), shadow=(.3, -.4, 30, .5))
-    hero(S, "+4%", 0, -4.3, .5, 7.6, t, f4, c=RED); lab(S, "IN MOST OF THE STORES IT STUDIED", 0, -7.0, .4, 9.4, t, W(79, "most") - .3, h=.92)
+    hero(S, "+4%", 0, -4.3, .5, 7.6, t, f4, c=RED); lab(S, "IN MOST STORES IT STUDIED", 0, -7.0, .4, 9.2, t, W(79, "most") - .3, h=.92)
     lab(S, "THE GIFT", -2.55, Y2 + 7.0, .3, 4.2, t, th - .2, h=1.2, c=RED); hero(S, "$3", -2.55, Y2 + 4.7, .3, 3.0, t, th, c=RED); lab(S, "IT COST YOU", 2.6, Y2 + 7.0, .3, 4.6, t, W(80, "cost") - .3, h=1.2); hero(S, "$4.80", 2.6, Y2 + 4.7, .3, 4.7, t, f8, c=RED); S.quad(tex("bar"), 0, Y2 + .3, .1, w=.09, h=15*ez(t, at_ + .5, .9), tint=INK, op=.7)
     for i in range(3): a = SNAP((t - th - i*.12)/.65); note(S, -2.65 + .1*i, Y2 + 1.7 - 1.55*i + 9*(1 - a), .2 + .1*i, 4.3, (-4, 3, -2)[i] + 24*(1 - a), op=min(1, 4*max(0, a)))
     for i in range(4): a = SNAP((t - f8 - .05 - i*.12)/.65); note(S, 2.65 + .1*(i % 2), Y2 + 1.7 - 1.35*i + 9*(1 - a), .2 + .1*i, 4.3, (3, -3, 4, -2)[i] + 24*(1 - a), op=min(1, 4*max(0, a)))
@@ -92,7 +92,7 @@ def s6(S, t):                                                                   
     S.quad(tex("desk"), 10, 0, -14, w=120, h=90, dof=False, shade=.9); glow(S, 0, 2, -13.5, 40, .16); f = ez(t, kd + .1, 1.2)
     S.quad(tex("repnm"), 2.7 + 1.2*f, 1.6 - 1.0*f, -.2, w=5.2, r=(0, 0, 5 + 6*f), shadow=(.3, -.4, 30, .5), shade=1 - .55*f, sat=1 - .6*f); S.quad(tex("rep295"), -2.5 + .3*f, 1.8, .1 + .8*f, w=5.2*(1 + .06*f), r=(0, 0, -3 + 2*f), shadow=(.3 + .2*f, -.4 - .2*f, 30 + 10*f, .5))
     hero(S, "0.6%", -2.5, -3.3, .4, 4.4, t, 316.1, c=REDL); o2 = 1; hero(S, "4%", 2.6, -3.3, .4, 3.0, t, 316.3, kd + .3, c=REDL)
-    lab(S, "NEVER SETTLED", 0, 7.4, .4, 8.4, t, nv, kd - .1, c=CREAM, h=1.45); voice(S, "the kind version", -1.6, 7.2, .4, 7.4, t, W(82, "kind") - .3, sv, c=CREAM); lab(S, "THE SAVER COMES OUT AHEAD", 0, 7.3, .4, 9.2, t, sv + .1, c=CREAM, h=1.2)
+    lab(S, "NEVER SETTLED", 0, 7.4, .4, 8.4, t, nv, kd - .1, c=CREAM, h=1.45); voice(S, "the kind version", -1.6, 7.2, .4, 7.4, t, W(82, "kind") - .3, sv, c=CREAM); lab(S, "THE SAVER COMES OUT AHEAD", 0, 7.3, .4, 8.8, t, sv + .1, c=CREAM, h=1.2)
     b = ez(t, sv + .1, .9); S.quad(tex("bar"), -.4, -5.5, .4, w=7.6*b, h=1.35, tint=INK, op=b, shadow=(.1, -.14, 12, .4)) if b > 0 else None; lab(S, "72¢ PAID, $3 BACK", -.4, -5.5, .5, 6.8, t, sv + .3, c=CREAM, h=1.0)
     FY = -6.2; floor(S, "desk", FY, z=-4, w=60, d=30, shade=.9, haze=.4) if False else None; glow(S, X2, 1, -13, 26, .20, "gglow")
     for i in range(4): e = ez(t, q + .2 + i*.12, 1.3); person(S, "gcea"[i], X2 + 1.6 + (i - 1)*2.5 + 3*(1 - e), FY + .2*i, 1.5 - 2.6*i, 8.6, (CREAM if i == 1 else hexc("#57565a")), sh=.5, flip=i % 2 == 1)

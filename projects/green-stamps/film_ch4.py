@@ -82,7 +82,7 @@ def s6(S, t):                                                                   
     o = ez(t, L(56) - .15, .5)
     hero(S, "1950", -2.5, 7.35, .3, 4.4, t, W(55, "1950") - .3, L(56) - .3, c=INK, h=2.1); hero(S, "1%", 2.8, 7.35, .3, 4, t, one - .05, L(56) - .3, c=RED, h=2.1)
     hero(S, "1962", -3.0, 7.35, .3, 3.9, t, W(56, "1962") - .1, c=INK, h=2.1); n = 1 + 46*ez(t, f, 1.35, e=SOFT); oo = ez(t, f - .1, .3); digits(S, f"{int(round(n))}%", 2.3, 7.35, .3, 2.1, RED, oo) if oo else None
-    lab(S, "OF GROCERY SALES WENT", 0, 5.65, .3, 8.6, t, W(55, "stores") - .2, h=.92); lab(S, "TO STORES WITH STAMPS", 0, 4.6, .3, 8.6, t, W(55, "stores") + .1, h=.92, c=RED); lab(S, "ONE SHOP = 1% OF U.S. GROCERY SALES", 0, -8.35 + .3, .3, 9.0, t, W(55, "grocery") - .6, c=INK, h=.62)
+    lab(S, "OF GROCERY SALES WENT", 0, 5.65, .3, 8.6, t, W(55, "stores") - .2, h=.92); lab(S, "TO STORES WITH STAMPS", 0, 4.6, .3, 8.6, t, W(55, "stores") + .1, h=.92, c=RED); lab(S, "ONE SHOP = 1% OF SALES", 0, -8.15, .3, 8.6, t, W(55, "grocery") - .6, c=INK, h=1.0)
 
 def curtain(S, t, tc, n="banner2", d=1.5):                                             # a banner falls past the lens and hides the cut
     u = (t - tc)/d; M = hud(S)
@@ -119,7 +119,7 @@ def s8(S, t):                                                                   
         if i in spend: g = ez(t, spend[i], .95); tx, ty = {4: (-2.75, 4.6), 5: (1.75, 4.6), 6: (3.55, 4.6)}[i]; x, y = mix(x, tx, g), mix(y, ty, g) + 1.0*math.sin(math.pi*g); z = .1 + 2.4*math.sin(math.pi*g); w = mix(.88, 1.7, g)
         coin(S, 1, x, y + 5*(1 - a), z, w, rng(i, -25, 25)*(1 - g), op=min(1, 3*a), sh=(.05, -.07, 6, .4), shade=1 - .28*(1 - g)*ez(t, on, .8))
     lab(S, "KEPT AS PROFIT", -2.75, 7.55, .3, 4.7, t, kp - .15, h=.85); lab(S, "A LITTLE OVER 1¢", -2.75, 6.35, .3, 4.7, t, on + .1, h=.85, c=RED); lab(S, "STAMPS COST", 2.65, 7.55, .3, 4.4, t, W(62, "stamps") - .15, h=.85); lab(S, "MORE THAN 2¢", 2.65, 6.35, .3, 4.4, t, tw + .1, h=.85, c=RED)
-    k = ez(t, kp - .3, .8); S.quad(tex("bar"), 0, 5.9, .02, w=.07, h=4.6*k, tint=INK, op=.5); lab(S, "OF EVERY DOLLAR, IN FIVE CHAINS THAT GAVE STAMPS", 0, -7.85, .3, 9.0, t, W(61, "chains") - .4, c=INK, h=.62)
+    k = ez(t, kp - .3, .8); S.quad(tex("bar"), 0, 5.9, .02, w=.07, h=4.6*k, tint=INK, op=.5); lab(S, "OF $1, IN FIVE STAMP CHAINS", 0, -7.8, .3, 8.9, t, W(61, "chains") - .4, c=INK, h=.95)
 
 def s9(S, t):                                                                         # one store stops: eight of ten shoppers leave
     FY = -5.4; sp = W(63, "stop"); al = W(64, "albuquerque"); dd = W(64, "did"); lo = W(65, "lost"); e8 = W(65, "eighty") - .3

@@ -16,7 +16,7 @@ def s1(S, t):                                                                   
     u = SNAP((t - b + .45)/.9); stand(S, "crate", 0, FY, -.6, 6.0, lift=17*(1 - u), sh=.6)
     for i in range(7):
         e = ez(t, b + .25 + i*.16, 1.2); x = (-3.6, 3.7, -2.3, 2.4, -4.3, 4.2, .2)[i]*e; yy = FY + 5.0 + e*(1.7 + rng(i, 0, 2.0))*math.sin(min(1, e)*math.pi*.62); S.quad(tex("st_sheet"), x, yy - .3, -1.4 + .12*i, w=2.5, r=(0, 0, rng(i, -32, 32, 1)*e), op=min(1, e*6), shadow=(.12, -.16, 14, .4)) if e > 0 else None
-    lab(S, "SPERRY & HUTCHINSON", 0, 4.35, .8, 9.3, t, W(26, "sperry") - .25, c=CREAM, h=1.15, shadow=(.05, -.07, 16, .8)); hero(S, "S&H", 0, 6.75, .8, 6.8, t, sh_ - .35, c=CREAM, h=3.1, shadow=(.08, -.1, 20, .7))
+    lab(S, "SPERRY & HUTCHINSON", 0, 4.35, .8, 8.7, t, W(26, "sperry") - .25, c=CREAM, h=1.15, shadow=(.05, -.07, 16, .8)); hero(S, "S&H", 0, 6.75, .8, 6.8, t, sh_ - .35, c=CREAM, h=3.1, shadow=(.08, -.1, 20, .7))
 
 def s2(S, t):                                                                         # $2.65 on the desk
     tw = W(27, "two"); s6 = W(27, "sixtyfive"); bk = L(28)
@@ -78,7 +78,7 @@ def s6(S, t):                                                                   
         t0 = 131.9 + i*.115; q = (t - t0)/rng(i, 2.6, 3.8)
         if 0 < q < 1: e = q*q*(3 - 2*q); s = rng(i, -1, 1, 1); x = -1.2 + rng(i, -1, 3, 2) + (4 + 9*rng(i, 0, 1, 3))*e*(.4 + .6*(s > -.5)) + .9*math.sin(q*7 + i); y = -1 + rng(i, -2.6, 2.6, 4) + 13*e*rng(i, .5, 1.1, 5); z = .5 + rng(i, -6, 8, 6)*e; stamp(S, x, y, z, .95, rng(i, -20, 20, 7) + 260*e*s, rx=160*e*rng(i, .4, 1, 8), ry=220*e*s, op=min(1, q*7)*(1 - ez(q, .8, .2)), sat=1 - .35*e)
     lab(S, "MORE THAN", 0, 7.6, .5, 5.8, t, W(36, "more") - .2, c=CREAM, h=1.0)
-    for i, (s, x, r_) in enumerate((("1,", -4.55, 0), ("000,", -4.55, 1), ("000,", .42, 1), ("000,", -4.55, 2), ("000", .42, 2))): S.word(text(s, "hero", 2.9, "l"), x, 5.0 - r_*3.05 - 1.29, .4, tint=CREAM if i else REDL, fn=rise(t, tr - 1.1 + i*.17, 3.0), shadow=(.1, -.16, 20, .65))
+    for i, (s, x, r_) in enumerate((("1,", -4.55, 0), ("000,", -4.55, 1), ("000,", .10, 1), ("000,", -4.55, 2), ("000", .10, 2))): S.word(text(s, "hero", 2.72, "l"), x, 5.0 - r_*2.9 - 1.2, .4, tint=CREAM if i else REDL, fn=rise(t, tr - 1.1 + i*.17, 3.0), shadow=(.1, -.16, 20, .65))
 
 def s7(S, t):                                                                         # a sheet of a hundred: fourteen go grey
     ft_ = W(37, "fourteen"); S.camera(rig(t, dict(x=0, y=.4, d=15, el=-12, az=7, ro=3), (139.2, 2.6, dict(d=18.0, el=-5, az=-3, ro=-1)), (ft_ - .6, 2.0, dict(d=16.2, y=-.4, az=3, ro=0)), (143.4, 2.2, dict(d=17.4, az=-2, y=.1)), seed=43, ap=.26, add=dict(y=-17*T_[5].inn(t), x=17*T_[6].out(t))))

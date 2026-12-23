@@ -21,7 +21,7 @@ def s2(S, t):                                                                   
     for i in range(3): S.quad(tex("winlight"), 1.5 - .06*(t - 44), (1, -18, -36)[i], -1.1, w=13, op=.16, blend=1, dof=False)
     # one dime, one stamp
     k = SNAP((t - L(14) + .25)/.7); r = ez(t, L(14) - .25, 1.0); coin(S, 10, -2.3, 3.4 + 9*(1 - k), .4 + 2*(1 - k), 3.9, ry=360*(1 - r), rz=-8*(1 - r) - 4); a = W(14, "one") - .15; q = SNAP((t - a)/.6)
-    hero(S, "10¢", 2.6, 3.4, .2, 4.0, t, W(14, "ten") - .35, h=3.0)
+    hero(S, "10¢", 2.45, 3.4, .2, 3.5, t, W(14, "ten") - .35, h=3.0)
     if q > 0: stamp(S, -2.3, -2.2, .4 + 5*(1 - q), 3.3, 6 - 40*(1 - q), op=min(1, q*3), sh=(.12, -.16, 16, .4))
     hero(S, "1", 2.0, -1.6, .2, 2.2, t, a + .15, h=3.0, c=RED); lab(S, "STAMP", 2.5, -4.1, .2, 3.4, t, W(14, "stamp") - .2, h=1.05); S.quad(tex("bar"), 0, .75, .0, w=8.8*ez(t, a - .1, .9), h=.06, tint=INK, op=.5)
     # pasted, one after another, faster and faster
@@ -68,7 +68,7 @@ def s4(S, t):                                                                   
     y6 = W(20, "1896") if True else 0; S.camera(rig(t, dict(x=-1.0, y=3.3, d=7.4, az=5, ro=3), (67.1, 2.9, dict(x=.4, y=2.6, d=9.4, az=-3, ro=1)), (W(20, "company") - .7, 1.9, dict(x=0, y=-.2, d=18.2, az=3, ro=-1)), seed=17, ap=.28, add=dict(y=17*A3.inn(t), x=-17*A4.out(t))))
     wall(S, "wood", -9, 18, 10, shade=.62); glow(S, 0, 3, -8, 24, .16); S.quad(tex("ph_puck"), 0, .9, 0, h=14.6, r=(0, 0, 1.5), shadow=(.4, -.55, 40, .6, -.8))
     a = y6 - .85; u = ez(t, a, .9)
-    if u: S.quad(tex("bar"), 0, -4.35, 1.4, w=9.2*ez(t, a, .7), h=.12 + 2.95*ez(t, a + .15, .75), tint=INK, shadow=(.2, -.25, 22, .5)); hero(S, "1896", 0, -4.42, 1.5, 6.2, t, a + .2, c=CREAM); lab(S, "THE COMPANY IS FOUNDED", 0, -2.2, 1.6, 7.6, t, a + .1, c=CREAM, h=.82, shadow=(.04, -.06, 14, .95))
+    if u: S.quad(tex("bar"), 0, -3.95, 1.4, w=9.2*ez(t, a, .7), h=.12 + 4.15*ez(t, a + .15, .75), tint=INK, shadow=(.2, -.25, 22, .5)); hero(S, "1896", 0, -4.42, 1.5, 6.2, t, a + .2, c=CREAM); lab(S, "THE COMPANY IS FOUNDED", 0, -2.5, 1.6, 7.6, t, a + .1, c=CREAM, h=.82, shadow=(.04, -.06, 14, .95))
     dateline(S, "PUCK MAGAZINE, 1907", 0, 7.0, 1.4, t, W(20, "old") - .1, w=7.2)
     for i, k in enumerate(("lion", "eagle", "crown")): e = ez(t, 67.3 + i*.2, 2.2); S.quad(tex("doc_" + k), (-4.5, 4.6, 4.7)[i] + (1 - e)*(-6, 6, 6)[i], (2.2, 5.4, .6)[i] + drift(t, i, .3), (2.6, 3.4, 4.0)[i], w=(3.4, 3.0, 3.0)[i], r=(0, 0, (-12, 10, -15)[i] + drift(t, i + 3, 4)), shadow=(.2, -.3, 20, .45), shade=.95)
 
@@ -90,13 +90,13 @@ def s5(S, t):                                                                   
 def s6(S, t):                                                                         # more than six in ten
     FY = -6.0; tsix = W(22, "six"); S.camera(rig(t, dict(x=-1, y=1.2, d=16.5, az=-8, el=5), (77.6, 2.6, dict(x=0, d=18.6, az=5, y=.9)), (tsix - .8, 2.0, dict(d=17.4, az=-3, y=1.2)), (81.6, 2.4, dict(d=18.8, az=4)), seed=21, ap=.24, add=dict(y=17*A5.inn(t), x=17*A6.out(t))))
     wall(S, "dim", -16, 18, 18); glow(S, 0, 3, -15, 34, .15, "gglow"); floor(S, "desk", FY, z=-2, w=60, d=34, shade=.7); pool(S, 0, FY + .03, 0, 20, 14, .16)
-    lab(S, "1964", -3.75, 7.6, -3.4, 3.2, t, W(22, "1964") - .25, c=CREAM, h=1.2); hero(S, "6 IN 10", 0, 4.95, -3.4, 9.6, t, tsix - .15, c=CREAM); lab(S, "MORE THAN", 1.55, 7.6, -3.4, 5.6, t, W(22, "more") - .2, c=CREAM, h=1.25)
+    lab(S, "1964", -3.75, 7.6, -3.4, 3.2, t, W(22, "1964") - .25, c=CREAM, h=1.2); hero(S, "6 IN 10", 0, 5.35, -3.4, 9.6, t, tsix - .15, c=CREAM); lab(S, "MORE THAN", 1.55, 7.6, -3.4, 5.6, t, W(22, "more") - .2, c=CREAM, h=1.25)
     for y in (-2.75, -7.05): S.quad(tex("blob"), 0, y - .8, -1.6, w=13, h=2.4, op=.5); S.quad(tex("plank"), 0, y - .2, 0, w=11.6, h=.5, shade=.92)
     for i in range(10):
         r = i // 5; c = i % 5; u = SNAP((t - 77.0 - i*.09)/.9); x = (c - 2)*2.08; y = (-2.55, -6.85)[r]; k = [7, 5, 2, 9, 1, 4, 0, 3, 6, 8].index(i); g = ez(t, tsix - .1 + k*.10, .45) if k < 6 else 0; tint = mix(hexc("#d8cfba"), SAVER, g); hp = pulse(t, tsix - .1 + k*.10, .22, .4) if k < 6 else 0
         person(S, "abcdeabecd"[i], x, y, .1, 3.75, tint, flip=(i % 3 == 1), lift=9*(1 - u) + .3*hp, sh=.35*u)
         if g: a = SNAP((t - tsix + .05 - k*.10)/.5); stamp(S, x, y + 2.05, .3, .72*a, -8 + 5*(i % 4), sh=(.05, -.06, 6, .4))
-    lab(S, "AMERICAN CONSUMERS SAVED THEM", 0, 2.75, -3.2, 9.4, t, W(22, "american") - .1, c=CREAM, h=.78)
+    lab(S, "AMERICAN CONSUMERS", 0, 3.35, -3.2, 9.0, t, W(22, "american") - .15, c=CREAM, h=.98); lab(S, "SAVED THEM", 0, 2.35, -3.2, 9.0, t, W(22, "american") + .15, c=CREAM, h=.98)
 
 def s7(S, t):                                                                         # the receipt with no line for stamps
     TY = -9.2; w = 6.2; h = w*1955/900; ch = W(23, "charged"); fl = ez(t, W(24, "somebody") - .55, 1.25); up = add_(t, -h - 1, (83.5, 2.2, h*.62), (85.3, 1.2, h*.38 + 1.2)); Y = -6.0 + up + h

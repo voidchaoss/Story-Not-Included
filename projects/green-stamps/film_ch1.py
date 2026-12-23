@@ -10,7 +10,7 @@ def s1(S, t):
     # $120 climbs behind the book while a cart's worth of groceries falls past
     u = ez(t, 1.75, W(1, "twenty") - 1.55, e=GLIDE); n = int(round(120*u)); y = add_(t, 5.2, (.6, 1.6, .9)); o = ez(t, 1.55, .6)
     if o: digits(S, f"${n}", 0, y + .2, -3.4, 4.0, CREAM, o, blur=(1 - o)*20)
-    lab(S, "OF SHOPPING", 0, y - 2.35, -3.3, 7, t, W(1, "shopping") - .25, c=CREAM, h=.95)
+    lab(S, "OF SHOPPING", 0, y - 2.62, -3.3, 7, t, W(1, "shopping") - .25, c=CREAM, h=.95)
     def rain(front):
         for i in range(22):
             nm, h = RAIN[i % 7]; z = rng(i, -7, -4.4) if i % 3 else rng(i, 3.4, 6.2)
@@ -45,21 +45,21 @@ def s3(S, t):
         S.quad(tex("cream"), PX, PY, -2.2, w=12.4, h=17.6, r=(0, 0, 0), shadow=(.4, -.5, 40, .6, -.8)); S.quad(tex("bar"), PX, PY + 5.35, -2.15, w=11.2, h=.05, tint=INK); w_ = lambda s, y, ww, t0, c=INK, role="hero", h=99: S.word(textw(s, role, ww, height=h), PX, y, -2.1, tint=c, fn=rise(t, t0, 1))
         hero(S, "1966", PX, PY + 7.05, -2.1, 4.9, t, W(6, "1966") - .35); w_("CATALOG", PY + 4.1, 6.4, W(6, "catalog") - .25, RED, "info", 1.35)
         for i, (n, h, x) in enumerate((("lamp", 2.6, -4.3), ("cup", 1.5, -4.2), ("glass", 1.7, 4.3))): S.quad(tex(n), PX + x, PY + (2.2, -1.2, 1.9)[i], -2.12, h=h, sat=.2, op=.42)
-        lab(S, "STAINLESS STEEL COFFEEPOT", PX, -5.55, -1.0, 7.2, t, W(6, "steel") - .2, L(7) - .35, c=INK, h=.72)
+        lab(S, "STAINLESS STEEL", PX, -5.35, -1.0, 7.0, t, W(6, "steel") - .3, L(7) - .35, c=INK, h=.95); lab(S, "COFFEEPOT", PX, -6.35, -1.0, 7.0, t, W(6, "steel") - .05, L(7) - .3, c=INK, h=.95)
     pool(S, 0, FY + .02, 1, 12, 7, .10*r, "gglow"); lf = add_(t, -10.5, (12.35, 1.9, 10.5)); px = add_(t, 0, (L(6) - .2, 1.5, -.75)); o = ez(t, 12.4, .8)
     stand(S, "pot", px, FY, 0, add_(t, 7.4, (L(6) - .3, 1.5, -.4)), lift=lf if lf < 0 else 0, sh=.6*pg, shade=add_(t, .25, (12.5, 1.6, .85)), op=o)
     sx = add_(t, -6, (13.2, 1.7, 13, GLIDE)); glow(S, sx, 0, .6, 5, .12*pulse(t, 13.2, .8, .9))
     # the place where the price should be
     e = ez(t, L(7) - .1, .8); e2 = ez(t, t8 - .3, .5)
     if e: S.quad(tex("dash"), 3.75, -2.75, -.4, w=3.5*(1.06 - .06*e), tint=INK, op=e*(1 - e2)); lab(S, "PRICE", 3.75, -1.25, -.4, 2.2, t, W(7, "price") - .3, t8 - .35, c=INK, h=.66)
-    if e2: hero(S, "8", 3.75, -1.85, -.2, 1.9, t, t8 - .3, c=RED); hero(S, "BOOKS", 3.75, -3.95, -.2, 3.3, t, W(8, "books") - .3, c=INK)
+    if e2: hero(S, "8", 3.75, -1.85, -.2, 1.9, t, t8 - .3, c=RED); hero(S, "BOOKS", 3.75, -4.45, -.2, 3.3, t, W(8, "books") - .3, c=INK)
 
 def s4(S, t):
     FY, HH, Wb = -7.0, .86, 5.4; tb = [W(9, "eight") - .45 + i*.33 for i in range(8)]; cnt = sum(ez(t, x + .30, .30, e=SOFT) for x in tb); pull = ez(t, L(11) - .1, 1.6); up = ez(t, W(11, "follow") - .7, 1.9); far = ez(t, W(11, "way") - .5, 1.6)
     S.camera(rig(t, dict(x=0, y=-3.5, d=15, az=-8, el=7), (22.7, 1.4, dict(y=-1.2, d=16.5)), (23.2, 2.4, dict(y=.1, d=18.8, az=4, el=5)), (L(10) + .1, 1.6, dict(y=1.1, d=18.5, az=-5, el=4)), (W(10, "twentyfour") - .8, 1.2, dict(y=1.9, x=.4, d=16, az=2)), (L(11) - .3, 1.9, dict(x=1.0, y=-2.9, z=3.0, d=17, az=9, el=14, f=4)), (W(11, "follow") - .7, 2.0, dict(x=1.2, y=-6.3, z=6.0, d=15, az=0, el=56, f=5)), (W(11, "all") - .5, 2.2, dict(d=10.5, ro=-9, y=-6.4, z=5.2, f=5)), seed=8, ap=.30, add=dict(y=17*A3.inn(t), x=17*OUT.out(t))))
     wall(S, "night", travel=17, y=4); glow(S, 0, 3, -13, 36, .18, "gglow"); floor(S, "desk", FY, z=2, w=70, d=40, shade=.42); pool(S, 0, FY + .03, 2, 26, 20, .14)
     o = ez(t, 23.3, .6)*(1 - ez(t, L(11) - .2, .7)); k = ez(t, W(10, "bought") - .3, 1.0)
-    digits(S, f"${int(round(cnt*120))}", add_(t, 0, (W(10, "bought") - .3, 1.1, 0)), 6.55, -4.5, 4.0, CREAM, o, blur=(1 - o)*20); lab(S, "OF SHOPPING", 0, 4.35, -4.4, 7, t, W(9, "shopping") - .3, L(11) - .2, CREAM, h=.9)
+    digits(S, f"${int(round(cnt*120))}", add_(t, 0, (W(10, "bought") - .3, 1.1, 0)), 6.95, -4.5, 4.0, CREAM, o, blur=(1 - o)*20); lab(S, "OF SHOPPING", 0, 4.35, -4.4, 7, t, W(9, "shopping") - .3, L(11) - .2, CREAM, h=.9)
     out = 7; drop = ez(t, L(11) + .25, .8, e=SOFT)*HH
     def lift(i): u = clamp((t - tb[i])/.42); return 15*(1 - SNAP(u)) if u < 1 else 0
     n = sum(1 for x in tb if t > x)
