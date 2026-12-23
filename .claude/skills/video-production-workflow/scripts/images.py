@@ -120,7 +120,7 @@ def si_part(path):
 def si_rows(where, args, n):
     import duckdb
     if not os.path.exists(SIINDEX): raise NoIndex()
-    c = duckdb.execute(f"select * from read_parquet('{SIINDEX}') where {where} limit {n}", args); k = [x[0] for x in c.description]; return [dict(zip(k, r)) for r in c.fetchall()]
+    c = duckdb.connect().execute(f"select * from read_parquet('{SIINDEX}') where {where} limit {n}", args); k = [x[0] for x in c.description]; return [dict(zip(k, r)) for r in c.fetchall()]
 def smithsonian(q, n):
     W = stems(q); hit = " + ".join("regexp_matches(say, ?)::int" for _ in W); return si_rows(f"{hit} = {len(W)} order by length(say)", ["\\b" + w for w in W], n)
 def smithsonian_get(i): d = si_rows("id = ?", ["smithsonian:" + i], 1)[0]; d.pop("say"); return d.pop("file"), d
@@ -173,7 +173,7 @@ def fl_look(page):
 def fl_rows(where, args, n):
     import duckdb
     if not os.path.exists(FLINDEX + "/ready"): raise NoIndex()
-    return duckdb.execute(f"select page, any_value(say) say, {where}", args).fetchmany(n)
+    return duckdb.connect().execute(f"select page, any_value(say) say, {where}", args).fetchmany(n)
 def stems(q): return [w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in re.findall(r"[a-z0-9]+", q.lower()) if w not in "a an the of in on at with and or to for from by".split()]
 def flickr(q, n):
     W = stems(q); hit = " + ".join("(say like ?)::int" for _ in W); A = [f"% {w}%" for w in W]

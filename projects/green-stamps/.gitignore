@@ -9,3 +9,4 @@ assets/raw/*.tif
 voice_film.wav
 assets/raw/*.pdf
 __pycache__/
+.lock

@@ -1,0 +1,726 @@
+{
+ "coffeepot": {
+  "queries": [
+   "coffee percolator",
+   "coffee pot",
+   "electric percolator 1960s",
+   "vintage coffee maker",
+   "enamel coffee pot",
+   "electric percolator",
+   "percolator",
+   "stainless steel coffee pot",
+   "electric coffee percolator",
+   "moka pot white background",
+   "old aluminum coffee pot",
+   "kaffebryggare",
+   "kaffeepetter perkolator",
+   "electric coffee maker",
+   "coffee pot aluminium",
+   "kaffeemaschine"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "loc",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {
+   "commons": "overloaded right now, ask it again in a minute",
+   "pexels": "needs a free key (PEXELS_API_KEY)",
+   "pixabay": "needs a free key (PIXABAY_API_KEY)",
+   "unsplash": "needs a free key (UNSPLASH_ACCESS_KEY)"
+  },
+  "hits": 180,
+  "last": "2026-12-23"
+ },
+ "stamp saver book": {
+  "queries": [
+   "trading stamps book",
+   "green stamps book",
+   "trading stamp book",
+   "quick saver book",
+   "open old notebook",
+   "blank passport book pages",
+   "old booklet cover",
+   "stack of old books",
+   "blank notebook open",
+   "rabattmärken häfte",
+   "rabattmarken",
+   "ration book stamps",
+   "stamp booklet",
+   "savings stamp book",
+   "notebook cover",
+   "account book",
+   "pocket diary",
+   "memorandum book",
+   "passbook",
+   "school notebook"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "loc",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {
+   "commons": "overloaded right now, ask it again in a minute",
+   "pexels": "needs a free key (PEXELS_API_KEY)",
+   "pixabay": "needs a free key (PIXABAY_API_KEY)",
+   "unsplash": "needs a free key (UNSPLASH_ACCESS_KEY)"
+  },
+  "hits": 170,
+  "last": "2026-12-23"
+ },
+ "cash register": {
+  "queries": [
+   "cash register",
+   "vintage cash register",
+   "old till keys",
+   "supermarket cash register",
+   "cash register drawer",
+   "kassaapparat",
+   "registrierkasse",
+   "national cash register drawer"
+  ],
+  "answered": [
+   "commons",
+   "europeana",
+   "flickr",
+   "loc",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {
+   "pexels": "needs a free key (PEXELS_API_KEY)",
+   "pixabay": "needs a free key (PIXABAY_API_KEY)",
+   "unsplash": "needs a free key (UNSPLASH_ACCESS_KEY)",
+   "commons": "overloaded right now, ask it again in a minute"
+  },
+  "hits": 140,
+  "last": "2026-12-23"
+ },
+ "green stamps": {
+  "queries": [
+   "s&h green stamps",
+   "trading stamps",
+   "green stamp store",
+   "trading stamp redemption",
+   "top value stamps"
+  ],
+  "answered": [
+   "commons",
+   "europeana",
+   "flickr",
+   "loc",
+   "met",
+   "nasa",
+   "wellcome"
+  ],
+  "silent": {
+   "smithsonian": "Resource In Use Error: connection is busy with another call; it refuses instead of waiting, so use a separate connection from cursor()",
+   "pexels": "needs a free key (PEXELS_API_KEY)",
+   "pixabay": "needs a free key (PIXABAY_API_KEY)",
+   "unsplash": "needs a free key (UNSPLASH_ACCESS_KEY)",
+   "loc": "HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=30)"
+  },
+  "hits": 124,
+  "last": "2026-12-23"
+ },
+ "storefront": {
+  "queries": [
+   "supermarket storefront",
+   "grocery store front",
+   "small town main street stores",
+   "old store building",
+   "shop front night lights",
+   "supermarket 1950s",
+   "supermarket exterior",
+   "main street stores 1950s",
+   "menlo park 1968",
+   "1960s supermarket building",
+   "store street 1968",
+   "margolies supermarket",
+   "margolies grocery store",
+   "margolies market",
+   "supermarket building 1950s"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "loc",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {
+   "commons": "overloaded right now, ask it again in a minute"
+  },
+  "hits": 180,
+  "last": "2026-12-23"
+ },
+ "houses": {
+  "queries": [
+   "suburban houses street",
+   "row of houses",
+   "small house front",
+   "suburban houses 1950s",
+   "levittown houses",
+   "suburban houses aerial 1950s",
+   "row houses street 1950s"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "loc",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {
+   "commons": "overloaded right now, ask it again in a minute"
+  },
+  "hits": 70,
+  "last": "2026-12-23"
+ },
+ "coins": {
+  "queries": [
+   "american coins",
+   "penny",
+   "half dollar coin",
+   "dime",
+   "quarter dollar",
+   "nickel coin",
+   "pile of pennies",
+   "penny coin 1950s",
+   "dime coin",
+   "quarter coin",
+   "half dollar united states 1964",
+   "one cent 1950s lincoln",
+   "dime roosevelt",
+   "nickel jefferson",
+   "quarter dollar washington",
+   "half dollar",
+   "amerikansk mynt 1955",
+   "minne från amerikaresa",
+   "lincoln cent",
+   "roosevelt dime",
+   "jefferson nickel",
+   "kennedy half dollar"
+  ],
+  "answered": [
+   "commons",
+   "europeana",
+   "flickr",
+   "loc",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {
+   "commons": "overloaded right now, ask it again in a minute"
+  },
+  "hits": 299,
+  "last": "2026-12-23"
+ },
+ "shoppers": {
+  "queries": [
+   "people waiting in line store",
+   "shopping cart supermarket",
+   "people walking silhouettes white background",
+   "woman shopping bag back",
+   "crowd from behind",
+   "supermarket shoppers 1950s",
+   "checkout line supermarket",
+   "women shopping 1950s",
+   "supermarket picket",
+   "supermarket shopping 1957",
+   "women shopping carts supermarket",
+   "customers grocery store line",
+   "housewives boycott supermarket",
+   "picketing supermarket prices"
+  ],
+  "answered": [
+   "commons",
+   "europeana",
+   "flickr",
+   "loc",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {
+   "commons": "overloaded right now, ask it again in a minute"
+  },
+  "hits": 84,
+  "last": "2026-12-23"
+ },
+ "dollar bills": {
+  "queries": [
+   "dollar bill",
+   "one dollar bills",
+   "one dollar bill",
+   "dollar bill 1957",
+   "american cash money"
+  ],
+  "answered": [
+   "commons",
+   "europeana",
+   "flickr",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {},
+  "hits": 54,
+  "last": "2026-12-23"
+ },
+ "receipt": {
+  "queries": [
+   "receipt paper",
+   "long receipt",
+   "cash register receipt",
+   "store receipt paper",
+   "crumpled receipt",
+   "receipt on table",
+   "supermarket receipt total"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {
+   "commons": "overloaded right now, ask it again in a minute"
+  },
+  "hits": 95,
+  "last": "2026-12-23"
+ },
+ "price tag": {
+  "queries": [
+   "price tag",
+   "price tags store",
+   "blank paper tag string",
+   "luggage tag label",
+   "price stickers",
+   "blank tag string",
+   "paper tag",
+   "luggage tag",
+   "tag label"
+  ],
+  "answered": [
+   "commons",
+   "europeana",
+   "flickr",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {},
+  "hits": 233,
+  "last": "2026-12-23"
+ },
+ "groceries": {
+  "queries": [
+   "grocery bag",
+   "milk carton",
+   "canned goods",
+   "tin can",
+   "milk bottle",
+   "loaf of bread",
+   "cereal box",
+   "soap box vintage",
+   "paper grocery bag",
+   "canned food",
+   "bread wrapper",
+   "tin can food",
+   "soap powder box",
+   "tin cans white background",
+   "loaf of sliced bread",
+   "milk carton white background",
+   "glass milk bottle",
+   "brown paper grocery bag",
+   "eggs carton",
+   "box of detergent",
+   "sugar bag flour bag"
+  ],
+  "answered": [
+   "commons",
+   "europeana",
+   "flickr",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {},
+  "hits": 247,
+  "last": "2026-12-23"
+ },
+ "balance scale": {
+  "queries": [
+   "balance scale",
+   "apothecary scale",
+   "scales weighing",
+   "antique scale brass",
+   "scales weights",
+   "apothecary balance",
+   "weighing scale brass"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {
+   "commons": "overloaded right now, ask it again in a minute"
+  },
+  "hits": 180,
+  "last": "2026-12-23"
+ },
+ "newspaper": {
+  "queries": [
+   "old newspaper page",
+   "newspaper front page 1966",
+   "newspaper stack"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "met",
+   "nasa",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {
+   "commons": "overloaded right now, ask it again in a minute"
+  },
+  "hits": 31,
+  "last": "2026-12-23"
+ },
+ "folders": {
+  "queries": [
+   "file folders stack",
+   "manila folders",
+   "stack of papers files"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 23,
+  "last": "2026-12-23"
+ },
+ "lamp": {
+  "queries": [
+   "table lamp",
+   "vintage lamp",
+   "table lamp shade",
+   "bordslampa",
+   "tischlampe 1950",
+   "desk lamp white background"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 54,
+  "last": "2026-12-23"
+ },
+ "drinking glasses": {
+  "queries": [
+   "drinking glass",
+   "glass tumbler",
+   "dricksglas",
+   "trinkglas",
+   "empty glass tumbler"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 77,
+  "last": "2026-12-23"
+ },
+ "bonfire": {
+  "queries": [
+   "bonfire night",
+   "fire flames black background",
+   "burning paper",
+   "bonfire at night flames",
+   "large fire black background",
+   "flames dark",
+   "burning paper fire",
+   "campfire sparks"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 106,
+  "last": "2026-12-23"
+ },
+ "card reader": {
+  "queries": [
+   "credit card reader",
+   "card payment terminal",
+   "contactless payment",
+   "payment terminal",
+   "credit card terminal hand",
+   "hand holding credit card",
+   "contactless card",
+   "chip and pin",
+   "credit card white background"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 86,
+  "last": "2026-12-23"
+ },
+ "credit card": {
+  "queries": [
+   "credit card",
+   "credit cards pile"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 20,
+  "last": "2026-12-23"
+ },
+ "olive jar": {
+  "queries": [
+   "olive jar",
+   "jar of olives"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 30,
+  "last": "2026-12-23"
+ },
+ "shelves": {
+  "queries": [
+   "supermarket shelves",
+   "grocery aisle",
+   "empty shelves",
+   "supermarket price labels shelf",
+   "supermarket aisle shelves empty people",
+   "shelf price labels",
+   "grocery shelf cans",
+   "supermarket night"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 78,
+  "last": "2026-12-23"
+ },
+ "cups": {
+  "queries": [
+   "three cups upside down",
+   "paper cups",
+   "shell game",
+   "cup and balls",
+   "tumbler metal cup",
+   "tin cup",
+   "beaker silver",
+   "paper cup"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "met",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 131,
+  "last": "2026-12-23"
+ },
+ "surfaces": {
+  "queries": [
+   "wood table top",
+   "old paper texture",
+   "plaster wall texture",
+   "green felt",
+   "kraft paper",
+   "concrete wall",
+   "wood texture planks",
+   "brown cardboard texture",
+   "green chalkboard texture",
+   "dark concrete wall texture",
+   "linen fabric texture",
+   "asphalt texture",
+   "newspaper texture",
+   "crumpled paper",
+   "wooden table top empty",
+   "green cloth",
+   "cardboard texture"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 224,
+  "last": "2026-12-23"
+ },
+ "crate": {
+  "queries": [
+   "wooden crate",
+   "cardboard boxes warehouse",
+   "warehouse shelves boxes",
+   "wooden box old",
+   "trälåda",
+   "cardboard boxes stack"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 93,
+  "last": "2026-12-23"
+ },
+ "sky": {
+  "queries": [
+   "cloudy sky",
+   "night sky dark"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 32,
+  "last": "2026-12-23"
+ },
+ "calendar": {
+  "queries": [
+   "wall calendar"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 11,
+  "last": "2026-12-23"
+ },
+ "mailbox": {
+  "queries": [
+   "supermarket interior"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 10,
+  "last": "2026-12-23"
+ },
+ "banner": {
+  "queries": [
+   "sale banner store"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 9,
+  "last": "2026-12-23"
+ },
+ "road": {
+  "queries": [
+   "asphalt road texture"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 10,
+  "last": "2026-12-23"
+ },
+ "cities": {
+  "queries": [
+   "detroit street stores 1950s",
+   "margolies detroit",
+   "albuquerque margolies",
+   "denver margolies store",
+   "anaheim margolies"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 25,
+  "last": "2026-12-23"
+ },
+ "court and government": {
+  "queries": [
+   "supreme court building highsmith",
+   "department of agriculture building highsmith",
+   "library of congress map united states 1955 road"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {
+   "loc": "HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=30)"
+  },
+  "hits": 16,
+  "last": "2026-12-23"
+ },
+ "crowd": {
+  "queries": [
+   "crowd from behind",
+   "protest signs women 1960s",
+   "picket line store women"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {
+   "loc": "HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=30)"
+  },
+  "hits": 24,
+  "last": "2026-12-23"
+ }
+}

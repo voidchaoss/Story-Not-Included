@@ -4,7 +4,6 @@ from kit import *
 ORIENT, FPS = "9:16", 30
 _J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "words.json"))); DUR = _J["duration"]
 INK, CREAM, MANILA, STEEL, SAGE, GREEN, AMBER = (hexc(h) for h in ("#13211b", "#efe8d8", "#d9b982", "#aeb8b6", "#9fb0a4", "#0f9d58", "#e8833a")); DGREEN, NIGHT, DIM, GREY = hexc("#0b7a45"), hexc("#0e1a15"), hexc("#2a3831"), hexc("#7d8a82")
-TYPE.update(hero=("Ultra-400", -.012), voice=("Yellowtail-400", 0), info=("BarlowCondensed-700", .004), mono=("CourierPrime-700", -.02))
 
 # ---------- time: by line and by spoken word ----------
 def L(i): return _J["lines"][i-1]["start"]
