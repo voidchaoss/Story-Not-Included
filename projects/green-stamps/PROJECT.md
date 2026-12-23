@@ -1,7 +1,7 @@
 # Who Really Paid for Green Stamps?
 
-**Stage now:** 3 Script
-**Waiting for:** the user's three answers: script approved or changes, voice own or built-in, music own or built-in
+**Stage now:** 4 Production (a. voice)
+**Waiting for:** nothing (voice, then music, then pictures, up to the rough preview)
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 
 | Checkpoint | Version shown, date | Result, in the user's words |
 |---|---|---|
-| Script | version 1, 2026-12-23 | waiting |
+| Script | version 1, 2026-12-23 | approved, 2026-12-23: "Approve, you make both" |
 | Rough preview | | |
 | Final video | | |
 | Publishing package | | |
@@ -25,8 +25,8 @@ Asked together with the script approval. "Own" means the user makes and sends it
 
 | | Choice: own / built-in | Chosen on, in the user's words | File, and its state |
 |---|---|---|---|
-| Voice | | | |
-| Music | | | |
+| Voice | built-in | 2026-12-23, "Approve, you make both" | woman, `projects/narrators/woman.wav`. To be recorded |
+| Music | built-in | 2026-12-23, "Approve, you make both" | To be composed after the voice |
 
 Built-in voice: which `voices/N.wav`, so that later films can keep the same narrator:
 
