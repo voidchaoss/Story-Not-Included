@@ -1,7 +1,7 @@
 # Who Really Paid for Green Stamps?
 
 **Stage now:** 4 Production
-**Waiting for:** nothing. Next stop: the rough preview, shown to the user before any final render
+**Waiting for:** the user's answer to the rough preview, version 1. No final render before an "approved"
 
 | | |
 |---|---|
@@ -16,7 +16,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 | Checkpoint | Version shown, date | Result, in the user's words |
 |---|---|---|
 | Script | version 1, 2026-12-23 | approved, 2026-12-23: "Approve, I make both." |
-| Rough preview | | |
+| Rough preview | version 1, 2026-12-23 (540x960, 9:08, with sound) | |
 | Final video | | |
 | Publishing package | | |
 
@@ -39,6 +39,8 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - **Type:** only the reference fonts: Anton (big words and figures, capitals), Inter Tight 800 (information, capitals), Playfair Display Italic 600 (the voice, lower case), Roboto Mono 500 (dates and machine text)
 - **Pictures:** 85 real photographs and scans, each with its licence checked. List in `CREDITS.md`, use in `assets/pictures.json`. No 3D renders, no generated pictures. Paper labels, price cards and report title pages are lettered by us on photographed paper
 - **Length:** 547.85 s (9:08), because the voice sets the timing
+- **Checked before the preview was sent:** all type in the reference fonts, every picture with a licence, 97.5% of the words understood in the full mix (the rest is spelling), mix -14.7 LUFS, voice typically 13 dB above the rest, 598 sound hits on their frames, camera direction carried across every cut
+- **Final render:** `render.py final`, about one to two hours. Only changed parts: `--redo`
 - Scenes: `storyboard.md`
 
 ## Files

@@ -187,7 +187,7 @@ T("pslide", L(85) + .35, -9, 1.8, 0, 0, "void", semi=-4); _m = W(85, "milk") - .
 [H("box", land(_m + r * .1, .7), -5 - r, -1.4, room="home", semi=-3) for r in range(2)]; [M("bag", land(_b + r * .1, .7), -8 - r, 1.7, room="home") for r in range(2)]
 for r in range(2): [H("gun", land(_p + i * .14 + r * .08, .6), -4, (-1.4, 1.7)[i], room="store") for i in range(2)]                                                                                                         # the same four price tags
 [H("pat", land(W(86, "stamps") - .55 + i * .12, .65), -4, 4.3, room="home") for i in range(3)]                                                                                                                                 # stamps for one; nothing for the other
-_y = W(87, "seventytwo") - .55; _h = W(87, "goes") - .3; T("breaker", 335.5, -9, 1.2, 0, 0, "store"); bed("neon1", 334.8, 345.8, -17, room="store")
+_y = W(87, "seventytwo") - .55; _h = W(87, "goes") - .3; T("breaker", 335.5, -9, 1.2, 0, 0, "store"); M("cloth", _h + .25, -7, -2.7, d=.8, room="store"); bed("neon1", 334.8, 345.8, -17, room="store")
 for i in range(5): H("coin", _y + i * .13 + 1.08, -1, 2.9, room="store", semi=(-3, 2, 1, 4, 3)[i], wet=.3)                                                                                                                     # her coins go into the same till
 M("drawer", _y + 1.9, -5, 2.9, room="store"); M("leave", _h + 1.3, -4, -3, -5, d=2.6, room="store", wet=.4, dur=3.4)                                                                                                            # and she walks away
 _g = L(88) - .5; _a = W(88, "charges") - .4; T("pslide", _g + .9, -8, 1.8, 5, -5, "store"); H("box", land(_g + .1, 1.0), -4, 0, room="store", semi=2); M("squeak", _g + 1.0, -14, 0, room="store"); [H("pat", land(_a + i * .12, .7), -3, (i - 2) * 2.1, room="store", semi=-5) for i in range(5)]
@@ -251,7 +251,7 @@ M("off", _l + .8, -8, 3, room="void", wet=.4); T("cloth", 527.05, -9, 1.5, 5, -5
 for i in range(22):
     t = _f + i * .17 + 1.02
     if t < 533.5: H("coin", t, -3 - .22 * i, -1.5 + rng(i, 0, 1.4), room="void", wet=.35, semi=rng(i, 2, 5, 4))                                                                                                                                          # a few cents at a time
-M("leave", _n1 + 1.3, -6, -3, -6, d=2.6, room="void", wet=.5, dur=3.0)                                                                                                                                                                                    # her steps again
+M("cloth", _n1 + .15, -9, -2.5, d=.8, room="void", wet=.4); M("leave", _n1 + 1.3, -6, -3, -6, d=2.6, room="void", wet=.5, dur=3.0)                                                                                                                                                                                    # her steps again
 T("creakw", 533.75, -10, 1.5, 5, -5, "void"); M("marker", W(132, "price") - .05, -9, -1, 1, room="void", dur=.7)
 _e = W(133, "everything") - .55; ds = sorted((math.hypot(c, r), c, r) for r in range(-4, 5) for c in range(-3, 4) if (r, c) != (0, 0))
 for i, (d, c, r) in enumerate(ds):

@@ -28,7 +28,7 @@ def s2(S, t):                                                                   
     dimset(S, FY, 0, .16, x=12); glow(S, X2, 2, -15, 30, .18, "gglow"); w_ = ez(t, hm + .1, 2.4, e=SOFT)
     stand(S, "till", 2.9, FY, -1.0, 6.4, sh=.5); paid = [(py + i*.13 + 1.08, v) for i, v in enumerate((50, 10, 10, 1, 1))]; tot = sum(v for a, v in paid if t >= a); TW = wid("till", 6.4)
     if tot: S.quad(tex("bar"), 2.9 + TW*.06, FY + 6.4*(1 - .096), -.97, w=TW*.475, h=6.4*.088, tint=INK); digits(S, f"0.{tot}", 2.9 + TW*.06, FY + 6.4*(1 - .096), -.95, .62, c=CREAM, role="mono", shadow=None)
-    person(S, "c", -2.7 - 4.6*w_, FY + .06*abs(math.sin(t*6))*(0 < w_ < 1), 0, 10.5, MAN, flip=w_ > .02, sh=.5)
+    person(S, "c", -2.7 - 4.6*w_, FY + .06*abs(math.sin(t*6))*(0 < w_ < 1), 0, 10.5, MAN, ry=180*ez(t, hm - .2, .9, e=SOFT), sh=.5)
     for i, (v, w) in enumerate(((50, 1.7), (10, 1.1), (10, 1.1), (1, 1.1), (1, 1.1))):
         u = ez(t, py + i*.13, 1.15, e=SOFT); a = ez(t, py - .25 + i*.05, .3)
         if a > 0 and u < 1: coin(S, v, mix(-1.7, 2.9, u), mix(1.2 + .5*i, FY + 1.3, u) + 3.4*math.sin(math.pi*u), .8 + .1*i, w, 300*u, ry=200*u, op=a*(1 - ez(u, .92, .08)))
