@@ -13,15 +13,15 @@ First decide the idea: the one question or contradiction that makes someone clic
 1. Format: 16:9, 1280 x 720 or larger, for a long film. 9:16 for a vertical Short ([YouTube](https://support.google.com/youtube/answer/72431))
 2. Subject: exactly what it is, its pose, angle, expression or state, and size in the frame
 3. Composition: where the subject sits, where the empty space for text is, foreground and background, depth
-4. Style: the film's own look, described in words: cutout collage, paper texture, halftone, grain, soft shadows
+4. Style: the film's own look, described in words: real photographs cut out and layered, paper texture, grain, soft shadows
 5. Colour: the film's palette by name and hex, and the one accent
 6. Light and contrast: direction, mood, what is brightest
-7. Text: the exact words (at most 4), typeface style, colour, position. They add to the title and do not repeat it
+7. Text: the exact words (at most 4), in the reference typography: Anton in capitals for the big word, Playfair Display SemiBold Italic in lowercase for the feeling, cream, ink or red. Position. They add to the title and do not repeat it
 8. What to avoid: extra text, watermarks, extra fingers, logos, clutter, small details
 
 **Checks:** readable at 160 px wide, one focal point, works in dark and light mode, bottom right corner free on a 16:9 thumbnail (the duration sits there) and the bottom quarter calm on a 9:16 one. It promises nothing the film does not deliver, and the picture suggests no cause or event the film does not claim: two true things side by side can tell a false story. Do not ask for a realistic picture of a real person doing something they did not do. For a historical figure, ask for a style clearly made as artwork, or advise using the film's real cutout.
 
-Give one main prompt, one alternative with a different idea, and a one-line tip: many image tools misspell text, so the words can also be added afterwards.
+Give one main prompt, one alternative with a different idea, and a one-line tip: image tools rarely hit an exact font and often misspell, so ask for the picture without text and add the words afterwards with the files in `assets/fonts/`. Offer to set them yourself on the picture they send.
 
 ## 2. YouTube package
 
@@ -39,7 +39,7 @@ Check every claim in the title, description, thumbnail and comment against `rese
 | **Captions** | `captions.srt` from `voice.py srt words.json --script script.txt`. Read it once before sending |
 | **Pinned comment** | One question that people can really answer, or a surprising fact that did not fit |
 | **Settings** | Category, language, made for kids or not, AI use, playlist, end screen idea |
-| **Credits** | Picture credits that a licence requires, sound credits if any, music. Built-in voice and music need no credit by licence. Offer an honest line anyway ("Narration: AI voice. Music: original AI-assisted score"), and never describe them as human |
+| **Credits** | Picture credits that a licence requires, from the top of `CREDITS.md` (`images.py credits P`), word for word in the description, sound credits if any, music. Built-in voice and music need no credit by licence. Offer an honest line anyway ("Narration: AI voice. Music: original AI-assisted score"), and never describe them as human |
 | **Share text** | One short post for other platforms, if useful |
 
 **AI use.** YouTube Studio asks about it during upload. Yes is required for realistic content that was generated or altered with AI: a real person seeming to say or do something they did not, a realistic scene that never happened, and AI-made music when it is *the main focus of the video* ([YouTube](https://support.google.com/youtube/answer/14328491)). Clearly stylised animation and background music usually do not need it. A voiceover that imitates a real person other than the user does. Give a recommendation for this film with the reason, and leave the decision to the user. If the voice and music are built-in, say so plainly here: an AI narrator designed from a description, which imitates no real person, and an AI-composed background score. If they are the user's, only they know how they were made. YouTube also adds a label by itself when it detects significant photorealistic AI that was not declared ([YouTube](https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/)). The user can check the notices in the Content list after uploading and correct a wrong label there.

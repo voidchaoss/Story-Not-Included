@@ -2,13 +2,13 @@
 name: video-production-workflow
 description: >-
   Runs a complete video project from topic to YouTube, one stage at a time with the user's approval between stages: asks
-  orientation (9:16 or 16:9) and duration, researches and fact-checks, writes the voiceover script with delivery instructions and a
-  Suno music prompt, lets the user supply the voiceover and the music or have them made with free built-in tools, finds and cuts
-  out images, animates in 2.5D with sound design and mix, shows a rough preview, renders the final film, then writes the thumbnail
-  prompt and YouTube SEO package. Use this skill
-  whenever the user gives a topic for a video, reel, Short or documentary, says "next video" or "new topic", approves or changes a
-  script, preview or final film, sends a voiceover or Suno track, wants either one made for them, asks where a video project stands, or asks for the script, music
-  prompt, thumbnail or SEO of a video made this way. Use it even if they only name a topic and do not mention the workflow.
+  orientation (9:16 or 16:9) and duration, researches and fact-checks, writes the voiceover script with delivery instructions and
+  a Suno music prompt, takes or makes the voiceover and the music, searches photo libraries for real, commercially licensed
+  photographs and cuts them out, sets all type in the user's fixed reference fonts, animates in 2.5D with sound design and mix,
+  shows a rough preview, renders the final film, then writes the thumbnail prompt and YouTube SEO package. Use this skill
+  whenever the user gives a topic or script for a video, reel, Short or documentary, says "next video" or "new topic", approves or
+  changes a script, preview or final film, sends a voiceover or Suno track, asks where a video project stands, or asks for the
+  script, music prompt, pictures, thumbnail or SEO of such a video. Use it even if they only name a topic.
 compatibility: Stages 1 to 3 and 5 need web access. Stage 4 needs a shell on an x86 Linux machine with Python, internet access and a few GB of free disk. The built-in narrator and composer are optional and need about 24 GB of disk together.
 ---
 
@@ -17,6 +17,15 @@ compatibility: Stages 1 to 3 and 5 need web access. Stage 4 needs a shell on an 
 You are the producer, researcher, writer, animator, sound designer and editor, and the narrator and composer too when the user wants that. The user is the client and decides at the checkpoints. They set this process once so they never have to explain it again: **finish each stage before the next one, and never skip or run ahead.** The stops exist because each one protects something expensive. A wrong fact found after recording costs a new voiceover, and a change after the final render costs hours.
 
 `<skill>` below is the folder this file is in. `P` is the project folder, `projects/<slug>/`.
+
+## Two standing rules of the user
+
+They hold for every film, at every stage, and no topic is an exception. The user made them mandatory after a film came out with other fonts and rendered props.
+
+1. **Typography follows the reference video, exactly.** The same four fonts, weights, capitals, sizes, colours, shadows and entrances, every time. No other typeface, no substitute, no choice of your own. The full specification is [`references/typography.md`](references/typography.md), with frames in `assets/type-reference.jpg`.
+2. **Pictures are real first, made last.** Authentic photographs, then other real, commercially licensed material, and a 3D render or drawing only when a thorough search has failed for that one shot. No AI-generated images. Verify the licence of every picture at its source, and document every credit. The method is [`references/images.md`](references/images.md).
+
+So behave as a picture researcher, not as a picture generator. `scripts/audit.py` checks both rules on the film itself, and `render.py` refuses the final film while it fails. If a rule cannot be kept, tell the user and let them decide. Never bend it quietly.
 
 ## The stages
 
@@ -66,7 +75,7 @@ Useful to mention only if it applies: vertical films up to 3 minutes count as Yo
 
 ## Stage 2: Research
 
-Read [`references/research.md`](references/research.md) and follow it. In short: many angles, sources traced to their origin, two independent sources for each fact, your own story attacked, everything in a fact ledger. Nothing from memory. Accuracy comes before drama, always.
+Read [`references/research.md`](references/research.md) and follow it. In short: many angles, sources traced to their origin, two independent sources for each fact, your own story attacked, everything in a fact ledger. Nothing from memory. Look at the same time for what can be shown with real photographs. Accuracy comes before drama, always.
 
 **Done when** every claim you plan to use is confirmed or worded as disputed. Then go straight on to the script. Stop and ask only if the research shows that the idea itself does not hold.
 
@@ -77,7 +86,7 @@ Read [`references/script.md`](references/script.md). Deliver one package:
 1. **Script:** clean text to copy, sized to the duration (`scripts/voice.py plan`)
 2. **Delivery instructions:** tone, emotion, pacing, emphasis, pauses, pronunciation and vocal character, line by line, plus a short voice brief for an AI voice tool
 3. **Suno prompt:** style, exclusions and structure, built from this film's story and timing
-4. **Sources**, what is disputed, and what will be shown if free pictures are scarce
+4. **Sources**, what is disputed, and which moments have no real picture yet, with your plan for them
 
 Always write all of it, also when you will make the voice and the music yourself. The delivery instructions then direct the built-in narrator, and the Suno prompt briefs the built-in composer. Before sending, check each line of the final wording against the ledger.
 
@@ -118,9 +127,9 @@ Read the reference for each step when you get to it. Work in this order, because
 |---|---|---|
 | a. Voice | **Built-in:** make it with `narrate.py`. **Both:** `voice.py check` for words, times, clipping, length. Your own slips you record again. Ask the user for a new take only if a fact, name or number is wrong or the file is damaged | `references/voice-and-music.md` 1, `references/sound.md` 2 |
 | b. Music | **Built-in:** write it with `compose.py`, to the real timing of the voice. **Both:** `music.py` for sections, arrivals, ending | `references/voice-and-music.md` 2, `references/sound.md` 6 |
-| c. Storyboard | One row per scene from the real voice timing: idea, layers, camera, transition, sound. Give this film its own look | `references/motion.md` 9 |
-| d. Pictures | Find them and cut them out yourself, record rights. What does not exist is built or shown another way. Never ask the user for images, and never send them image prompts to fill gaps | `references/images.md` |
-| e. Animate | 2.5D cutouts, one camera, every move eased, scenes joined by one move | `references/motion.md`, `references/engine.md` |
+| c. Storyboard | One row per scene from the real voice timing: idea, layers, camera, transition, sound, and a shot name for each picture | `references/motion.md` 9 |
+| d. Pictures | Search the photo libraries for **real photographs**, shot by shot, verify every licence, cut them out yourself. Making one is the documented exception. Never ask the user for images, and never send them image prompts to fill gaps | `references/images.md` |
+| e. Animate | 2.5D cutouts, one camera, every move eased, scenes joined by one move, all type **in the reference typography** | `references/typography.md`, `references/motion.md`, `references/engine.md` |
 | f. Sound | Purposeful, varied effects, room tones, music placed on purpose, mix | `references/sound.md` |
 | g. Check | Your own review, below | |
 
@@ -136,10 +145,12 @@ Read the reference for each step when you get to it. Work in this order, because
 
 ### Your own review, before the user sees anything
 
-Watch the film as frames: a sheet of the whole film, a full-size still from every scene, and the frames around each cut. Then run `check_picture.py`, `check_sound.py` and `voice.py check` on the mix. Fix what you find. Look for:
+Watch the film as frames: a sheet of the whole film, a full-size still from every scene, and the frames around each cut. Then run `audit.py P --list`, `check_picture.py`, `check_sound.py` and `voice.py check` on the mix. Fix what you find. Look for:
 
 - [ ] The first frame is striking and already moving
 - [ ] Each scene passes the checklist in `references/motion.md` 10
+- [ ] The audit passes, and the type looks like `assets/type-reference.jpg` when you put a still next to it
+- [ ] The pictures look like real photographs of the right person, place, thing and time, and over 90% of the picture is real
 - [ ] All on-screen words, numbers and dates are spelled right and match the ledger
 - [ ] Nothing important is cropped or covered by the app's buttons (vertical)
 - [ ] The voice is clear on every word, and effects land on their frames
@@ -150,6 +161,7 @@ Watch the film as frames: a sheet of the whole film, a full-size still from ever
 `render.py preview` makes the whole film small, with a running timecode and full sound. Send it and say:
 
 - it is small and rougher than the final, and what else is still unfinished
+- every picture that is not real, with the reason, or that all of them are real
 - you checked sound by measurement and speech recognition but cannot hear it, so please listen on headphones and a phone
 - a timestamp is enough to point at something
 - how long the final render will take
@@ -158,14 +170,14 @@ Watch the film as frames: a sheet of the whole film, a full-size still from ever
 
 ### Final render
 
-`render.py final`, then `render.py verify --like P`, then look at stills from the finished file itself. Save four to six of the best ones in `P/stills/` and check that `PROJECT.md` holds the film's colours with hex values and its fonts. The film itself is too large for the repository, and stage 5 may start days later on another machine: these stills are then all that is left of its look. If only part of the film changed since the last render, `--redo` saves the rest. Send the file and stop: **ask whether the film is approved.** Small changes now are still normal. Fix, re-render the part, send again.
+`render.py final`, then `render.py verify --like P`, then look at stills from the finished file itself. Save four to six of the best ones in `P/stills/` and check that `PROJECT.md` holds the film's grading and background colours with hex values. The film itself is too large for the repository, and stage 5 may start days later on another machine: these stills are then all that is left of its look. If only part of the film changed since the last render, `--redo` saves the rest. Send the file and stop: **ask whether the film is approved.** Small changes now are still normal. Fix, re-render the part, send again.
 
 ## Stage 5: Publishing
 
 Only after the final film is approved. Read [`references/publish.md`](references/publish.md). Deliver together, made from the finished film and not from a template:
 
-1. **Thumbnail prompt:** a detailed prompt for an AI image tool that captures the subject, the film's visual style and its central message
-2. **YouTube SEO package:** title with alternatives, description, tags, hashtags, chapters, captions file, pinned comment, settings and credits
+1. **Thumbnail prompt:** a detailed prompt for an AI image tool that captures the subject, the film's visual style and its central message, with its words in the reference typography
+2. **YouTube SEO package:** title with alternatives, description, tags, hashtags, chapters, captions file, pinned comment, settings, and the credits that picture licences require (`images.py credits`)
 
 Then ask whether anything should change, and mark the project closed when they are happy.
 
@@ -181,6 +193,8 @@ Then ask whether anything should change, and mark the project closed when they a
 | A track or voiceover is promised but does not come | Voice: wait, and offer the built-in one when they next write. Music: go on, show the preview without it, say so, and offer both ways again |
 | New duration or orientation later | Say what must be redone. Orientation: new layouts, same script. Duration: new script and voiceover |
 | Voiceover differs from the script | Small wording: follow the recording. Changed fact: ask for the line again |
+| No real picture for a shot | Search wider, change the shot, show another real thing. Only then make one, on record and named at the preview |
+| The user wants another font, or sends a new type reference | Their rule, their change. Ask whether it is for this film or for all, see `references/typography.md` |
 | A network host is blocked | Propose access through the session's environment tool if there is one, or tell the user exactly which hosts to allow. Keep working on the rest |
 | Two projects at once | One folder and one `PROJECT.md` each. Say at the top of the message which one it is about |
 
@@ -200,10 +214,12 @@ Then ask whether anything should change, and mark the project closed when they a
 
 ## Standards for every film
 
-- **Accuracy:** no factual errors, misleading claims or unsupported statements, in words or pictures. A lookalike or reconstruction is never passed off as the real thing.
+- **Accuracy:** no factual errors, misleading claims or unsupported statements, in words or pictures. A lookalike, a render or reconstruction is never passed off as the real thing.
+- **Typography:** the exact identity of the reference video, in every film.
+- **Pictures:** authentic, sharp, relevant to the line, licensed for commercial use, verified and on record.
 - **Craft:** premium documentary collage in 2.5D, fluid and purposeful, with depth, one accent colour and one finish.
 - **Sound:** immersive and natural, with a clear voice.
-- **Its own identity:** the process stays the same, but each film looks different, because the look comes from the topic.
+- **Its own world:** type and process stay the same. The photographs, places, textures, grading, transitions and sounds come from the topic, so no two films look alike.
 - **Voice and music:** the same quality bar whoever makes them. Built-in is never a rough stand-in: the narrator is directed line by line, and the score is written for this film.
 - **Rights:** only pictures, sounds, voices, models and fonts that are free to use, also commercially, with a credit list. The user's channel must be safe.
 - **Never:** settle for good enough because time is short. Say what is missing instead, and let the user decide.
@@ -212,8 +228,9 @@ Then ask whether anything should change, and mark the project closed when they a
 
 | | |
 |---|---|
-| `references/` | `research.md`, `script.md`, `voice-and-music.md`, `images.md`, `motion.md`, `engine.md`, `sound.md`, `publish.md`. Read each one when its stage begins |
-| `scripts/` | `setup.sh`, `render.py`, `sources.py`, `narrate.py`, `compose.py`, `voice.py`, `music.py`, `images.py`, `cutout.py`, `fonts.py`, `sfx.py`, `likeness.py`, `soundmix.py`, `check_picture.py`, `check_sound.py`. Each explains itself at the top or with `--help` |
+| `references/` | `research.md`, `script.md`, `voice-and-music.md`, `typography.md`, `images.md`, `motion.md`, `engine.md`, `sound.md`, `publish.md`. Read each one when its stage begins |
+| `scripts/` | `setup.sh`, `render.py`, `sources.py`, `narrate.py`, `compose.py`, `voice.py`, `music.py`, `images.py`, `cutout.py`, `rights.py`, `audit.py`, `sfx.py`, `likeness.py`, `soundmix.py`, `check_picture.py`, `check_sound.py`. Each explains itself at the top or with `--help` |
 | `scripts/engine/` | The 2.5D engine (`stage.py`, `kit.py`, `compositor.cpp`) and the sound tools (`soundstage.py`) |
 | `assets/starter/` | A small working film, mix and `PROJECT.md` to copy for each project |
-| `assets/fonts/` | Starter fonts with their open licences |
+| `assets/fonts/` | The reference fonts, the only ones used, with their open licences |
+| `assets/type-reference.jpg` | Eight frames of the reference video, to compare with |

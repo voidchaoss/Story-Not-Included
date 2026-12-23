@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# One-time setup for a machine: Python tools, the animation compositor and the cutout model. All free. Safe to run again.
+# One-time setup for a machine: Python tools, the animation compositor, the cutout model and the index of free photographs. All free. Safe to run again.
 #   bash scripts/setup.sh            everything needed for a film
 #   bash scripts/setup.sh --rank     also the model that ranks sounds by how they sound (about 750 MB)
 #   bash scripts/setup.sh --voice    also the built-in narrator (about 12 GB on disk, needs 8 GB of memory)
 #   bash scripts/setup.sh --music    also the built-in composer (12 GB more next to the narrator, 18 GB alone, needs 14 GB of memory)
 #   bash scripts/setup.sh --quick    also the small, fast voice for weak machines and drafts (about 350 MB)
-#   bash scripts/setup.sh --3d       also Blender as a Python module, for 3D props (about 1 GB)
+#   bash scripts/setup.sh --3d       also Blender as a Python module (about 1 GB). Last resort only: see references/images.md 4
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; export VIDEO_HOME="${VIDEO_HOME:-$HOME/.cache/video-studio}"; mkdir -p "$VIDEO_HOME/models"
 [ -x "$VIDEO_HOME/venv/bin/python" ] || python3 -m venv "$VIDEO_HOME/venv"
@@ -19,6 +19,7 @@ elif [ ! -f "$VIDEO_HOME/compositor.so" ] || [ "$HERE/engine/compositor.cpp" -nt
 fi
 get(){ [ -s "$2" ] || { curl -sSfL --retry 3 -o "$2.part" "$1" && mv "$2.part" "$2"; }; }
 get https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx "$VIDEO_HOME/models/cutout.onnx"
+"$VIDEO_HOME/venv/bin/python" "$HERE/images.py" index || echo "The photo index is not complete. Run images.py index again later."
 room(){   # what is already here counts, so that a broken-off setup can go on
   local free got; free=$(df -Pk "$VIDEO_HOME" | awk 'NR==2{print int($4/1048576)}'); got=$({ du -skc "$VIDEO_HOME/ai" "$VIDEO_HOME/ai-music" "$VIDEO_HOME/models/$3" 2>/dev/null || true; } | awk 'END{print int($1/1048576)}')
   [ $((free + got)) -ge "$1" ] || { echo "Only $free GB of disk free, $2 needs about $(($1 - got)) GB."; exit 1; }; }
