@@ -328,5 +328,53 @@
   "from": [
    "flickr_28186903580.jpg"
   ]
+ },
+ "cut/bg_aisle_f.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2018725047.tif"
+  ]
+ },
+ "cut/pr_sm1.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657527.tif"
+  ]
+ },
+ "cut/pr_sm2.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2023630508.tif"
+  ]
+ },
+ "cut/wallet_clean.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_42965879922.jpg"
+  ]
+ },
+ "cut/bg_checkout74_f.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2018654079.tif"
+  ]
+ },
+ "cut/cashier_soft.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/cust_left_s.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/shopper_s.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
  }
 }

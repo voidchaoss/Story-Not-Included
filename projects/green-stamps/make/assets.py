@@ -1,6 +1,6 @@
 """Everything in assets/cut that is not a person or an object cut out by cut.py: the stamp, book pages, photo prints with a border, document pages, backgrounds.
 All of it comes from the photographs and scans in assets/raw. The origin of each file is written into assets/pictures.json."""
-import sys, os, subprocess, cv2, numpy as np
+import math, sys, os, subprocess, cv2, numpy as np
 P = sys.argv[1]; ONLY = set(sys.argv[2:]); R, C = f"{P}/assets/raw/", f"{P}/assets/cut/"
 sys.path.insert(0, os.path.join(P, "../../.claude/skills/video-production-workflow/scripts")); import rights
 def want(n): return not ONLY or n in ONLY
@@ -73,8 +73,33 @@ def fade(n, src, l=0, r=0, t=0, b=0):
     for d, k in ((x / w, l), (1 - x / w, r), (y / h, t), (1 - y / h, b)):
         if k: q = np.clip(d / k, 0, 1); m *= q * q * (3 - 2 * q)
     save(n, np.dstack([a, m * 255]), rights.ledger(P)[f"cut/{src}.webp"]["from"], 88)
-fade("bg_soup_f", "bg_soup", l=.16); fade("counter_f", "counter", t=.12, l=.1, r=.1); fade("bg_busy_f", "bg_busy", l=.12, r=.12); fade("bg_frozen_f", "bg_frozen", l=.1, r=.1); fade("bg_blond_f", "bg_blond", l=.1, r=.1)
+fade("bg_soup_f", "bg_soup", l=.16); fade("counter_f", "counter", t=.12, l=.1, r=.1); fade("bg_busy_f", "bg_busy", l=.12, r=.12, t=.07, b=.07); fade("bg_frozen_f", "bg_frozen", l=.1, r=.1, t=.07, b=.07); fade("bg_blond_f", "bg_blond", l=.1, r=.1)
 fade("bg_gifts_f", "bg_gifts", l=.14, r=.1)
 def tile(n, src, box):
     if not ONLY or n in ONLY: a = cv2.imread(f"{C}{src}.webp", 1); h, w = a.shape[:2]; save(n, a[int(box[1] * h):int(box[3] * h), int(box[0] * w):int(box[2] * w)], rights.ledger(P)[f"cut/{src}.webp"]["from"], 88)
 tile("pennies_col", "pennies", (.30, .28, .56, .93))
+if not ONLY or "bg_aisle_f" in ONLY:
+    a = cv2.imread(f"{C}pr_aisle52.webp", 1); h, w = a.shape[:2]; m = round(.05 * w); a = a[m:h - m, m:w - m]; h, w = a.shape[:2]; q = np.clip(np.arange(w) / (.14 * w), 0, 1); q = np.minimum(q, q[::-1]); save("bg_aisle_f", np.dstack([a, np.repeat((q * q * (3 - 2 * q) * 255)[None], h, 0)]), rights.ledger(P)["cut/pr_aisle52.webp"]["from"], 90)
+pr("pr_sm1", "loc_2017657527.tif", (.38, .05, .86, .93), 900); pr("pr_sm2", "loc_2023630508.tif", (.50, .04, .97, .90), 900)
+if not ONLY or "wallet_clean" in ONLY:
+    # the wallet without the foreign banknote and the maker's name, which have nothing to do with the story (retouch of a real photograph)
+    a = cv2.imread(f"{C}wallet.webp", cv2.IMREAD_UNCHANGED); h, w = a.shape[:2]; m = np.zeros((h, w), "u1")
+    cv2.fillPoly(m, [np.int32([(.17 * w, .37 * h), (.46 * w, .10 * h), (.515 * w, .185 * h), (.470 * w, .262 * h), (.302 * w, .458 * h), (.282 * w, .50 * h)])], 255); al = a[..., 3].astype("f4") * (1 - cv2.GaussianBlur(m, (0, 0), 1.2) / 255.)
+    t = np.zeros((h, w), "f4"); cv2.fillPoly(t, [np.int32([(.585 * w, .79 * h), (.77 * w, .625 * h), (.815 * w, .675 * h), (.64 * w, .83 * h)])], 1.); t = cv2.GaussianBlur(t, (0, 0), 3)[..., None]
+    M = np.float32([[1, 0, .02 * w], [0, 1, .19 * h]]); src = cv2.warpAffine(a[..., :3], M, (w, h)).astype("f4"); src *= .86; b = a[..., :3].astype("f4") * (1 - t) + src * t; q = np.dstack([b, al]); n = int(math.hypot(w, h)) + 4; R_ = cv2.getRotationMatrix2D((w / 2, h / 2), 45, 1.6); R_[:, 2] += (n * .8 - w / 2, n * .8 - h / 2); q[..., :3] *= q[..., 3:] / 255; q = cv2.warpAffine(q, R_, (int(n * 1.6),) * 2, flags=cv2.INTER_CUBIC); q[..., :3] /= np.maximum(q[..., 3:], 1) / 255
+    k = q.shape[0] / 821; X0, X1, Y0, Y1 = (round(v * k) for v in (309, 682, 160, 588)); f = np.zeros(q.shape[:2], "f4"); cv2.rectangle(f, (round(300 * k), round(249 * k)), (round(372 * k), round(345 * k)), 1., -1); f = cv2.GaussianBlur(f, (0, 0), 4 * k)[..., None]; q = q * (1 - f) + np.roll(q, -round(84 * k), 1) * f      # the corner that the banknote had covered, from the leather next to it
+    q = q[Y0:Y1, X0:X1]; g = np.clip((np.arange(q.shape[1]) - 2) / 3, 0, 1); q[..., 3] *= g; save("wallet_clean", q, rights.ledger(P)["cut/wallet.webp"]["from"], 94)
+fade("bg_checkout74_f", "bg_checkout74", l=.12, r=.12, t=.1, b=.1)
+if not ONLY or "cashier_soft" in ONLY:
+    # her arm ends where the photograph was cropped: a soft end instead of a straight cut
+    a = cv2.imread(f"{C}cashier.webp", cv2.IMREAD_UNCHANGED); q = np.clip(np.arange(a.shape[1]) / (.13 * a.shape[1]), 0, 1); a[..., 3] = (a[..., 3] * (q * q * (3 - 2 * q))[None]).astype("u1"); save("cashier_soft", a, rights.ledger(P)["cut/cashier.webp"]["from"], 92)
+def shape(n, src, left, right=0):
+    """Where the photograph itself ended in a straight line, the outline follows the body instead: left border as (y, x) in parts of the cutout; right: soft end."""
+    if ONLY and n not in ONLY: return
+    a = cv2.imread(f"{C}{src}.webp", cv2.IMREAD_UNCHANGED); h, w = a.shape[:2]; Y, X = np.array(left).T; b = np.interp(np.arange(h) / h, Y, X) * w; k = int(h * .02) * 2 + 1; b = cv2.GaussianBlur(np.pad(b, k, mode="edge")[:, None].astype("f4"), (1, k), 0)[k:-k]
+    m = np.clip((np.arange(w)[None] - b) / 2.5, 0, 1)
+    if right: q = np.clip((w - np.arange(w)) / (right * w), 0, 1); m = m * (q * q * (3 - 2 * q))[None]
+    a[..., 3] = (a[..., 3] * m).astype("u1"); save(n, a, rights.ledger(P)[f"cut/{src}.webp"]["from"], 92)
+E_ = [(.2 - .2 * math.cos(q), .36 - .355 * math.sin(q)) for q in np.linspace(0, math.pi * .80, 14)]
+shape("cust_left_s", "cust_left", E_ + [(.41, .12), (.47, .12), (.505, .09), (.54, .05), (.58, .02), (.64, .004), (.72, .0), (.82, .012), (.92, .035), (1, .05)])
+shape("shopper_s", "shopper", [(0, 0), (.35, 0), (.40, .008), (.46, .002), (.54, .006), (.64, .022), (.74, .04), (.83, .05), (.90, .035), (1, .012)], right=.05)

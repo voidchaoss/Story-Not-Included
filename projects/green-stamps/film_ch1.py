@@ -118,8 +118,8 @@ def s6(S, t):
 def s7(S, t):
     """The same pot as in the first shot, now alone in one lamp. Somebody paid for it."""
     i = T5.inn(t); d = zoom(18, 12.6, ez(t, 56.6, 4.2, e=GLIDE)) + .3
-    S.camera(Cam(drift(t, 1, .1), 9 * i + mix(0, .3, ez(t, 58.8, 1.4)) + drift(t, 2, .08), d, 0, 0, Track((56, 2.5), (58, 0), (60.7, -1))(t), focus=0, ap=.4))
-    lamp = ez(t, 56.0, 1.8, .25, 1, SOFT); backdrop(S, "green", -10, 20, extra=1.7, tint=(.35, .4, .38)); glow(S, 0, 1.2, -7, 17, "#e8dcae", .42 * lamp)
+    S.camera(Cam(-15 * TB[60.7].out(t) + drift(t, 1, .1), 9 * i + mix(0, .3, ez(t, 58.8, 1.4)) + drift(t, 2, .08), d, 0, 0, Track((56, 2.5), (58, 0), (60.7, -1))(t), focus=0, ap=.4))
+    lamp = ez(t, 56.0, 1.8, .25, 1, SOFT); backdrop(S, "green", -10, 20, travel=16, extra=1.7, tint=(.35, .4, .38)); glow(S, 0, 1.2, -7, 17, "#e8dcae", .42 * lamp)
     line(S, t, "somebody paid", "info", 7.4, 0, 5.75, -1.2, wt(14, "somebody") - .3, out=59.0); line(S, t, "so who?", "hero", 7.7, 0, 3.2, -1.6, wt(15, "so") - .3)
     k = .30 + .70 * lamp; S.quad(tex("pot"), 0, -2.1, 0, w=4.4, r=(0, 0, drift(t, 4, .8, 11)), tint=(k, k, k * .97), shadow=(.4, -.3, 30, .6, -1.2)); S.quad(tex("glow"), .1, -5.6, -.3, w=6.6, h=1.0, tint=(0, 0, 0), op=.8)
     dust(S, t, -5, 5, n=26, seed=7, op=.5)
