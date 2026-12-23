@@ -25,7 +25,7 @@ The files are in `assets/fonts/`, all under the SIL Open Font License, free for 
 | **The red** | At most one red word or number at a time. It is also the film's one accent colour |
 | **Letter height** (capitals, px of 1080) | `info` 55 to 77. `hero` 135 to 310 in a line, up to 530 for a single number, and a digit may fill the frame. `voice` 110 to 305 |
 | **Line width** (9:16) | `hero` 72 to 91% of the frame, `info` 50 to 82%, `voice` 50 to 90%. Keep the letter heights in 16:9 and let the widths follow |
-| **Pairs** | A small `info` line directly above a `hero` line, or a `hero` line with a `voice` line below that touches or overlaps its foot. Two lines, seldom three. Centred |
+| **Pairs** | A small `info` line directly above a `hero` line, or a `hero` line with a `voice` line below that touches or overlaps its foot. The small letters of the `voice` line reach at most 20% up the `hero` letters (*held.* under TOUCHDOWN), so the big word stays readable. Two lines, seldom three. Centred |
 | **Place** | Headline in the upper third, 12 to 32% from the top. A closing `voice` line at the bottom, about 90% |
 | **Shadow** | Soft and black on dark pictures. None for `hero` and `info` on paper |
 | **Depth** | `hero` stands behind the subject, which covers part of it. Everything stays readable |

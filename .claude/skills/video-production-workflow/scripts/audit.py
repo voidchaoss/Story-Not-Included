@@ -30,7 +30,7 @@ def watch(root):
     S.add = add; word, quad, ribbon = stage.Stage.word, stage.Stage.quad, stage.Stage.ribbon
     def w_(s, wd, *a, **k):
         keep, now["draw"] = now["draw"], []; k.pop("shadow", None); word(s, wd, *a, **k); D, now["draw"] = now["draw"], keep
-        if D: words[getattr(wd, "txt", "?"), getattr(wd, "role", None)].append((now["t"], min(q[1] for q in D), max(q[4] for q in D), min(q[2][0] for q in D), min(q[2][1] for q in D), max(q[2][2] for q in D), max(q[2][3] for q in D), wd.em * S.F / max(.3, S.C[2] - (a[2] if len(a) > 2 else k.get("z", 0))), D[0][3], len(D)))
+        if D: words[getattr(wd, "txt", "?"), getattr(wd, "role", None)].append((now["t"], min(q[1] for q in D), max(q[4] for q in D), min(q[2][0] for q in D), min(q[2][1] for q in D), max(q[2][2] for q in D), max(q[2][3] for q in D), wd.em * S.F / max(.3, S.C[2] - (a[2] if len(a) > 2 else k.get("z", 0))), D[0][3], len(D), float(S.project(np.array([[a[0], a[1], a[2] if len(a) > 2 else k.get("z", 0)]]))[1][0])))
     def q_(f):
         def g(s, tex, *a, **k): k.pop("shadow", None); n = len(now["draw"]); r = f(s, tex, *a, **k); [pics[id(tex)].append((now["t"], d[1], max(0, min(W, d[2][2]) - max(0, d[2][0])) * max(0, min(H, d[2][3]) - max(0, d[2][1])) / (W * H))) for d in now["draw"][n:]]; return r
         return g
@@ -51,6 +51,13 @@ def type_rules(root, kit, words, show):
         if held < need: note.append(f"'{txt}' ({first:.1f} s) is sharp for only {held:.1f} s")
         if out and role != "voice": note.append(f"'{txt}' ({q[0]:.1f} s) runs past the side of the frame")
         lines.append((first, txt, role, near, cap, (x1 - x0) / kit.W * 100, held))
+    for (v, r), L in words.items():                                       # a feeling word under a big word may cover its foot, not its middle
+        if r != "voice": continue
+        for (h, r2), M in words.items():
+            if r2 != "hero": continue
+            deep = [((g[10] - (q[10] - .53 * q[7])) / (.86 * g[7]), q[0]) for q in L if q[1] > .97 and q[2] < 4 for g in M if g[0] == q[0] and 0 < g[4] and g[10] < kit.H and 0 < q[4] and q[10] < kit.H and g[1] > .97 and g[2] < 4 and min(q[5], g[5]) > max(q[3], g[3]) and q[10] > g[10] - .86 * g[7]]
+            deep = sorted(d for d in deep if d[0] > .25)                     # .4 s of it: words that only pass each other in a transition do not count
+            if len(deep) * STEP >= .4: d, at = deep[len(deep) // 2]; note.append(f"'{v}' covers '{h}' ({at:.1f} s): its small letters reach {d * 100:.0f}% up the big word, the reference stops at 20%")
     fonts = [f for e in ("ttf", "otf", "woff", "woff2", "ttc") for f in glob.glob(f"{root}/**/*.{e}", recursive=True)]
     for f in fonts:
         if not os.path.basename(f).lower().replace("-", "").startswith(ALLOWED): bad.append(f"font file from outside the reference: {os.path.relpath(f, root)}")
