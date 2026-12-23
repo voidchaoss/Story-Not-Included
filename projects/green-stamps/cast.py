@@ -16,7 +16,7 @@ def W(i, w, n=0):
     return r[n]
 
 # ---------- camera: a circle around a target, moves add up, so they may overlap ----------
-def rig(t, base, *moves, seed=1, amp=.09, ap=.30, add=None):
+def rig(t, base, *moves, seed=1, amp=.13, ap=.30, add=None):
     """base: dict x y z d az el ro f. moves: (start, length, dict of new values[, ease]). d (distance) moves in equal steps of scale. f: the sharp depth, else the target."""
     v = dict(x=0, y=0, z=0, d=18, az=0, el=0, ro=0); v.update(base); f = v.pop("f", None); v["d"] = math.log(v["d"]); g = dict(v); q = f if f is not None else v["z"]; gf = q
     for m in moves:
@@ -24,7 +24,7 @@ def rig(t, base, *moves, seed=1, amp=.09, ap=.30, add=None):
         if "d" in tgt: tgt["d"] = math.log(tgt["d"])
         nf = tgt.pop("f", tgt.get("z", gf) if f is None else gf); q += (nf - gf)*u; gf = nf
         for k, b in tgt.items(): v[k] += (b - g[k])*u; g[k] = b
-    d = math.exp(v["d"]); s = min(1.2, d/18)
+    d = math.exp(v["d"] + .016*math.sin(2*math.pi*t/9.3 + seed)); s = min(1.2, d/18)                      # a slow breath, so a held picture never freezes
     for k, b in (add or {}).items():
         if k == "d": d *= math.exp(b)
         else: v[k] += b
@@ -123,8 +123,8 @@ def digits(S, s, x, y, z, em, c=INK, op=1., al="c", role="hero", blur=0, shadow=
 
 def hud(S, d=9.):                                                                   # a plane fixed to the camera, d away: M for things that pass in front of the lens (half size at d=9: 5.4 x 9.6)
     R = S.R.T; return R, S.C + R @ np.array([0, 0, -d], "f8")
-def street(S, t, FY=-5.2, road=True, sky="sky", seed=0, ground="cream", shade=.82):
-    S.quad(tex(sky), 0, 12, -72, w=300, h=130, dof=False)
+def street(S, t, FY=-5.2, road=True, sky="sky", seed=0, ground="cream", shade=.82, sw=300):
+    S.quad(tex(sky), 0, 12, -72, w=sw, h=130, dof=False)
     floor(S, ground, FY - .1, z=-26, w=120, d=90, shade=shade)
     if road:
         for i in range(8): S.quad(tex("road"), 0, FY - .04, 12 - 10*i, w=7.2, h=10.05, r=(-90, 0, 0), dof=False)

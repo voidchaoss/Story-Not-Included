@@ -19,7 +19,7 @@ def s1(S, t):                                                                   
 def h2_(t, gs): return 2.2*3.15*ez(t, gs + .3, 1.2)
 def s2(S, t):                                                                         # the fee, then and now
     fe = W(121, "fee") - .5; n19 = W(121, "one") - .35; ms = W(121, "most") - .4; gs = L(122) - .45; tw = W(122, "little") - .3; k = ez(t, gs, 1.3); U = 3.15; Y0 = -7.0; xa = mix(0, -2.6, k); w = 3.7
-    S.camera(rig(t, dict(x=0, y=.6, d=15.6, az=-7, el=-3), (485.2, 2.5, dict(d=18.6, az=4, y=.2, el=-1)), (n19 - .3, 1.9, dict(d=17.2, az=-3)), (ms, 1.9, dict(d=17.0, y=-.5, az=3)), (gs, 2.0, dict(d=18.6, y=.2, az=-2)), seed=133, ap=.22, add=dict(x=-17*T_[0].inn(t), y=-17*T_[1].out(t))))
+    S.camera(rig(t, dict(x=0, y=.6, d=15.6, az=-7, el=-3), (485.2, 2.5, dict(d=18.6, az=4, y=.2, el=-1)), (n19 - .3, 1.9, dict(d=17.2, az=-3)), (ms, 1.9, dict(d=17.0, y=-.5, az=3)), (gs, 2.0, dict(d=18.6, y=.2, az=-2)), seed=133, ap=.22, add=dict(x=17*T_[0].inn(t), y=-17*T_[1].out(t))))
     S.quad(tex("cool"), 0, 0, -1.6, w=60, h=60, dof=False); S.quad(tex("bar"), 0, Y0 - .06, .1, w=10*ez(t, 485.6, 1.1), h=.12, tint=INK)
     h = 1.9*U*ez(t, fe, 1.2); S.quad(tex("bar"), xa, Y0 + h/2, .1, w=w, h=h, tint=hexc("#3a3a3e"), shadow=(.2, -.28, 20, .4)); m = ez(t, ms, 1.1)
     if m: S.quad(tex("bar"), xa, Y0 + 1.9*U*.72*m/2, .14, w=w, h=1.9*U*.72*m, tint=SAV)
@@ -35,7 +35,7 @@ def s2(S, t):                                                                   
 
 def s3(S, t):                                                                         # the price tag still can't see
     bl = W(123, "cant") - .3; sh_ = L(124) - .4; bh = W(124, "behind") - .35; cs = W(124, "cash") - .5; sm = W(124, "same") - .4; gt = W(124, "gets") - .5; no = W(124, "no") - .35
-    S.camera(rig(t, dict(x=0, y=5.4, d=11.8, az=7, el=-3), (493.8, 2.5, dict(d=16.8, az=-4, y=3.6)), (bl - .5, 1.9, dict(d=15.0, y=4.6, az=3)), (sh_, 2.1, dict(d=19.0, y=-.1, az=-3)), (sm - .2, 1.9, dict(d=18.4, x=0, y=.1, az=3)), seed=135, ap=.28, add=dict(y=17*T_[1].inn(t), x=17*T_[2].out(t))))
+    S.camera(rig(t, dict(x=0, y=5.4, d=11.8, az=7, el=-3), (493.8, 2.5, dict(d=16.8, az=-4, y=3.6)), (bl - .5, 1.9, dict(d=15.0, y=4.6, az=3)), (sh_, 2.1, dict(d=19.0, y=-.1, az=-3)), (sm - .2, 1.9, dict(d=18.4, x=0, y=.1, az=3)), seed=135, ap=.28, add=dict(y=-17*T_[1].inn(t), x=17*T_[2].out(t))))
     S.quad(tex("cool"), 0, 0, -3, w=70, h=60, dof=False); bk = pulse(t, bl, .2, .5) + pulse(t, sm + .2, .2, .5)
     print_(S, "m_tag", 0, 5.2, -.6, 9.6*(1 + .02*bk), 1., -1 + drift(t, .6, 1), shade=1 + .12*bk)
     lab(S, "IN MOST STORES", 0, .75, .3, 6.4, t, W(123, "most") - .2, bl - .25, h=1.1); lab(S, "CAN'T SEE HOW YOU PAY", 0, .75, .3, 8.3, t, bl + .1, sm - .35, h=1.15); lab(S, "SAME PRICE", 0, .75, .3, 7.4, t, sm, h=1.5)
@@ -45,7 +45,7 @@ def s3(S, t):                                                                   
 
 def s4(S, t):                                                                         # thirty billion a year
     rp = 503.15; fv = W(125, "five") - .3; mn = W(125, "money") - .5; ab = L(126) - .5; thr = W(126, "thirty") - .35; fl = L(127) - .45; cr = W(127, "to", 0) - .35; Y2 = -24.; Y3 = -48.
-    S.camera(rig(t, dict(x=0, y=.4, d=15.4, az=-7, el=-7, ro=2), (502.9, 2.5, dict(d=18.4, az=4, el=-3, ro=0)), (mn, 2.2, dict(d=16.8, y=.0, az=-3)), (ab, 1.7, dict(y=Y2, d=18.6, az=3)), (fl, 1.7, dict(y=Y3, d=18.8, az=-3)), (cr, 1.8, dict(d=19.6, az=2)), seed=137, ap=.22, add=dict(x=-17*T_[2].inn(t), y=-17*OUT.out(t))))
+    S.camera(rig(t, dict(x=0, y=.4, d=15.4, az=-7, el=-7, ro=2), (502.9, 2.5, dict(d=18.4, az=4, el=-3, ro=0)), (mn, 2.2, dict(d=16.8, y=.0, az=-3)), (ab, 1.7, dict(y=Y2, d=18.6, az=3)), (fl, 1.7, dict(y=Y3, d=18.8, az=-3)), (cr, 1.8, dict(d=19.6, az=2)), seed=137, ap=.22, add=dict(x=17*T_[2].inn(t), y=-17*OUT.out(t))))
     S.quad(tex("cool"), 0, -22, -2.4, w=90, h=120, dof=False); u = SNAP((t - rp + .1)/.9); S.quad(tex("repnber"), 0, .2 + 14*(1 - u), .1, w=9.0, r=(0, 0, 1.5 - 12*(1 - u)), op=min(1, 3*max(0, u)), shadow=(.35, -.45, 36, .5))
     dateline(S, "FIVE ECONOMISTS, 2026", 0, -6.6, .6, t, fv, w=8.0)
     lab(S, "ABOUT", 0, Y2 + 6.9, .3, 3.8, t, ab + .3, h=1.05)

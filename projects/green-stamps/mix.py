@@ -27,7 +27,7 @@ def nxt(fam):
     missing.add(fam); return None, 0
 P_ = lambda x: float(np.clip(x / 6.5, -.85, .85))
 TONE = dict(coins=8000, coin=8800, chain=7500, cslide=8000, abacus=8200, rope=7500, lamp=9000, knife=9000, tkey=9000, cart=8500, gun=8500, off=9000, plank=9500)     # the needle edge of small metal things, taken off
-TRIM = dict(whoof=-3.5, leave=-3, cloth=-3, pat=-1.5, flap=-2.5, coins=-1.5, step=1.0)                                                                      # families that sit too far forward or back
+TRIM = dict(whoof=-3.5, leave=0, cloth=-2, pat=-1.5, flap=.5, coins=-1.5, step=1.0)                                                                      # families that sit too far forward or back
 _st = {}
 def strike(n):
     """Where the real contact of a clip is. Handling noise before it is trimmed, so the hit lands on its frame."""
@@ -66,7 +66,7 @@ T("flutter", 8.15, -5, 1.35, 2, -2, "void"); M("rope", 8.95, -10, 0, room="void"
 M("cloth", peak(W(4, "who") - .5, 1.25), -9, -2, 2, room="void")                                                                     # it turns round
 T("rope", 12.62, -6, 1.25, 0, 0, "void", semi=-3); H("pan", 12.78, -10, 0, room="void", wet=.5)                                      # through the eyelet
 H("lid", 14.15, -4, 0, room="void", wet=.35)                                                                                         # the pot settles
-M("page", peak(L(6) - .4, 1.4), -5, -5, 0, d=1.4, room="void"); M("marker", L(7) + .2, -9, 3, 4, d=.8, room="void", dur=.7); H("rubber", land(W(8, "eight") - .3, .55), -2, 3, room="void", semi=-2)
+M("page", peak(L(6) - .4, 1.4), -5, -5, 0, d=1.4, room="void"); M("marker", L(7) + .2, -3, 3, 4, d=.8, room="void", dur=.7); H("rubber", land(W(8, "eight") - .3, .55), -2, 3, room="void", semi=-2)
 T("page", 23.0, -5, 1.4, 0, 0, "void", semi=-3)
 for i in range(8): H("book", land(W(9, "eight") - .45 + i * .33, .42), -4.5 + .35 * i, rng(i, -.6, .6), room="void", semi=-1.5 + .35 * i, wet=.3)      # eight books, one after another
 H("lid", land(L(10) + .15, .55), -5, -.5, room="void", wet=.3); M("rope", W(10, "twentyfour") + .1, -11, 2, room="void"); H("tkey", W(10, "twentyfour") + .15, -7, 2, room="void")
@@ -103,7 +103,7 @@ M("page", peak(W(24, "somebody") - .55, 1.25), -4, 1, -1, room="store")         
 
 # ================================================ 3. The book, backwards (90-178) ================================================
 _x = W(25, "not"); bed("press1", 88.7, _x + 1.5, -5, (88.7, 0), (90.0, 1), (_x, 1), (_x + 1.4, 0), room="ware", rate=lambda t: np.interp(t, [_x - .1, _x + 1.3], [1, .30]))    # the press runs down: no store prints these
-M("off", _x + .2, -8, 0, room="ware"); M("marker", _x + .15, -5, -3, 3, d=.7, room="desk", dur=.7); _b = W(26, "bought")
+M("off", _x + .2, 3, 0, room="ware"); M("marker", _x + .15, -5, -3, 3, d=.7, room="desk", dur=.7); _b = W(26, "bought")
 H("crate", land(_b - .45, .9), 0, 0, room="ware", wet=.35); M("creakw", _b + .55, -8, 0, room="ware"); M("flutter", _b + .95, -5, 0, room="ware"); H("rubber", W(26, "s") - .08, -1, 0, room="ware", semi=-4, wet=.35)
 bed("room1", 97.6, 106.4, -13); T("page", 99.0, -6, 1.35, 5, -5); group("pat", [98.75 + i * .15 + .3 for i in range(6)], -7, [(i % 4 - 1.5) * 2.3 for i in range(6)], semi=-3)
 _t = W(27, "two"); _s = W(27, "sixtyfive"); M("pslide", _t - .35, -6, 0, 0, semi=-2); [M("page", land(_t - .5 + i * .18, .7), -6, -1 + i, semi=2) for i in range(2)]
@@ -199,7 +199,7 @@ for k in range(9): H("lamp", _2 + k * .06 + .25, -4, rng(k, -4, 4, 2), room="str
 bed("room2", 359.4, 396.0, -14); T("page", 360.35, -7, 1.35, 5, -5); H("folder", land(L(93) - .65, .9), -4, 0); T("pslide", L(94) + .2, -9, 1.6, 0, 0)
 _tm = [w[0] for w in J["lines"][93]["words"]]
 for i, a in enumerate(_tm): H("key", a - .05, -6.5 + (2.5 if i == 7 else 0), -4 + 8 * ((i % 4) / 3), room="desk"); len(_tm) - 1 == i and H("tbell", a + .75, -8, 4)                                                                    # one careful sentence, typed word by word, with no music
-T("folder", 369.6, -7, 1.3, 1, -1); H("book", land(L(95) + .1, .9), -3, 0); H("rubber", W(95, "rough") - .1, -2, 0, semi=-1); [H("pat", land(W(95, "numbers") - .35 + i * .16, .7), -3, (-3, 0, 3)[i], semi=-3) for i in range(3)]
+T("folder", 369.6, -7, 1.3, 1, -1); H("book", land(369.1, .9), -3, 0); H("rubber", W(95, "rough") - .1, -2, 0, semi=-1); [H("pat", land(W(95, "numbers") - .35 + i * .16, .7), -3, (-3, 0, 3)[i], semi=-3) for i in range(3)]
 _s = L(96) - .3; _a = L(97) - .25; _e = W(97, "everybody") - .35; M("drawer", _s + .55, -6, -2.7, semi=-3); H("tkey", W(96, "two") + .1, -4, -2.7); M("knife", _a + .35, -4, -2.7); [H("coin", land(W(97, "seventy") - .2 + i * .13, .65), -1, 1.1 + 1.6 * i, semi=(-3, 2, 1)[i]) for i in range(3)]
 group("step", [land(_e + .15 + i * .1, .65) for i in range(6)], -8, [.35 + (i % 3) * 1.95 for i in range(6)], "home")
 _r = W(98, "almost") - .4; M("pslide", _r + .25, -6, -2.7, 0, d=1.3, semi=-3); H("box", _r + .85, -5, 0, semi=-4); _s = L(99) - .35; _p = W(99, "profit") - .4; H("crate", land(_s + .1, .85), -7, -2.5, room="home"); M("till", land(_p, .85), -6, 2.5, room="home")
@@ -233,7 +233,7 @@ bed("wind2", 475.0, 480.6, -8, (475, 0), (477, 1), (479.4, .8), (480.6, 0)); T("
 
 # ================================================ 8. The bill did not (480-517) ================================================
 bed("modern1", 479.0, 486.2, -8, (479, 0), (480.8, 1), (485, 1), (486.2, 0)); H("folder", W(119, "not") - .05, -5, -2.9, room="lab", semi=-3); _p = W(120, "tap") - .15; M("pslide", peak(W(120, "today") - .35, 1.15), -6, 5, 0, d=1.1, room="lab"); H("cardp", _p + .12, -2, 2.5, room="lab"); H("beep", _p + .30, -6, 2.5, room="lab", sync=0)                    # tap, and it says yes
-T("cardp", 485.75, -10, 1.3, 5, -5, "lab"); bed("room1", 485.0, 494.8, -13); _f = W(121, "fee") - .5; _g = L(122) - .45
+T("page", 485.75, -6, 1.3, 5, -5, "lab"); bed("room1", 485.0, 494.8, -13); _f = W(121, "fee") - .5; _g = L(122) - .45
 for i in range(16): a = _f - .25 + i * .09 if i < 8 else _g + .25 + (i - 8) * .09; i % 2 == 0 and H("coin", a + .90, -4 + .3 * (i % 8), 0 if i < 8 else 2.6, room="lab", semi=rng(i, -2, 2))                                                                                       # the store pays, then and now
 H("blip", W(121, "one") - .1, -5, 0, room="lab"); M("cslide", W(121, "most") + .15, -8, 0, room="lab"); H("pat", _g + 1.1, -4, 2.6, room="lab", semi=-3)
 bed("modern2", 493.2, 504.0, -9, (493.2, 0), (495, 1), (502.6, 1), (504, 0)); T("cloth", 494.4, -8, 1.3, 1, -1, "lab"); H("blip", W(123, "cant") - .1, -4, 0, room="lab", semi=-3); _m = L(124) - .4; _b = W(124, "behind") - .35

@@ -8,8 +8,8 @@ def drape(S, n, x, y, z, w, u, ry=0, rz=0, **k):                                
 
 def s1(S, t):                                                                         # one road, two stores
     FY = -5.0; ac = W(46, "across"); de = W(47, "detroit"); bb = W(47, "big"); st = W(47, "stamps"); LX, RX, Z = -4.7, 4.7, -5.0
-    S.camera(rig(t, dict(x=LX, y=-.6, z=Z, d=14.5, az=24, el=3), (177.5, 2.5, dict(d=13.0, az=30)), (ac - .75, 2.0, dict(x=RX, d=13.5, az=-28)), (L(47) - .5, 2.2, dict(x=0, y=1.6, d=26, az=0, el=5)), (bb - .8, 2.1, dict(x=LX + .3, y=.9, d=17.2, az=20, el=2)), seed=51, ap=.18, add=dict(y=17*A0.inn(t), d=-1.3*T_[0].out(t))))
-    street(S, t, FY)
+    S.camera(rig(t, dict(x=LX, y=-.6, z=Z, d=14.5, az=24, el=3), (177.5, 2.5, dict(d=13.0, az=30)), (ac - .75, 2.0, dict(x=RX, d=13.5, az=-28)), (L(47) - .5, 2.2, dict(x=0, y=1.6, d=26, az=0, el=5)), (bb - .8, 2.1, dict(x=LX + .3, y=.9, d=17.2, az=20, el=2)), seed=51, ap=.18, add=dict(y=-17*A0.inn(t), d=-1.3*T_[0].out(t))))
+    street(S, t, FY, sw=205)
     for i in range(3, 0, -1):
         for s in (-1, 1): shopfront(S, "shop", s*(5.2 + .3*i), FY, Z - 9*i, 5.6, ry=-s*46, shade=.9, op=1)
     shopfront(S, "store_a_on", RX, FY, Z, 7.6, ry=-46); shopfront(S, "store_b_on", LX, FY, Z, 7.6, ry=46)
@@ -34,7 +34,7 @@ def s2(S, t):                                                                   
 
 def s3(S, t):                                                                         # shoppers cross over; then the other stores answer
     FY = -5.0; mn = W(50, "mainly"); an = W(51, "answered"); AX, AZ, BX, BZ = -5.2, -21., 3.9, -3.0
-    S.camera(rig(t, dict(x=0, y=.8, z=-3, d=17, az=-9, el=5), (195.5, 2.5, dict(d=20.0, az=5, y=1.6)), (W(50, "came") - .6, 2.0, dict(x=-.2, y=1.0, z=-6, d=19.5, az=-3, el=8)), (an - 1.5, 2.2, dict(x=AX + .4, y=.4, z=AZ, d=15.5, az=6, el=3)), (W(51, "stamps") + .1, 1.9, dict(x=-1, y=3.0, z=AZ, d=27, az=-4, el=6)), seed=55, ap=.20, add=dict(x=-17*T_[1].inn(t), d=-1.3*T_[2].out(t))))
+    S.camera(rig(t, dict(x=0, y=.8, z=-3, d=17, az=-9, el=5), (195.5, 2.5, dict(d=20.0, az=5, y=1.6)), (W(50, "came") - .6, 2.0, dict(x=-.2, y=1.0, z=-6, d=19.5, az=-3, el=8)), (an - 1.5, 2.2, dict(x=AX + .4, y=.4, z=AZ, d=15.5, az=6, el=3)), (W(51, "stamps") + .1, 1.9, dict(x=-1, y=3.0, z=AZ, d=27, az=-4, el=6)), seed=55, ap=.20, add=dict(x=17*T_[1].inn(t), d=-1.3*T_[2].out(t))))
     street(S, t, FY, road=False); dim = 1 - .42*ez(t, W(50, "came") - .3, 1.4) + .42*ez(t, an - .6, .8)
     for i, (x, z) in enumerate(((9.5, -28), (-13.5, -30), (2.5, -34), (13, -38))): n = ("store_a_on", "store_b_on")[i % 2]; shopfront(S, n, x, FY, z, 7.6, shade=.95); drape(S, "banner2", x, FY + 8.9, z + .4, 7.0, ez(t, W(51, "stamps") - .5 + i*.18, .8), rz=swing(t, W(51, "stamps") + .3 + i*.18, 2, 1.7))
     shopfront(S, "store_a_on", AX, FY, AZ, 7.6, shade=dim); drape(S, "banner2", AX, FY + 8.9, AZ + .4, 7.0, ez(t, an - .35, .8), rz=swing(t, an + .4, 2.6, 1.7))
@@ -48,7 +48,7 @@ def s3(S, t):                                                                   
 ST4 = (("gold", 52, "gold"), ("top", 52, "top"), ("blue", 52, "blue"), ("plaid", 52, "plaid"))
 def s4(S, t):                                                                         # four rivals on four beats
     w = [W(52, k) for k in ("gold", "top", "blue", "plaid")]; g = 11.5; P = ((-g/2, g*.62), (g/2, g*.62), (g/2, -g*.62), (-g/2, -g*.62)); M = [(w[i] - .62, .85, dict(x=P[i][0], y=P[i][1], d=14.5, az=(-1)**i*5, ro=(-1)**i*1.5)) for i in range(1, 4)]
-    S.camera(rig(t, dict(x=P[0][0], y=P[0][1], d=16, az=-6, ro=-2), (204.6, 1.3, dict(d=14.0, az=3)), *M, (w[3] - .05, 1.1, dict(x=0, y=0, d=44, az=0, ro=0)), seed=57, ap=.22, add=dict(d=-.9*T_[2].inn(t), y=30*T_[3].out(t))))
+    S.camera(rig(t, dict(x=P[0][0], y=P[0][1], d=16, az=-6, ro=-2), (204.6, 1.3, dict(d=14.0, az=3)), *M, (w[3] - .05, 1.1, dict(x=0, y=0, d=44, az=0, ro=0)), seed=57, ap=.22, add=dict(d=-.9*T_[2].inn(t), y=-30*T_[3].out(t))))
     wall(S, "cool", -14, 40, 34); [S.quad(tex("bar"), 0, 0, -13.5, w=.12, h=90, tint=GREY, op=.4) for _ in (0,)]
     for i, k in enumerate(("gold", "top", "blue", "plaid")): u = SNAP((t - w[i] + .42)/.55); pp = SNAP((t - w[3] - .3 - i*.07)/.6); stamp(S, P[i][0], P[i][1], .1 + 9*(1 - u), 9.4, (-5, 4, -3, 5)[i] + 26*(1 - u) + 1.5*pp, kind=k, op=min(1, 4*max(0, u)), sh=(.35, -.5, 30, .45))
 
@@ -74,7 +74,7 @@ def s5(S, t):                                                                   
 
 def s6(S, t):                                                                         # a hundred shops: one, then forty-seven
     one = W(55, "one") - .15; f = W(56, "fortyseven") - .55; W0 = 9.7; c = W0/10; ch = 1.13; Y0 = 2.9; order = sorted(range(100), key=lambda i: (rng(i, 0, 1, 5) if i != 44 else -1))
-    S.camera(rig(t, dict(x=0, y=-.2, d=15, az=-8, el=-8, ro=2), (217.0, 2.5, dict(d=18.2, az=3, el=-4, ro=0)), (one - .9, 1.8, dict(x=0, y=1.2, d=16.0, az=-3)), (L(56) - .5, 2.0, dict(x=0, y=.2, d=18.6, az=4)), (f + .8, 2.0, dict(d=17.4, az=-2)), seed=61, ap=.22, add=dict(x=-17*T_[4].inn(t))))
+    S.camera(rig(t, dict(x=0, y=-.2, d=15, az=-8, el=-8, ro=2), (217.0, 2.5, dict(d=18.2, az=3, el=-4, ro=0)), (one - .9, 1.8, dict(x=0, y=1.2, d=16.0, az=-3)), (L(56) - .5, 2.0, dict(x=0, y=.2, d=18.6, az=4)), (f + .8, 2.0, dict(d=17.4, az=-2)), seed=61, ap=.22, add=dict(x=17*T_[4].inn(t), d=-1.2*T_[5].out(t))))
     S.quad(tex("ledger"), 0, 0, -1.4, w=52, h=52, dof=False); S.quad(tex("vfade"), 0, 0, -1.3, w=30, h=40, op=0)
     for i in range(100):
         cx, r = i % 10, i // 10; a = SNAP((t - 216.75 - (cx + r)*.04)/.6); k = order.index(i); g = 1. if False else (ez(t, one + .1, .5) if k == 0 else ez(t, f + (k - 1)*.022, .45) if k < 47 else 0.); x = (cx - 4.5)*c; y = Y0 - r*ch; hp = pulse(t, one + .1, .25, .5) if k == 0 else pulse(t, f + (k - 1)*.022, .15, .35) if k < 47 else 0
@@ -90,7 +90,7 @@ def curtain(S, t, tc, n="banner2", d=1.5):                                      
 
 def s7(S, t):                                                                         # both have them: no reason to switch. The bill stays
     FY = -5.0; nr = W(58, "no"); ad = W(59, "advantage"); ds = W(59, "disappears"); bl = W(59, "bill"); X, Z = 4.75, -7.
-    S.camera(rig(t, dict(x=0, y=1.0, z=-3, d=22, az=-6, el=5), (226.6, 2.5, dict(d=25.5, az=4, y=1.6)), (L(58) - .4, 2.2, dict(x=0, y=1.0, d=22.5, az=-5)), (ad - .6, 1.9, dict(y=2.2, d=19, az=3)), (bl - .8, 1.9, dict(y=.6, z=0, d=17.6, az=-3)), seed=63, ap=.20, add=dict(y=-17*T_[6].out(t))))
+    S.camera(rig(t, dict(x=0, y=1.0, z=-3, d=22, az=-6, el=5), (226.6, 2.5, dict(d=25.5, az=4, y=1.6)), (L(58) - .4, 2.2, dict(x=0, y=1.0, d=22.5, az=-5)), (ad - .6, 1.9, dict(y=2.2, d=19, az=3)), (bl - .8, 1.9, dict(y=.6, z=0, d=17.6, az=-3)), seed=63, ap=.20, add=dict(d=-.6*T_[5].inn(t), y=-17*T_[6].out(t))))
     street(S, t, FY); lose = ez(t, ds - .25, 1.1)
     for i in range(3, 0, -1):
         for s in (-1, 1): shopfront(S, "shop", s*(5.4 + .3*i), FY, Z - 9*i, 5.6, ry=-s*44, shade=.9); drape(S, "banner2", s*(5.0 + .3*i), FY + 6.5, Z - 9*i + .5, 4.6, 1, ry=-s*44)
@@ -105,7 +105,7 @@ def s7(S, t):                                                                   
 
 def s8(S, t):                                                                         # a dollar in pennies
     kp = W(61, "kept"); on = W(61, "one", 1) - .1 if False else W(61, "over") - .15; tw = W(62, "more") - .25; c = .93; Y0 = -.3
-    S.camera(rig(t, dict(x=0, y=1.4, d=13, az=7, el=-14, ro=-3), (236.9, 2.5, dict(d=17.4, y=.6, az=-4, el=-6, ro=0)), (W(61, "out") - .3, 2.2, dict(d=18.4, y=-.2, az=3)), (kp - .5, 2.0, dict(d=17.8, y=.7, az=-3)), (L(62) - .3, 2.0, dict(d=17.8, y=.3, az=2)), seed=65, ap=.24, add=dict(y=17*T_[6].inn(t), x=17*T_[7].out(t))))
+    S.camera(rig(t, dict(x=0, y=1.4, d=13, az=7, el=-14, ro=-3), (236.9, 2.5, dict(d=17.4, y=.6, az=-4, el=-6, ro=0)), (W(61, "out") - .3, 2.2, dict(d=18.4, y=-.2, az=3)), (kp - .5, 2.0, dict(d=17.8, y=.7, az=-3)), (L(62) - .3, 2.0, dict(d=17.8, y=.3, az=2)), seed=65, ap=.24, add=dict(y=-17*T_[6].inn(t), x=17*T_[7].out(t))))
     S.quad(tex("ledger"), 0, 0, -1.4, w=52, h=52, dof=False)
     b = 1 - ez(t, L(61) - .5, .9)
     if b > 0: a = ez(t, 237.2, .9); S.quad(tex("bill"), 0, .8 - 18*(1 - b), .4, h=10.4, r=(0, 0, 3 - 12*(1 - b)), shadow=(.3, -.4, 30, .45))
@@ -123,7 +123,7 @@ def s8(S, t):                                                                   
 
 def s9(S, t):                                                                         # one store stops: eight of ten shoppers leave
     FY = -5.4; sp = W(63, "stop"); al = W(64, "albuquerque"); dd = W(64, "did"); lo = W(65, "lost"); e8 = W(65, "eighty") - .3
-    S.camera(rig(t, dict(x=0, y=1.8, d=15.5, az=-9, el=3), (247.7, 2.4, dict(d=18.4, az=4, y=.9)), (W(63, "why") - .3, 1.9, dict(d=16.0, y=2.2, az=-4)), (L(64) - .3, 2.2, dict(d=19.6, y=.8, az=4)), (lo - .9, 2.2, dict(d=18.0, y=.5, az=-4)), seed=67, ap=.22, add=dict(x=-17*T_[7].inn(t), y=17*T_[8].out(t))))
+    S.camera(rig(t, dict(x=0, y=1.8, d=15.5, az=-9, el=3), (247.7, 2.4, dict(d=18.4, az=4, y=.9)), (W(63, "why") - .3, 1.9, dict(d=16.0, y=2.2, az=-4)), (L(64) - .3, 2.2, dict(d=19.6, y=.8, az=4)), (lo - .9, 2.2, dict(d=18.0, y=.5, az=-4)), seed=67, ap=.22, add=dict(x=17*T_[7].inn(t), y=17*T_[8].out(t))))
     street(S, t, FY, road=False, sky="dusk" if False else "sky"); off = ez(t, lo - .2, 2.2)
     shopfront(S, "store_a_on", 0, FY, -3, 9.0); S.quad(tex("store_a_off"), 0, FY, -2.99, h=9.0, anchor=(.5, 1), op=.75*off) if off else None
     d1 = ez(t, dd - .35, .5); fall = ez(t, dd + .15, 1.1, e=GLIDE) if False else ((max(0, t - dd - .15))**2)*9; by = FY + 10.4
@@ -135,7 +135,7 @@ def s9(S, t):                                                                   
 
 def s10(S, t):                                                                        # squeezed from both sides; the bill goes behind the price tag
     st = L(66); ca = W(66, "carrying"); mv_ = L(67) - .35; pb = W(67, "put"); pt = W(68, "price") - .15; Y2 = -19.; FY = -3.6
-    S.camera(rig(t, dict(x=0, y=.6, d=15, az=-7, el=3), (257.2, 2.3, dict(d=18.2, az=4)), (ca - .5, 1.7, dict(d=17.0, az=-3)), (mv_, 2.1, dict(y=Y2 + .3, d=18.4, az=4, el=4)), (pb - .3, 1.9, dict(d=16.6, y=Y2 - .2, az=-3)), (pt - .5, 1.7, dict(y=Y2 - 2.6, x=0, d=11.6, az=2, el=2)), seed=69, ap=.26, add=dict(y=-17*0 - 17*-T_[8].inn(t), x=17*OUT.out(t))))
+    S.camera(rig(t, dict(x=0, y=.6, d=15, az=-7, el=3), (257.2, 2.3, dict(d=18.2, az=4)), (ca - .5, 1.7, dict(d=17.0, az=-3)), (mv_, 2.1, dict(y=Y2 + .3, d=18.4, az=4, el=4)), (pb - .3, 1.9, dict(d=16.6, y=Y2 - .2, az=-3)), (pt - .5, 1.7, dict(y=Y2 - 2.6, x=0, d=11.6, az=2, el=2)), seed=69, ap=.26, add=dict(y=17*T_[8].inn(t), x=17*OUT.out(t))))
     wall(S, "cool", -12, 24, 24, y=-9); a = SNAP((t - st + .15)/.7); b = SNAP((t - ca + .15)/.7); sq = 1 - .16*a - .14*b
     S.quad(tex("blob"), 0, FY - .1, 0, w=11, h=2.2, op=.4); S.quad(tex("store_a_on"), 0, FY, 0, h=5.6, anchor=(.5, 1), sx=sq, sy=1 + .10*(a + b), r=(0, 0, .8*math.sin(t*22)*pulse(t, ca + .2, .1, .5)))
     for s, u, big, sm, n in ((-1, a, "−80%", "STOP", 0), (1, b, "−2¢", "CARRY ON", 1)):

@@ -6,7 +6,7 @@ def dimset(S, FY=-6.0, gx=0, g=.18, z=-16, x=0): S.quad(tex("desk"), x, 0, z, w=
 
 def s1(S, t):                                                                         # the saver, then the shopper behind her; the same basket twice
     be = W(84, "behind") - .75; Y2 = -32.; mv_ = L(85) - .55; mk = W(85, "milk") - .35; br = W(85, "bread") - .35; pr = W(85, "prices") - .75; no = W(86, "doesnt") - .4
-    q = ez(t, be, 1.3); fz = mix(0, -3.4, q); cam = rig(t, dict(x=2.2, y=1.4, d=13.5, az=8, el=2), (325.4, 2.4, dict(x=1.4, d=15.4, az=2, y=.9)), (be - .1, 1.7, dict(x=-2.7, y=.9, d=17.4, az=-5)), (mv_, 1.8, dict(x=0, y=Y2, d=18.6, az=3)), (no - .3, 1.8, dict(d=17.4, az=-3, y=Y2 + .1)), seed=83, ap=.42, add=dict(x=-17*A0.inn(t), y=-17*0, d=-1.25*T_[0].out(t))); S.camera(cam)
+    q = ez(t, be, 1.3); fz = mix(0, -3.4, q); cam = rig(t, dict(x=2.2, y=1.4, d=13.5, az=8, el=2), (325.4, 2.4, dict(x=1.4, d=15.4, az=2, y=.9)), (be - .1, 1.7, dict(x=-2.7, y=.9, d=17.4, az=-5)), (mv_, 1.8, dict(x=0, y=Y2, d=18.6, az=3)), (no - .3, 1.8, dict(d=17.4, az=-3, y=Y2 + .1)), seed=83, ap=.42, add=dict(x=17*A0.inn(t), d=-1.25*T_[0].out(t))); S.camera(cam)
     if t < mv_ + 1.5: cam.focus = fz; S.camera(cam)
     S.quad(tex("desk"), 0, -14, -16, w=130, h=130, dof=False, shade=.62)
     if t < mv_ + 1.8:
@@ -18,13 +18,13 @@ def s1(S, t):                                                                   
         S.quad(tex("blob"), 0, y - .9, -1.8, w=13, h=2.6, op=.6); S.quad(tex("plank"), 0, y - .25, -.4, w=11.8, h=.6, shade=.55); person(S, who, -4.0, y, -.2, 5.6, c, sh=.4, flip=who == "e")
         for n, x, hh, a in (("cl_milk", -1.05, 2.35, mk), ("bread", 2.55, 1.65, br)): u = SNAP((t - a - r*.10)/.7); stand(S, n, x, y, -.1, hh, lift=8*(1 - u), sh=.4*u, op=min(1, 3*max(0, u)), rz=12*(1 - u))
         for i, (n, x) in enumerate((("shelf8", -1.05), ("shelf9", 2.55))): u = SNAP((t - pr - i*.14 - r*.08)/.6); S.quad(tex(n), x, y - .85 + 1.2*(1 - u), .3, w=2.35, op=min(1, 3*max(0, u)), shadow=(.08, -.12, 10, .5))
-    for i in range(3): u = SNAP((t - W(86, "stamps") + .55 - i*.12)/.65); stamp(S, 4.55, Y2 + 3.75 + i*.95 + 6*(1 - u), .1 + .1*i, 1.35, (-9, 6, -4)[i] + 40*(1 - u), op=min(1, 3*max(0, u)))
-    e = ez(t, W(86, "stamps") - .3, .7); S.quad(tex("dash"), 4.4, Y2 - 2.35, .1, w=2.5, h=2.2, tint=MAN, op=.9*e); lab(S, "NO", 4.4, Y2 - 1.95, .2, 2.2, t, W(86, "stamps") - .35, c=MAN, h=.95); lab(S, "STAMPS", 4.4, Y2 - 2.8, .2, 2.3, t, W(86, "stamps") - .2, c=MAN, h=.95)
+    for i in range(3): u = SNAP((t - W(86, "stamps") + .55 - i*.12)/.65); stamp(S, 3.55, Y2 + 4.15 + i*.95 + 6*(1 - u), .1 + .1*i, 1.35, (-9, 6, -4)[i] + 40*(1 - u), op=min(1, 3*max(0, u)))
+    e = ez(t, W(86, "stamps") - .3, .7); S.quad(tex("dash"), 3.3, Y2 - 2.05, .1, w=2.9, h=2.4, tint=MAN, op=.9*e); lab(S, "NO", 3.3, Y2 - 1.6, .2, 2.2, t, W(86, "stamps") - .35, c=MAN, h=.95); lab(S, "STAMPS", 3.3, Y2 - 2.5, .2, 2.5, t, W(86, "stamps") - .2, c=MAN, h=.95)
     lab(S, "SAME PRICES", 0, Y2 + 8.0, .2, 7.4, t, pr + .05, c=CREAM, h=1.35, shadow=SHD)
 
 def s2(S, t):                                                                         # her seventy-two cents; a tag that charges everyone
     py = W(87, "seventytwo") - .55; hm = W(87, "goes") - .3; tg = L(88) - .5; al = W(88, "charges") - .4; X2 = 24.; FY = -6.4
-    S.camera(rig(t, dict(x=0, y=.4, d=16, az=-7, el=3), (335.0, 2.4, dict(d=18.6, az=4)), (py - .3, 1.8, dict(d=17.2, x=.5, az=-3)), (hm, 1.7, dict(d=18.8, x=0, az=3)), (tg, 1.9, dict(x=X2, y=.6, d=18.0, az=-4)), (al - .3, 1.8, dict(d=19.8, y=.2, az=3)), seed=85, ap=.28, add=dict(d=.55*-T_[0].inn(t)*-1, y=17*T_[1].out(t))))
+    S.camera(rig(t, dict(x=0, y=.4, d=16, az=-7, el=3), (335.0, 2.4, dict(d=18.6, az=4)), (py - .3, 1.8, dict(d=17.2, x=.5, az=-3)), (hm, 1.7, dict(d=18.8, x=0, az=3)), (tg, 1.9, dict(x=X2, y=.6, d=18.0, az=-4)), (al - .3, 1.8, dict(d=19.8, y=.2, az=3)), seed=85, ap=.28, add=dict(d=-.55*T_[0].inn(t), y=-17*T_[1].out(t))))
     dimset(S, FY, 0, .16, x=12); glow(S, X2, 2, -15, 30, .18, "gglow"); w_ = ez(t, hm + .1, 2.4, e=SOFT)
     stand(S, "till", 2.9, FY, -1.0, 6.4, sh=.5); paid = [(py + i*.13 + 1.08, v) for i, v in enumerate((50, 10, 10, 1, 1))]; tot = sum(v for a, v in paid if t >= a); TW = wid("till", 6.4)
     if tot: S.quad(tex("bar"), 2.9 + TW*.06, FY + 6.4*(1 - .096), -.97, w=TW*.475, h=6.4*.088, tint=INK); digits(S, f"0.{tot}", 2.9 + TW*.06, FY + 6.4*(1 - .096), -.95, .62, c=CREAM, role="mono", shadow=None)
@@ -61,7 +61,7 @@ def s3(S, t):                                                                   
 SENT = [["Those", "who"], ["do", "not", "save"], ["stamps", "may", "be"], ["paying", "part", "of"], ["the", "bill", "for"], ["those", "who", "do."]]
 def s4(S, t):                                                                         # one careful sentence, word by word
     rp = L(93) - .35; q = L(94) - .55; tm = [w[0] for w in __import__("cast")._J["lines"][93]["words"]]; Y2 = -21.
-    S.camera(rig(t, dict(x=0, y=.4, d=15.5, az=7, el=-9, ro=-3), (359.9, 2.4, dict(d=17.4, az=-4, el=-4, ro=0)), (q, 1.9, dict(y=Y2 + .2, d=18.6, az=3)), (W(94, "part") - .4, 2.4, dict(d=17.0, az=-2, y=Y2 - .4)), seed=89, ap=.24, add=dict(x=-17*T_[2].inn(t), y=17*T_[3].out(t))))
+    S.camera(rig(t, dict(x=0, y=.4, d=15.5, az=7, el=-9, ro=-3), (359.9, 2.4, dict(d=17.4, az=-4, el=-4, ro=0)), (q, 1.9, dict(y=Y2 + .2, d=18.6, az=3)), (W(94, "part") - .4, 2.4, dict(d=17.0, az=-2, y=Y2 - .4)), seed=89, ap=.24, add=dict(x=17*T_[2].inn(t), y=-17*T_[3].out(t))))
     S.quad(tex("desk"), 0, -12, -2.2, w=80, h=70, dof=False, shade=.66); glow(S, 0, 1, -2.1, 24, .16); u = SNAP((t - rp + .3)/.9); S.quad(tex("rep169"), 0, .3, .1 + 6*(1 - u), w=8.6, r=(0, 0, 14*(1 - u) - 1.5), op=min(1, 3*max(0, u)), shadow=(.35, -.45, 36, .6))
     S.quad(tex("bar"), 0, Y2 + .1, -.2, w=10.2, h=15.6, r=(0, 0, .5), tint=PAPER, shadow=(.35, -.45, 36, .6)); i = 0; em = 1.43
     for r, ws in enumerate(SENT):
@@ -78,7 +78,7 @@ def est(S, x, y, z, t, t0):                                                     
     u = SNAP((t - t0)/.6)
     if u > 0: wd = textw("ROUGH ESTIMATE", "info", 5.2, height=1.0); S.quad(tex("bar"), x, y, z, w=6.1, h=1.45, r=(0, 0, 3), tint=CREAM, op=min(1, 3*u), sx=1.5 - .5*u, sy=1.5 - .5*u, shadow=(.1, -.14, 12, .4)); S.word(wd, x, y - wd.em*.365, z + .01, r=(0, 0, 3), tint=INK, op=min(1, 3*u))
 def s5(S, t):                                                                         # the bill of one book: $2.65; about seventy cents from everybody
-    st = L(96) - .3; ab = L(97) - .25; pr = W(97, "higher") - .3; ev = W(97, "everybody") - .35; X, Y0 = -2.7, -6.3; bk = L(95) + .1
+    st = L(96) - .3; ab = L(97) - .25; pr = W(97, "higher") - .3; ev = W(97, "everybody") - .35; X, Y0 = -2.7, -6.3; bk = 369.1
     S.camera(rig(t, dict(x=0, y=.2, d=16, az=-7, el=-6, ro=2), (369.1, 2.4, dict(d=18.8, az=4, el=-3, ro=0)), (W(95, "rough") - .7, 1.8, dict(d=17.4, y=1.2, az=-3)), (st - .2, 1.9, dict(d=18.8, y=0, az=3)), (ab - .2, 1.9, dict(d=17.6, y=-.6, az=-3)), (ev - .4, 1.8, dict(d=18.8, y=0, az=2)), seed=91, ap=.22, add=dict(y=-17*T_[3].inn(t))))
     S.quad(tex("desk"), 0, 0, -2.2, w=80, h=70, dof=False, shade=.70); glow(S, 0, 1, -2.1, 26, .15); k = ez(t, st - .1, 1.1)
     u = SNAP((t - bk)/.9); S.quad(tex("bk_cover"), mix(0, 2.6, k), mix(.6, 3.1, k) + 13*(1 - u), .1, w=mix(6.6, 3.4, k), r=(0, 0, -3 + 18*(1 - u) + 5*k), op=min(1, 3*max(0, u))*(1 - ez(t, ab, .7)), shadow=(.3, -.4, 30, .5))
@@ -93,10 +93,10 @@ def s5(S, t):                                                                   
     for i, (v, x, w) in enumerate(((50, 1.1, 2.3), (10, 2.95, 1.45), (10, 4.35, 1.45))):  # fifty and ten and ten
         a = SNAP((t - W(97, "seventy") + .2 - i*.13)/.65); q = ez(t, ev - .35 + i*.05, .6)
         if a > 0 and q < 1: coin(S, v, x, -.7 + 8*(1 - a) - 11*q, .4, w, rng(i, -14, 14) + 120*(1 - a), op=min(1, 3*a))
-    lab(S, "THE REST", X, cut + 4.2, .3, 2.9, t, ab + .5, c=INK, h=1.0)
-    hero(S, "70¢", X, cut - 2.35, .4, 2.6, t, W(97, "seventy") - .2, c=CREAM); lab(S, "ABOUT", X, cut - .62, .4, 2.0, t, W(97, "about") - .1, c=CREAM, h=.75)
-    lab(S, "HIGHER PRICES", 2.35, 3.1, .3, 5.2, t, pr, c=LG, h=1.15, shadow=SHD); lab(S, "FROM EVERYBODY", 2.35, 1.75, .3, 5.2, t, ev, c=CREAM, h=1.0, shadow=SHD)
-    for i in range(6): a = SNAP((t - ev - .15 - i*.10)/.65); person(S, "abcdeb"[i], .35 + (i % 3)*1.95, (-2.6, -6.5)[i // 3], .3 + .1*i, 3.3, SAVER if i in (1, 3) else MAN, sh=.0, op=min(1, 3*max(0, a)), lift=3*(1 - a), shadow=(.1, -.12, 14, .5))
+    GO = 384.2; lab(S, "THE REST", X, cut + 4.2, .3, 2.9, t, ab + .5, GO, c=INK, h=1.0)
+    hero(S, "70¢", X, cut - 2.35, .4, 2.6, t, W(97, "seventy") - .2, GO, c=CREAM); lab(S, "ABOUT", X, cut - .62, .4, 2.0, t, W(97, "about") - .1, GO, c=CREAM, h=.75)
+    lab(S, "HIGHER PRICES", 2.35, 3.1, .3, 5.2, t, pr, GO, c=LG, h=1.15, shadow=SHD); lab(S, "FROM EVERYBODY", 2.35, 1.75, .3, 5.2, t, ev, GO, c=CREAM, h=1.0, shadow=SHD)
+    for i in range(6): a = SNAP((t - ev - .15 - i*.10)/.65); person(S, "abcdeb"[i], .35 + (i % 3)*1.95, (-2.6, -6.5)[i // 3], .3 + .1*i, 3.3, SAVER if i in (1, 3) else MAN, sh=.0, op=min(1, 3*max(0, a))*(1 - ez(t, GO + i*.03, .5)), lift=3*(1 - a) - 2.2*ez(t, GO + i*.03, .6), shadow=(.1, -.12, 14, .5))
 
 def s6(S, t):                                                                         # the rest: almost two dollars out of the grocery business
     r2 = W(98, "almost") - .4; gb = W(98, "grocery") - .4; sw_ = L(99) - .35; pf = W(99, "profit") - .4; X, Y0 = -2.7, -6.3; cut = Y0 + HB*KP; m = ez(t, r2 - .4, 1.3); q = ez(t, sw_, 1.2)

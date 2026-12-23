@@ -6,7 +6,7 @@ def paper(S, n="ledger", y=0): S.quad(tex(n), 0, y, -1.6, w=60, h=60, dof=False,
 
 def s1(S, t):                                                                         # a row of price tags; a report
     m = W(69, "more") - .3; rp = W(70, "department") - .7; X2 = 0; Y2 = -19.
-    S.camera(rig(t, dict(x=0, y=.4, d=16, az=-8, el=3), (265.6, 2.5, dict(d=18.4, az=4)), (m - .7, 1.7, dict(d=16.4, y=.9, az=-3)), (rp - .35, 2.0, dict(y=Y2 + .2, d=18.0, az=4, el=-3)), (W(70, "checked") - .3, 1.8, dict(d=15.6, y=Y2 + .5, az=-3)), seed=71, ap=.26, add=dict(x=-17*A0.inn(t), y=17*T_[0].out(t))))
+    S.camera(rig(t, dict(x=0, y=.4, d=16, az=-8, el=3), (265.6, 2.5, dict(d=18.4, az=4)), (m - .7, 1.7, dict(d=16.4, y=.9, az=-3)), (rp - .35, 2.0, dict(y=Y2 + .2, d=18.0, az=4, el=-3)), (W(70, "checked") - .3, 1.8, dict(d=15.6, y=Y2 + .5, az=-3)), seed=71, ap=.26, add=dict(x=17*A0.inn(t), y=-17*T_[0].out(t))))
     tiles(S, "ledger", (0, -30), -2.4, shade=.86)
     for r, y in enumerate((5.6,)):                                                # price tags hang from two strings and nod
         S.ribbon(tex("cord"), sag((-9, y + 1.4, -.6), (9, y + 1.4, -.6), .7), .10, shadow=(.1, -.15, 10, .3))
@@ -45,9 +45,9 @@ def pile72(S, x, y, z, t, t0, w=1.0, M=None, st=.12, sh=(.12, -.16, 14, .45)):  
 
 def s3(S, t):                                                                         # on our book: seventy-two cents more, three dollars back
     pb = W(74, "put") - .4; hu = W(75, "hundred") - .4; s72 = W(75, "seventytwo") - .4; pay = L(76) - .35; get = W(76, "get") - .5; Y2 = -20.
-    S.camera(rig(t, dict(x=0, y=.4, d=16, az=-7, el=-7, ro=-2), (286.9, 2.5, dict(d=18.2, az=4, el=-3, ro=0)), (pb, 1.8, dict(d=16.6, y=.9, az=-3)), (s72 - .5, 1.9, dict(d=18.4, y=-.2, az=3)), (pay, 1.9, dict(y=Y2 + .3, d=18.4, az=-3)), (get, 1.8, dict(d=17.4, y=Y2 - .3, az=3)), seed=75, ap=.24, add=dict(x=-17*T_[1].inn(t), y=17*T_[2].out(t))))
+    S.camera(rig(t, dict(x=0, y=.4, d=16, az=-7, el=-7, ro=-2), (286.9, 2.5, dict(d=18.2, az=4, el=-3, ro=0)), (pb, 1.8, dict(d=16.6, y=.9, az=-3)), (s72 - .5, 1.9, dict(d=18.4, y=-.2, az=3)), (pay, 1.9, dict(y=Y2 + .3, d=18.4, az=-3)), (get, 1.8, dict(d=17.4, y=Y2 - .3, az=3)), seed=75, ap=.24, add=dict(x=17*T_[1].inn(t), y=-17*T_[2].out(t))))
     tiles(S, "ledger", (0, -30), -2.0, shade=.92)
-    hero(S, "0.6%", 0, 6.6, .4, 6.4, t, 287.5, pb - .1, c=RED); u = SNAP((t - pb + .1)/.85); k = ez(t, hu - .2, 1.2)
+    hero(S, "0.6%", 0, 6.6, .4, 6.4, t, 286.95, pb - .1, c=RED); u = SNAP((t - pb + .1)/.85); k = ez(t, hu - .2, 1.2)
     if u > 0: S.quad(tex("bk_cover"), -2.55*k, 1.2 + 14*(1 - u) + 2.2*k, .1, w=6.0 - 1.9*k, r=(0, 0, -4 - 14*(1 - u) + 1*k), shadow=(.3, -.4, 30, .5))
     lab(S, "OUR BOOK", 2.45, 7.2, .3, 4.4, t, hu - .1, pay, h=1.05); hero(S, "$120", 2.45, 5.3, .3, 4.7, t, hu, pay, c=INK); lab(S, "OF SHOPPING", 2.45, 3.6, .3, 4.2, t, hu + .25, pay, h=.85); lab(S, "× 0.6%", 2.45, 2.0, .3, 3.6, t, W(75, "comes") - .2, pay, c=RED, h=1.2)
     b = ez(t, W(75, "comes") - .1, .8); S.quad(tex("bar"), 0, -.75, .1, w=9.2*b, h=.09, tint=INK); hero(S, "72¢", 0, -2.9, .3, 5.0, t, s72, pay, c=RED); pile72(S, -.6, -6.75, .3, t, s72 + .1, .95)
@@ -75,7 +75,7 @@ def s4(S, t):                                                                   
 
 def s5(S, t):                                                                         # out West: four percent
     un = W(79, "university") - .5; f4 = W(79, "four") - .3; at_ = L(80) - .4; th = W(80, "three") - .3; f8 = W(80, "four") - .3; Y2 = -20.
-    S.camera(rig(t, dict(x=-.4, y=.8, d=14, az=-8, el=-8, ro=3), (304.4, 2.5, dict(x=0, d=18.2, y=.4, az=4, el=-4, ro=0)), (un, 2.0, dict(d=16.8, y=1.0, az=-3)), (f4 - .5, 1.9, dict(d=18.2, y=-.3, az=3)), (at_, 1.9, dict(y=Y2 + .3, d=18.4, az=-3)), (f8 - .3, 1.8, dict(d=17.2, y=Y2 - .2, az=3)), seed=79, ap=.24, add=dict(x=-17*T_[3].inn(t), d=-1.2*T_[4].out(t))))
+    S.camera(rig(t, dict(x=-.4, y=.8, d=14, az=-8, el=-8, ro=3), (304.4, 2.5, dict(x=0, d=18.2, y=.4, az=4, el=-4, ro=0)), (un, 2.0, dict(d=16.8, y=1.0, az=-3)), (f4 - .5, 1.9, dict(d=18.2, y=-.3, az=3)), (at_, 1.9, dict(y=Y2 + .3, d=18.4, az=-3)), (f8 - .3, 1.8, dict(d=17.2, y=Y2 - .2, az=3)), seed=79, ap=.24, add=dict(x=17*T_[3].inn(t), d=-1.2*T_[4].out(t))))
     S.quad(tex("kraft"), 0, -10, -2.0, w=80, h=64, dof=False)
     m = ez(t, f4 - .35, 1.2); mx = ez(t, un - .1, 1.3); S.quad(tex("map_west"), 5.0*mix(1, .62, mx) - 1.2 + 1.2*mx, mix(.0, 1.4, mx) + 1.6*m, -.6, h=mix(14.5, 12.0, mx) - 2.6*m, r=(0, 0, -2 + drift(t, 3, 1)), shadow=(.25, -.35, 28, .45))
     lab(S, "OUT WEST", 0, 7.7, .2, 7.2, t, W(79, "out") - .2, un - .1, h=1.7)
