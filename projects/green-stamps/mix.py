@@ -26,17 +26,26 @@ def nxt(fam):
     if os.path.exists(f"audio/sfx/{fam}.flac"): return fam, 0
     missing.add(fam); return None, 0
 P_ = lambda x: float(np.clip(x / 6.5, -.85, .85))
+TONE = dict(coins=8000, coin=8800, chain=7500, cslide=8000, abacus=8200, rope=7500, lamp=9000, knife=9000, tkey=9000, cart=8500, gun=8500, off=9000, plank=9500)     # the needle edge of small metal things, taken off
+TRIM = dict(whoof=-3.5, leave=-3, cloth=-3, pat=-1.5, flap=-2.5, coins=-1.5, step=1.0)                                                                      # families that sit too far forward or back
+_st = {}
+def strike(n):
+    """Where the real contact of a clip is. Handling noise before it is trimmed, so the hit lands on its frame."""
+    if n not in _st: y = np.abs(S.clip(n).mean(1)); h = 96; e = np.sqrt(np.add.reduceat(y ** 2, np.arange(0, len(y), h)) / h); _st[n] = int(np.argmax(e > .35 * e.max())) * h / SR
+    return _st[n]
 def H(fam, at, g=0, x=0, room="desk", wet=.22, semi=0, **k):
     """A contact. x: where it is on screen, in the picture's units."""
     n, s = nxt(fam)
-    if n: S.play(n, at, g, pan=P_(x), room=room, wet=wet, semi=semi + s, **k)
+    if n: k.setdefault("lp", TONE.get(fam, 11000)); q = strike(n); o = max(0., q - .035); r_ = 2 ** ((semi + s) / 12); k.setdefault("sync", (q - o) / r_); S.play(n, at, g + TRIM.get(fam, 0), pan=P_(x), room=room, wet=wet, semi=semi + s, off=o, fi=k.pop("fi", .004), **k); S.solo[-1] = (*S.solo[-1][:5], True, *S.solo[-1][6:])
 def M(fam, at, g=0, x0=0, x1=None, d=1.0, room="desk", wet=.18, semi=0, **k):
     """A movement, loudest at `at`. It travels from x0 to x1 in d seconds."""
     n, s = nxt(fam)
+    k.setdefault("lp", TONE.get(fam, 11000)); g += TRIM.get(fam, 0)
     if n: c = S.clip(n); S.play(n, at, g, sync=swell(c, semi + s), fi=k.pop("fi", .07), fo=k.pop("fo", .14), pan=glide(at - d / 2, d, P_(x0), P_(x1)) if x1 is not None else P_(x0), room=room, wet=wet, semi=semi + s, **k)
 def T(fam, cut, g=-3, d=1.4, x0=5, x1=-5, room="desk", semi=0, **k):
     """A change of place: what the camera passes on its way. Swells with the camera and moves with it."""
     n, s = nxt(fam)
+    k.setdefault("lp", TONE.get(fam, 11000)); g += TRIM.get(fam, 0)
     if n: c = S.clip(n); S.play(n, cut, g, sync=swell(c, semi + s), fi=.10, fo=.25, gain=across(cut, d * 1.5, p=.7), pan=glide(cut - d / 2, d, P_(x0), P_(x1)), room=room, wet=.2, semi=semi + s, **k)
 def bed(name, a, b, g, *k, **o):
     if not os.path.exists(f"audio/sfx/{name}.flac"): return missing.add(name)
@@ -70,8 +79,8 @@ M("stear", W(13, "handed") + .1, -2, 2, 0, room="store"); M("flutter", W(13, "ha
 bed("birds1", 43.0, 58.8, -10, (43, 0), (45, 1), (57.6, 1), (58.8, 0)); bed("home1", 43.4, 58.8, -8, (43.4, 0), (45.5, 1), (57.4, 1), (58.8, 0))                      # at home, a window and a clock
 T("pslide", 43.92, -5, 1.35, 1, -1, "home"); H("coin", land(L(14) - .25, .7), -1, -2.3, room="home"); H("rubber", land(W(14, "one") - .15, .6), -3, -2.3, room="home"); M("marker", W(14, "one") + .2, -11, -3, 3, d=.9, room="home", dur=.8)
 T("page", L(15) + .05, -7, 1.5, 0, 0, "home")
-for i in range(30): H("pat", L(15) + .55 + 3.5 * (1 - (1 - i / 30) ** 1.55) + .36, -2.5 - .20 * i, -1.6 + .8 * (i % 5), room="home", wet=.15, semi=rng(i, -1.5, 1.5, 2))   # pasted, faster and faster
-M("riffle", W(16, "twelve") + .35, -3, 1, -1, room="home"); H("book", W(16, "twelve") + 1.25, -8, 0, room="home")
+for i in range(0, 50, 2): H("pat", land(L(15) + .55 + 3.6 * (1 - (1 - i / 50) ** 1.6), .55, HERO), -5 - .11 * i, -1.6 + .8 * (i % 5), room="home", wet=.15, semi=rng(i, -1.5, 1.5, 2))   # pasted, faster and faster
+M("riffle", W(16, "twelve") + .35, -3, 1, -1, room="home"); H("book", W(16, "twelve") + 1.12, -7, 0, room="home")
 T("pslide", W(17, "typical") + .1, -8, 1.4, 0, 0, "home", semi=-2)
 group("can", [W(17, "typical") - .1 + i * .12 for i in (1, 3)], -9, (.3, 4), "home"); group("box", [W(17, "typical") + .02 + i * .12 for i in (0, 2)], -9, (-3.2, -1.4), "home")
 _f = W(17, "five"); _t = W(17, "typical")
@@ -113,7 +122,7 @@ bed("wind1", 131.4, 140.0, -5, (131.4, 0), (133, 1), (138, 1), (140, 0)); T("rif
 for i in range(5): H("tkey", land(W(36, "trillion") - 1.1 + i * .17, .55), -4 + .7 * i, -2 + i, room="void", semi=-i * .8)                                                      # a trillion, row by row
 bed("room2", 138.8, 162.4, -13); T("stear", 139.62, -6, 1.35, 1, -1, semi=-2); M("riffle", 139.9, -9, -3, 3, d=1.6); _t = W(37, "fourteen"); cap(W(37, "supreme") - .2)
 [M("stear", _t + .35 + .32 * i, -8, (-3, 3, 0)[i], semi=(2, 0, 4)[i]) for i in range(3)]; H("tkey", _t + .1, -5, 0)
-T("page", 145.55, -5, 1.35, 5, -5, "desk"); H("rubber", W(38, "no") + .05, -1, 2, semi=-1); M("page", peak(L(39) - .3, 1.7), -3, 3, -3, d=1.7, semi=-2)
+T("page", 145.55, -5, 1.35, 5, -5, "desk"); H("rubber", W(38, "no") + .05, -1, 2, semi=-1); M("pslide", peak(L(39) - .45, 1.9), -4, 0, 0, d=1.9, semi=-2)
 _p = W(41, "paste"); _b = W(41, "bring"); [M("marker", t, g, -3, 1, d=.9, dur=.8) for t, g in ((L(41) + .25, -8), (_p + .1, -8), (_b + .2, -7))]                                 # a pen follows the rule, line by line
 bed("court1", 161.0, 169.8, -9, (161, 0), (162.4, 1), (168.4, 1), (169.8, 0)); T("folder", 162.0, -5, 1.3, 1, -1, "court"); _f = W(42, "fortythree")
 for i in range(43):
@@ -128,15 +137,15 @@ bed("street1", 177.0, 187.9, -7, (177, 0), (179, 1), (186.8, 1), (187.9, 0)); be
 M("flap", _s - .2, -3, -2, room="street"); M("rope", _s + .4, -11, -2, room="street")
 bed("store2", 186.8, 196.4, -8, (186.8, 0), (188.2, 1), (195, 1), (196.4, 0)); M("sbell", 187.75, -6, 0, room="store"); _j = W(48, "jumped") - .25
 [H("bag" if False else "box", 187.5 + i * .16, -9, (i % 5 - 2) * 2, room="store", semi=-2) for i in range(3)]; [M("bag", land(_j + i * .13, .7), -5 + i * .5, -3 + 2 * i, room="store", semi=i * .7) for i in range(4)]; M("till", W(48, "forty") + .05, -5, 1, room="store")
-T("cart", L(49) + .3, -5, 1.6, 5, -5, "store"); _n0 = W(49, "nobody") - .1; _s = W(49, "stamp") - .35
-for i, f in enumerate(("bag", "bag", "box", "can", "box", "can", "glass", "bag")): (M if f == "bag" else H)(f, land(_n0 + i * .27, .6), -5 + .3 * i, (-1.3, 1.4, -1.9, .1, 2, .1, -1.6, .7)[i], room="home", semi=i * .3)
+T("cart", L(49) + .3, -5, 1.6, 5, -5, "store"); _n0 = L(49) - .30; _s = W(49, "stamp") - .35
+for i, f in enumerate(("box", "can", "glass", "box", "can", "bag", "can", "box")): (M if f == "bag" else H)(f, land(_n0 + i * .30, .6), -5 + .2 * i, (-1.9, .75, 2.7, -.9, 1.1, -.5, 1.5, -.1)[i], room="home", semi=i * .3)
 H("pat", land(_s - .1, .6), 0, .6, room="home"); H("glass", _s + .5, -10, 0, room="home", semi=-7); H("glass", _s + .95, -14, 0, room="home", semi=-7)                         # one stamp, and the pile rocks
 bed("street2", 195.0, 205.4, -7, (195, 0), (196.8, 1), (204, 1), (205.4, 0)); T("cloth", 196.0, -6, 1.3, 5, -5, "street"); _a = W(51, "answered")
 for i in range(22): H("step", L(50) - .1 + i * .235 + rng(i, 0, .08), -9 - (abs(i - 11) * .25), -3.5 + 6 * i / 22 + rng(i, -1, 1, 2), room="street")                                      # they cross the road
 M("flap", _a - .05, -4, 0, room="street"); [M("flap", W(51, "stamps") - .15 + i * .2, -6, (-3, 3, 0)[i], room="street", semi=-1.5 * i) for i in range(3)]
 _w = [W(52, k) for k in ("gold", "top", "blue", "plaid")]
 for i, w in enumerate(_w): H("rubber", land(w - .42, .55), 1, (0, 0, 0, 0)[i], room="ware", semi=(-1, -3, -4.5, -6)[i], wet=.3); i and M("pslide", w - .3, -9, (-3, 3, -3)[i - 1], (3, -3, 3)[i - 1], room="void", d=.8)     # four brands, four thumps
-T("creakw", 209.95, -8, 1.1, 1, -1, "home"); [H("cup", land(208.9 + c * .12, .7), -3, (-3.3, 0, 3.3)[c], room="home") for c in range(3)]; bed("room1", 209.0, 217.9, -13)
+T("creakw", 209.95, -8, 1.1, 1, -1, "home"); M("page", peak(L(53) + .15, 1.0), -7, -5, 0, d=1.0, room="home"); M("news", L(54) + .30, -11, 0, room="home", semi=3); [H("cup", land(208.9 + c * .12, .7), -3, (-3.3, 0, 3.3)[c], room="home") for c in range(3)]; bed("room1", 209.0, 217.9, -13)
 for i, (a, b) in enumerate(((0, 1), (1, 2), (0, 2), (1, 2), (0, 1))): M("cupsl", 210.2 + i * .62 + .3, -4, (a - 1) * 3.3, (b - 1) * 3.3, d=.6, room="home")                          # the shell game
 [H("cup", W(54, "giving") - .25 + c * .14 + .1, -6, (-3.3, 0, 3.3)[c], room="home", semi=4) for c in range(3)]; H("pat", W(54, "stamps") + .1, -3, 0, room="home", semi=-4)
 bed("room2", 216.6, 227.3, -13); T("page", 217.5, -6, 1.3, -5, 5); _o = W(55, "one") - .15; _f = W(56, "fortyseven") - .55
@@ -156,7 +165,7 @@ H("crate", land(_s - .15, .7), -3, -3, room="store"); H("crate", land(_c - .15, 
 T("pslide", L(67) + .5, -7, 1.6, 0, 0, "store", semi=-3); M("pslide", peak(W(67, "put") - .15, 1.35), -4, 0, room="store"); H("gun", W(67, "put") + 1.05, 0, 0, room="store")                                  # the bill goes behind the price
 
 # ================================================ 5. Did stamps make food cost more (266-326) ================================================
-bed("office2", 265.0, 274.2, -11, (265, 0), (267, 1), (273, 1), (274.2, 0), lp=3600); T("rope", 266.2, -7, 1.4, 5, -5, "store"); [H("pat", 266.15 + i * .13, -7, -5 + 2.4 * i, semi=-4, room="store") for i in range(5)]
+bed("office2", 265.0, 274.2, -11, (265, 0), (267, 1), (273, 1), (274.2, 0), lp=3600); T("rope", 266.2, -7, 1.4, 5, -5, "store"); M("pslide", peak(266.35, 1.0), -7, -4, 0, d=1.0, room="store"); M("page", peak(266.70, 1.0), -6, 4, 0, d=1.0, room="store", semi=-2); H("pat", 267.62, -6, 0, room="store", semi=-4)
 M("rope", W(69, "more") + .1, -10, 0, room="store"); T("page", W(70, "department") + .1, -7, 1.6, 0, 0); H("folder", land(W(70, "department") - .7, .95), -2, 0)
 bed("office1", 273.0, 287.9, -10, (273, 0), (274.4, 1), (286.4, 1), (287.9, 0), lp=4200); T("stear", 273.75, -8, 1.3, 1, -1, semi=-4); _c = W(71, "compared") - .4
 for i in range(21): H("key", 273.5 + i * .085 + .3, -7 - rng(i, 0, 2), (i % 3 - 1) * 3, room="desk")                                                                                               # twenty-one cities, typed on the map
@@ -223,13 +232,15 @@ M("marker", W(117, "gifts") - .3, -5, -1, 1, d=.7, dur=.7); [H("key", W(117, "qu
 bed("wind2", 475.0, 480.6, -8, (475, 0), (477, 1), (479.4, .8), (480.6, 0)); T("riffle", 475.95, -8, 1.3, 1, -1, "void"); M("flutter", W(118, "faded") + .2, -7, 0, 4, d=2, room="void", semi=-2); M("flutter", W(118, "faded") + 1.1, -11, 0, -4, d=2, room="void", semi=-4)
 
 # ================================================ 8. The bill did not (480-517) ================================================
-bed("modern1", 479.0, 486.2, -8, (479, 0), (480.8, 1), (485, 1), (486.2, 0)); H("folder", W(119, "not") - .05, -5, -2.9, room="lab", semi=-3); _p = W(120, "tap") - .15; H("cardp", _p + .12, -2, 2.5, room="lab"); H("beep", _p + .30, -6, 2.5, room="lab", sync=0)                    # tap, and it says yes
+bed("modern1", 479.0, 486.2, -8, (479, 0), (480.8, 1), (485, 1), (486.2, 0)); H("folder", W(119, "not") - .05, -5, -2.9, room="lab", semi=-3); _p = W(120, "tap") - .15; M("pslide", peak(W(120, "today") - .35, 1.15), -6, 5, 0, d=1.1, room="lab"); H("cardp", _p + .12, -2, 2.5, room="lab"); H("beep", _p + .30, -6, 2.5, room="lab", sync=0)                    # tap, and it says yes
 T("cardp", 485.75, -10, 1.3, 5, -5, "lab"); bed("room1", 485.0, 494.8, -13); _f = W(121, "fee") - .5; _g = L(122) - .45
 for i in range(16): a = _f - .25 + i * .09 if i < 8 else _g + .25 + (i - 8) * .09; i % 2 == 0 and H("coin", a + .90, -4 + .3 * (i % 8), 0 if i < 8 else 2.6, room="lab", semi=rng(i, -2, 2))                                                                                       # the store pays, then and now
 H("blip", W(121, "one") - .1, -5, 0, room="lab"); M("cslide", W(121, "most") + .15, -8, 0, room="lab"); H("pat", _g + 1.1, -4, 2.6, room="lab", semi=-3)
-bed("modern2", 493.2, 504.0, -9, (493.2, 0), (495, 1), (502.6, 1), (504, 0)); T("cloth", 494.4, -8, 1.3, 1, -1, "lab"); H("blip", W(123, "cant") - .1, -4, 0, room="lab", semi=-3); H("cardp", L(124) - 2.7, -7, -3.7, room="lab"); M("page", W(124, "cash") - .2, -5, 3.5, room="lab", semi=2); H("blip", W(124, "same") - .1, -4, 0, room="lab")
-bed("room2", 502.6, 517.4, -13); T("page", 503.5, -7, 1.3, 5, -5, "lab"); [H("tkey", land(W(126, "thirty") - .35 + i * .15, .55), -3 + .5 * i, 0, room="lab", semi=-i) for i in range(4)]
-M("coins", W(127, "cash") + .55, -3, -2, 1, d=1.6, room="lab"); M("coins", W(127, "to") + .45, -4, 2, -1, d=1.6, room="lab"); M("coins", W(127, "credit") + .25, -5, 0, 3, d=1.6, room="lab"); M("cslide", W(127, "people", 1) + .2, -7, 0, room="lab")                                    # money moves upstairs
+bed("modern2", 493.2, 504.0, -9, (493.2, 0), (495, 1), (502.6, 1), (504, 0)); T("cloth", 494.4, -8, 1.3, 1, -1, "lab"); H("blip", W(123, "cant") - .1, -4, 0, room="lab", semi=-3); _m = L(124) - .4; _b = W(124, "behind") - .35
+[H("step", _m + .18 + i * .30, -5 - i, -5 + i * .9, room="lab") for i in range(3)]; [H("step", _b + .18 + i * .30, -5 - i, 6 - i * 1.1, room="lab", semi=2) for i in range(3)]; M("page", peak(_m + .35, 1.0), -7, -5, -2.7, d=1.0, room="lab"); M("pslide", peak(W(124, "cash") - .5, 1.0), -7, 5, 2.7, d=1.0, room="lab", semi=2)
+H("blip", W(124, "same") - .1, -4, 0, room="lab"); H("beep", W(124, "gets") - .42, -11, -2.7, room="lab", semi=3, sync=0); H("knock", W(124, "no") - .10, -5, 2.6, room="lab", semi=-3)                                                           # points for one; a dull knock for the other
+bed("room2", 502.6, 517.4, -13); T("page", 503.5, -7, 1.3, 5, -5, "lab"); H("tkey", W(126, "thirty") - .08, -2, 0, room="lab"); H("tkey", W(126, "billion") - .08, -1, 0, room="lab", semi=-3)
+M("coins", W(127, "cash") + .55, -3, -2, 1, d=1.6, room="lab"); M("coins", W(127, "to") + .45, -4, 2, -1, d=1.6, room="lab"); M("coins", W(127, "credit") + .25, -5, 0, 3, d=1.6, room="lab"); M("pslide", peak(L(127) - .25, 1.1), -7, -5, 0, d=1.1, room="lab", semi=-2); M("page", peak(W(127, "to") - .45, 1.1), -7, 5, 0, d=1.1, room="lab")                                    # money moves upstairs
 
 # ================================================ 9. The price (517-548) ================================================
 bed("fridge1", 515.6, 548, -9, (515.6, 0), (518, 1), (537, 1), (541, .45), (546, .3), (547.8, 0), lp=1600, room="void"); bed("perk1", 516.8, 522.6, -13, (516.8, 0), (518.4, 1), (521, 1), (522.6, 0), room="void", lp=4200)                                                      # the pot again, alone in a dark shop
@@ -265,7 +276,16 @@ put(L(120) - .1, 517.2, W(123, "cant"), 152.4, fi=1.0, fo=1.6, g=-1.5)          
 put(518.6, DUR, 541.0, 193.95, fi=1.4, fo=.4, g=-1)                                                       # and its own ending under the last picture
 
 # ================================================ mix ================================================
-V = voice_chain(read("voice_film.wav"), N, air=.32); act = speaking(V)
+def even(v):
+    """Small words the voice almost swallows ("and", "but") come up a little; nothing else moves."""
+    W_ = [w for l in J["lines"] for w in l["words"]]; R = [10 * np.log10((v[int(a * SR):int(e * SR)] ** 2).mean() + 1e-12) for a, e, _ in W_]; m = np.median(R); g = np.zeros(N)
+    for (a, e, _), r_ in zip(W_, R): g[int(a * SR):int(e * SR)] = np.clip((m - 4 - r_) * .7, 0, 7)
+    return v * db(smooth(g, 35))[:, None]
+def soft_s(v):
+    """De-esser: only the hiss of a sharp s comes down, and only while it is sharp."""
+    h = flt(v.mean(1), 4800); e = np.sqrt(np.maximum(smooth(h ** 2, 4), 1e-12)); top = np.percentile(e[e > 1e-4], 93); g = np.minimum(1, (top / np.maximum(e, 1e-9)) ** .75); return v - flt(v, 4800) * (1 - smooth(g, 3))[:, None]
+V = soft_s(even(voice_chain(read("voice_film.wav"), N, air=.26))); said = np.zeros(N); [said.__setitem__(slice(max(0, int(a * SR) - 1500), int(e * SR)), 1.) for l in J["lines"] for a, e, _ in l["words"]]
+act = np.maximum(speaking(V), np.clip(smooth(said, 90), 0, 1))                                      # everything else also makes way for the quiet words
 q = keys((0, 1), (L(93) + .5, 1), (L(94) - .2, .75), (369.4, .75), (371, 1), (DUR, 1))(t)[:, None]                                    # the quoted sentence stands almost alone
-music = make_way(music * q, act, .60, .42); beds = make_way(S.render("bed"), act, .62, .30); fx = make_way(S.render("fx"), act, .52, .18)
-master(dict(voice=.50 * V, music=.55 * music, beds=beds, foley=fx), "mix.wav", ".mix", solo=S.solo, fade_out=.6)
+music = make_way(music * q, act, .66, .40); beds = make_way(S.render("bed"), act, .66, .30); fx = make_way(limit(S.render("fx"), .42, .0015), act, .62, .26)
+master(dict(voice=.50 * V, music=.42 * music, beds=.52 * beds, foley=.80 * fx), "mix.wav", ".mix", solo=S.solo, fade_out=.6)

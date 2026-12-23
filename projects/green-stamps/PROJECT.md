@@ -34,14 +34,24 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - Keep, because the user liked it:
 - Structure: one stamp book followed backward, nine chapters. The coffeepot without a price tag opens and closes the film
 - Honest answer: store first, then rival stores, then higher prices (0.6% on average, 72 cents a book), so partly the shopper who saved no stamps. Careful savers came out ahead on average
-- Look, first idea only: stamp green as the one accent colour, receipt and price tag paper, coins. To be set in the storyboard after approval
+- **Look:** documentary collage of real photographs and scans, black and white on cream paper or an ink-dark room, one red for the key word. The real S&H stamp keeps its own yellow-green and is the only other colour. Film grain, soft depth of field, one camera
+- **Colours:** cream `#f6ecd9`, ink `#10131a`, red `#dc2f1c`, plain paper `#e6dcc6`
+- **Type:** only the reference fonts: Anton (big words and figures, capitals), Inter Tight 800 (information, capitals), Playfair Display Italic 600 (the voice, lower case), Roboto Mono 500 (dates and machine text)
+- **Pictures:** 85 real photographs and scans, each with its licence checked. List in `CREDITS.md`, use in `assets/pictures.json`. No 3D renders, no generated pictures. Paper labels, price cards and report title pages are lettered by us on photographed paper
+- **Length:** 547.85 s (9:08), because the voice sets the timing
+- Scenes: `storyboard.md`
 
 ## Files
 - `research.md`: the fact ledger, sources, disputes, pictures that are free to use
 - `script.txt`: spoken words only, version 1
+- `storyboard.md`: every scene with its time, picture and room sound
+- `film.py`, `film_ch1.py` to `film_ch9.py`, `cast.py`: the film. `mix.py`: the sound. `make/`: how the pictures were cut
+- `CREDITS.md`: picture credits, three of them must be in the video description. `audio/CREDITS.md`: sound credits (all CC0)
 - `script.md`: the full package, version 1 (script, directions, delivery, Suno prompt, sources)
 
 ## Open points
+- **Say so with the film:** the coffeepot is a real percolator photographed in 1965 at a trading-stamp redemption center, not the exact catalog item. The stamp book pages are from a real 1959 Top Value book, with real S&H stamps laid on. The book cover is a period cloth cover with our own label. Gold Bell, Blue Chip and Plaid are lettered labels; Top Value is a real stamp. The store fronts are real supermarkets photographed about 1980. Chapter 8 shows modern photographs of people from behind who have nothing to do with the story
+- The Safeway ad is real (Sidney Herald, 12 May 1955), but the words "a shell game" are not in this ad
 - "Waldbaum's" pronunciation is not confirmed by a source
 - Mrs. Paul West: read through Money (2016), not in the original Life issue
 - The scans on archive.org open as text only. Its picture servers are blocked here (needed only if old catalog pages from 1915 or 1921 are wanted as pictures)
