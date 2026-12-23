@@ -48,7 +48,7 @@ Scene times are film seconds and follow the recorded voice. One camera runs thro
 | 196.0 | 205.0 | Sales like that, government economists said, came mainly f …  with stamps of their own. | shoppers cross over; then the other stores answer | goes through the picture | street |
 | 205.0 | 209.9 | Gold Bell. Top Value. Blue Chip. Plaid. | four rivals on four beats | moves up or down | none |
 | 209.9 | 217.5 | Safeway, one of the giants, called stamps a shell game. A  … way was giving stamps too. | the shell game | slides sideways | quiet room |
-| 217.5 | 227.1 | In 1950, stores with stamps made one percent of the countr … t was forty-seven percent. | a hundred shops: one, then forty-seven | one eased move | quiet room |
+| 217.5 | 227.1 | In 1950, stores with stamps made one percent of the countr … t was forty-seven percent. | a hundred shops: one, then forty-seven | goes through the picture | quiet room |
 | 227.1 | 237.4 | And that is where the plan broke. When every store gives s … ppears. The bill does not. | both have them: no reason to switch. The bill stays | moves up or down | street |
 | 237.4 | 248.2 | And it was not a small bill. Out of every dollar, the stam … s cost them more than two. | a dollar in pennies | slides sideways | quiet room |
 | 248.2 | 257.8 | So why not just stop? Time wrote about one supermarket in  … y percent of its business. | one store stops: eight of ten shoppers leave | moves up or down | street |
