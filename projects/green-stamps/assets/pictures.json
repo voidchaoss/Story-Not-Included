@@ -78,22 +78,22 @@
   ]
  },
  "cut/page_full.webp": {
-  "kind": "photo",
-  "from": [
-   "loc_2016647326.tif"
-  ]
+  "kind": "made",
+  "shot": "stamp book",
+  "how": "page laid out from a photographed stamp",
+  "why": "no free photograph of a trading stamp book in seven libraries; the stamps on it are the photographed ones from 1965"
  },
  "cut/page_empty.webp": {
-  "kind": "photo",
-  "from": [
-   "loc_2016647326.tif"
-  ]
+  "kind": "made",
+  "shot": "stamp book",
+  "how": "page laid out from a photographed stamp",
+  "why": "no free photograph of a trading stamp book in seven libraries; the stamps on it are the photographed ones from 1965"
  },
  "cut/page_some.webp": {
-  "kind": "photo",
-  "from": [
-   "loc_2016647326.tif"
-  ]
+  "kind": "made",
+  "shot": "stamp book",
+  "how": "page laid out from a photographed stamp",
+  "why": "no free photograph of a trading stamp book in seven libraries; the stamps on it are the photographed ones from 1965"
  },
  "cut/pr_showroom.webp": {
   "kind": "scan",
@@ -285,6 +285,48 @@
   "kind": "photo",
   "from": [
    "smithsonian_ld1-1670319785995-1670319792233-0.jpg"
+  ]
+ },
+ "cut/bg_soup_f.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657528.tif"
+  ]
+ },
+ "cut/counter_f.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/bg_busy_f.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2023630508.tif"
+  ]
+ },
+ "cut/bg_frozen_f.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657527.tif"
+  ]
+ },
+ "cut/bg_blond_f.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657570.tif"
+  ]
+ },
+ "cut/bg_gifts_f.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/pennies_col.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_28186903580.jpg"
   ]
  }
 }

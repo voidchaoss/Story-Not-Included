@@ -121,18 +121,23 @@
    "trading stamp book",
    "stamp book",
    "trading stamp saver book",
-   "trading stamp album"
+   "trading stamp album",
+   "coupon book ration stamps",
+   "savings stamps booklet",
+   "trading stamps book"
   ],
   "answered": [
    "europeana",
    "flickr",
+   "loc",
+   "met",
    "smithsonian",
    "wellcome"
   ],
   "silent": {
    "openverse": "its limit is used up, open again in 0 h 36 min"
   },
-  "hits": 26,
+  "hits": 55,
   "last": "2026-12-23"
  },
  "coffee pot": {

@@ -66,3 +66,15 @@ def post(n, polys):
     a[..., 3] = (a[..., 3] * (1 - cv2.GaussianBlur(m, (0, 0), 1.5))).astype("u1"); cv2.imwrite(f"{C}{n}.webp", a, [cv2.IMWRITE_WEBP_QUALITY, 92]); print(n, "trimmed")
 post("clerk", [[(0, .672), (.19, .68), (.232, .75), (.222, .79), (.2, .82), (0, .82)]])                                   # the coffee pot in front of her arm
 post("coat", [[(.565, .905), (.70, .885), (.735, .87), (.72, .78), (.88, .77), (.88, 1), (.555, 1)]])                    # the wheel of her cart
+def fade(n, src, l=0, r=0, t=0, b=0):
+    """The same photograph with soft edges (parts of its width or height), so that two walls can stand next to each other."""
+    if ONLY and n not in ONLY: return
+    a = cv2.imread(f"{C}{src}.webp", 1); h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w].astype("f4"); m = np.ones((h, w), "f4")
+    for d, k in ((x / w, l), (1 - x / w, r), (y / h, t), (1 - y / h, b)):
+        if k: q = np.clip(d / k, 0, 1); m *= q * q * (3 - 2 * q)
+    save(n, np.dstack([a, m * 255]), rights.ledger(P)[f"cut/{src}.webp"]["from"], 88)
+fade("bg_soup_f", "bg_soup", l=.16); fade("counter_f", "counter", t=.12, l=.1, r=.1); fade("bg_busy_f", "bg_busy", l=.12, r=.12); fade("bg_frozen_f", "bg_frozen", l=.1, r=.1); fade("bg_blond_f", "bg_blond", l=.1, r=.1)
+fade("bg_gifts_f", "bg_gifts", l=.14, r=.1)
+def tile(n, src, box):
+    if not ONLY or n in ONLY: a = cv2.imread(f"{C}{src}.webp", 1); h, w = a.shape[:2]; save(n, a[int(box[1] * h):int(box[3] * h), int(box[0] * w):int(box[2] * w)], rights.ledger(P)[f"cut/{src}.webp"]["from"], 88)
+tile("pennies_col", "pennies", (.30, .28, .56, .93))
