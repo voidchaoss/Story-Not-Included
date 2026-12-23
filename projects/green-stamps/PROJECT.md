@@ -1,7 +1,7 @@
 # Who Really Paid for Green Stamps
 
 **Stage now:** 3 Script
-**Waiting for:** the user's answer to three questions: script approved or changes, voice own or built-in, music own (Suno) or built-in. No pictures or production before the script is approved
+**Waiting for:** the voiceover (WAV) and the Suno track from the user. Production starts when the voiceover arrives. The track can follow later
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 
 | Checkpoint | Version shown, date | Result, in the user's words |
 |---|---|---|
-| Script | Version 1, 2026-12-23 | |
+| Script | Version 1, 2026-12-23 | approved, 2026-12-23: "Approve, I make both" |
 | Rough preview | | |
 | Final video | | |
 | Publishing package | | |
@@ -25,8 +25,8 @@ Asked together with the script approval. "Own" means the user makes and sends it
 
 | | Choice: own / built-in | Chosen on, in the user's words | File, and its state |
 |---|---|---|---|
-| Voice | | | |
-| Music | | | |
+| Voice | own | 2026-12-23: "Approve, I make both" | not received yet |
+| Music | own (Suno) | 2026-12-23: "Approve, I make both" | not received yet |
 
 Built-in voice: which `voices/N.wav`, so that later films can keep the same narrator:
 

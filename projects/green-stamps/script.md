@@ -1,5 +1,5 @@
 # Who Really Paid for Green Stamps
-**Script version 1, 2026-12-23. 9:16, 5:00 minutes, 683 spoken words. Waiting for approval.**
+**Script version 1, approved 2026-12-23. 9:16, 5:00 minutes, 683 spoken words.**
 
 ## 1. The script
 Copy only the spoken lines. The headings are for orientation and are not read.
