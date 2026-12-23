@@ -1,7 +1,7 @@
 # Who Really Paid for Green Stamps
 
-**Stage now:** 4 Production, final render running
-**Waiting for:** nothing. Next stop: the finished film, for the user's approval
+**Stage now:** 4 Production, checkpoint "final film"
+**Waiting for:** the user's approval of the final film. Then stage 5, publishing
 
 | | |
 |---|---|
@@ -17,7 +17,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 |---|---|---|
 | Script | Version 1, 2026-12-23 | approved, 2026-12-23: "Approve, I make both" |
 | Rough preview | Version 1, 2026-12-23 (4:25, commit 26388ad) | approved, 2026-12-23: "Render final version" |
-| Final video | | |
+| Final video | Version 1, 2026-12-23: `Who-Really-Paid-for-Green-Stamps.mp4`, 1080x1920, 30 fps, 4:25, 479 MB (too large for the repository) | |
 | Publishing package | | |
 
 ## Voice and music
@@ -38,6 +38,7 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - Length: 4:25 instead of 5:00, because the voiceover is 4:15. Tell the user at the preview
 
 ## Files
+- `stills/`: six frames from the finished film, for the thumbnail and as a record of its look
 - `script.txt`: spoken words only, version 1, 683 words
 - `script.md`: the package for the user: script, direction table, delivery instructions, Suno prompt, sources, pictures
 - `shots.md`, `storyboard.md`: pictures and scenes. `make/`: scripts that rebuild voice, cutouts, prints and pages
