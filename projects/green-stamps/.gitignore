@@ -9,3 +9,4 @@ layers/
 assets/raw/*.tif
 .check/
 assets/raw/smithsonian*.jpg
+.mix/

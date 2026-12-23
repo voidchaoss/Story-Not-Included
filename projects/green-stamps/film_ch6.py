@@ -31,7 +31,7 @@ def s24(S, t):
 def s25(S, t):
     """Boston, 2010: who pays cash helps to pay for who pays by card."""
     a = ez(t, 238.5, 1.5); g = TB[243.0].out(t); i = T1.inn(t)
-    S.camera(Cam(16 * a + drift(t, 3, .12), 15 * i - .3 + drift(t, 4, .1) - 2.6 * g, 18.6 - 1.6 * ez(t, 235.8, 2.6, e=GLIDE) + 1.6 * a - 1.0 * ez(t, 240.3, 2.0, e=GLIDE) - 15 * g, 0, 0, Track((235, 0), (236.6, 1), (238.4, .5), (239.2, 3.5), (240.4, 0))(t), focus=0, ap=.34))
+    S.camera(Cam(16 * a + drift(t, 3, .12), 15 * i - .3 + drift(t, 4, .1) - 2.6 * g, 18.6 + 1.1 * i * (1 - a) - 1.6 * ez(t, 235.8, 2.6, e=GLIDE) + 1.6 * a - 1.0 * ez(t, 240.3, 2.0, e=GLIDE) - 15 * g, 0, 0, Track((235, 0), (236.6, 1), (238.4, .5), (239.2, 3.5), (240.4, 0))(t), focus=0, ap=.34))
     S.quad(tex("green"), 8, 0, -9, w=90, h=60); S.quad(tex("bg_soup"), 0, 0, -8.7, w=30, blur=9, tint=(.13, .21, .16)); S.quad(tex("bg_cans"), 18, 0, -8.6, w=46, blur=9, tint=(.14, .22, .17)); glow(S, 0, 2, -6, 22, "#cfe0b8", .18); glow(S, 16, 0, -6, 22, "#cfe0b8", .18)
     tag(S, t, "q_2010", -2.9, 6.5, .8, 4.2, wt(68, "2010") - .4, rz=-4); r = ez(t, 235.2, 1.4); S.quad(tex("pr_fed"), 0, 1.4 - (1 - r) * 2, 0, w=9.9, r=(0, 0, -2 - (1 - r) * 8), shadow=SH); tag(S, t, "q_bos", 1.7, -2.4, .7, 6.0, wt(68, "boston") - .35, rz=2); line(S, t, "did the math", "voice", 8.4, 0, -5.3, .3, wt(68, "did") - .5)
     if t > 238.2:

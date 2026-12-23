@@ -6,7 +6,7 @@ def build():
 STRIP = curve([(38.2, -17.3, .5), (35.4, -17.75, .6), (32.6, -17.35, .7), (30.7, -18.0, .9), (29.7, -18.9, 1.1)], 130)
 def scene(S, t):
     g = TB[243.0].inn(t); a = ez(t, 246.05, 1.3); b = ez(t, 251.75, 1.9); c = ez(t, 254.45, 1.7); d = ez(t, 256.85, 1.7); e = ez(t, 259.15, 1.8); out = ez(t, 262.9, 2.0, e=SOFT)
-    x = 16 * b + 15 * c + 2.6 * d - 5.3 * e; y = 1.0 * a * (1 - b) - 16.8 * d + 4.4 * e; z = 18 - 9 * g - .9 * ez(t, 244.2, 1.8, e=GLIDE) * (1 - a) - .5 * ez(t, 247, 4.5, e=GLIDE) * (1 - b) - .9 * ez(t, 253.4, 1.2, e=GLIDE) * (1 - c) - 1.8 * c * (1 - d) - 4.4 * d + 4.4 * e - 1.3 * ez(t, 261.6, 4.6, e=GLIDE)
+    x = 16 * b + 15 * c + 2.6 * d - 5.3 * e; y = 1.0 * a * (1 - b) - 16.8 * d + 4.4 * e; z = 18 - 9 * g - .9 * ez(t, 244.2, 1.8, e=GLIDE) * (1 - a) - .5 * ez(t, 247, 4.5, e=GLIDE) * (1 - b) - .9 * ez(t, 253.4, 1.2, e=GLIDE) * (1 - c) - 1.8 * c * (1 - d) - 4.4 * d + 4.4 * e - 1.3 * ez(t, 261.6, 4.6, e=GLIDE) + 1.15 * a * (1 - b)
     S.camera(Cam(x + drift(t, 1, .13), y + drift(t, 2, .1), z, 0, 0, Track((243, 0), (244.4, 2), (246.2, 0), (251.7, 0), (252.8, -5), (254, 0), (255.2, -3), (256.4, 0), (258, 2), (260, 2), (262, 0))(t), focus=0, ap=.42))
     # the rooms: the shelves of gifts, the till, the lamp at the end
     S.quad(tex("green"), 16, -8, -13, w=130, h=80, tint=(.6, .66, .62)); S.quad(tex("bg_gifts_f"), 5.5, -2.5, -12, w=36, blur=6, tint=(.26, .36, .30)); S.quad(tex("bg_checkout74_f"), 25, 0, -11.6, w=54, blur=8, tint=(.14, .21, .17), op=ez(t, 251.2, 1.0, e=SOFT)); S.quad(tex("bg_soup"), 32, -20, -11.5, w=36, blur=9, tint=(.10, .15, .12), op=ez(t, 256.6, 1.0, e=SOFT)) if t > 256 else None
@@ -24,7 +24,7 @@ def scene(S, t):
     # the same milk
     if 253.8 < t < 259.5:
         S.quad(S.white, 33, -8.2 - 3 * (1 - ez(t, 254.5, 1.2)), -.4, w=22, h=6.6, tint=(.005, .010, .008), op=1)
-        for k, (xx, n) in enumerate(((28.5, "z_y"), (33.4, "z_her"))): r = ez(t, 254.75 + .16 * k, 1.1); S.quad(tex("milk"), xx, -1.6 - (1 - r) * 2.4, 0, w=3.9, r=(0, 0, 3.5 + (1 - r) * 5), op=clamp(r * 3), shadow=SH); tag(S, t, n, xx, 3.4, .5, 2.6, 254.95 + .16 * k, rz=(-3, 3)[k])
+        for k, (xx, n) in enumerate(((28.5, "z_y"), (33.4, "z_her"))): r = ez(t, 254.75 + .16 * k, 1.1); S.quad(tex("milk"), xx, -1.6 - (1 - r) * 2.4, 0, w=3.9, r=(0, 0, -5 + (1 - r) * 6), op=clamp(r * 3), shadow=SH); tag(S, t, n, xx, 3.4, .5, 2.6, 254.95 + .16 * k, rz=(-3, 3)[k])
         tag(S, t, "z_same", 31, -4.75, 1.0, 8.6, wt(75, "same") - .35, rz=-1.5)
     # what she left behind, and the pot she never had
     if t > 256.2:
