@@ -1,0 +1,1403 @@
+{
+ "cut/r_till.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1670319785995-1670319792233-0.jpg"
+  ]
+ },
+ "cut/r_scale.webp": {
+  "kind": "photo",
+  "from": [
+   "met_629597.jpg"
+  ]
+ },
+ "cut/r_store_em.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017702821.tif"
+  ]
+ },
+ "cut/r_store_clark.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017706741.tif"
+  ]
+ },
+ "cut/r_store_victory.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017702486.tif"
+  ]
+ },
+ "cut/r_store_publix.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017706748.tif"
+  ]
+ },
+ "cut/r_glass.webp": {
+  "kind": "photo",
+  "from": [
+   "met_9058.jpg"
+  ]
+ },
+ "cut/r_store_palm.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017706767.tif"
+  ]
+ },
+ "cut/r_bread.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_34382122510.jpg"
+  ]
+ },
+ "cut/r_jar.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_40063857685.jpg"
+  ]
+ },
+ "cut/r_can1.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_50666455622.jpg"
+  ]
+ },
+ "cut/r_loaf.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_40683890991.jpg"
+  ]
+ },
+ "cut/st_green.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/st_green2.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/st_ten.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/st_fifty.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/bk_blank.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777784.jpg"
+  ]
+ },
+ "cut/bk_full.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777784.jpg",
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/bk_one.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777784.jpg",
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/tv_page.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777764.jpg"
+  ]
+ },
+ "cut/tv_cover.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777667.jpg"
+  ]
+ },
+ "cut/pp_dollar.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_136346101.jpg"
+  ]
+ },
+ "cut/p_coin1.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_31448889748.jpg"
+  ]
+ },
+ "cut/ex_cream.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/r_can3.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_50666455622.jpg"
+  ]
+ },
+ "cut/ex_ledger.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/ex_cool.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/ex_kraft.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg",
+   "flickr_16843216509.jpg"
+  ]
+ },
+ "cut/ex_night.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_20335486129.jpg"
+  ]
+ },
+ "cut/ex_dim.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_20335486129.jpg"
+  ]
+ },
+ "cut/ex_desk.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_20335486129.jpg"
+  ]
+ },
+ "cut/ex_road.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_20335486129.jpg"
+  ]
+ },
+ "cut/ex_ground.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_20335486129.jpg"
+  ]
+ },
+ "cut/ex_wood.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_33284042395.jpg"
+  ]
+ },
+ "cut/r_can2.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_50666455622.jpg"
+  ]
+ },
+ "cut/ex_plank.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_33284042395.jpg"
+  ]
+ },
+ "cut/ex_counter.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_33284042395.jpg"
+  ]
+ },
+ "cut/ex_sky.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_27583008076.jpg"
+  ]
+ },
+ "cut/ex_dusk.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_27583008076.jpg"
+  ]
+ },
+ "cut/ex_bookedge.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/cl_babyfood.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/cl_jell.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/cl_sugar.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/cl_catsup.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/cl_milk.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/cl_oats.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/cl_juice.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/cl_salad.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/cl_tomato.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/cl_sugar2.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/cl_flour.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/ad_head.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/ad_who.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/ad_dont.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/ad_page.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/nat_page.webp": {
+  "kind": "scan",
+  "from": [
+   "news_chronicle_star_1963-12-04.jpg"
+  ]
+ },
+ "cut/nat_head.webp": {
+  "kind": "scan",
+  "from": [
+   "news_chronicle_star_1963-12-04.jpg"
+  ]
+ },
+ "cut/cl_chops.webp": {
+  "kind": "scan",
+  "from": [
+   "news_chronicle_star_1963-12-04.jpg"
+  ]
+ },
+ "cut/cl_orange.webp": {
+  "kind": "scan",
+  "from": [
+   "news_chronicle_star_1963-12-04.jpg"
+  ]
+ },
+ "cut/cl_coffee.webp": {
+  "kind": "scan",
+  "from": [
+   "news_chronicle_star_1963-12-04.jpg"
+  ]
+ },
+ "cut/cl_coupon1.webp": {
+  "kind": "scan",
+  "from": [
+   "news_chronicle_star_1963-12-04.jpg"
+  ]
+ },
+ "cut/cl_coupon2.webp": {
+  "kind": "scan",
+  "from": [
+   "news_chronicle_star_1963-12-04.jpg"
+  ]
+ },
+ "cut/cl_catsup2.webp": {
+  "kind": "scan",
+  "from": [
+   "news_chronicle_star_1963-12-04.jpg"
+  ]
+ },
+ "cut/cl_coupon3.webp": {
+  "kind": "scan",
+  "from": [
+   "news_chronicle_star_1963-12-04.jpg"
+  ]
+ },
+ "cut/cl_shield.webp": {
+  "kind": "scan",
+  "from": [
+   "news_chronicle_star_1963-12-04.jpg"
+  ]
+ },
+ "cut/r_milk.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_5510163410.jpg"
+  ]
+ },
+ "cut/r_eggs.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_47060201811.jpg"
+  ]
+ },
+ "cut/r_phonepay.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_30183545026.jpg"
+  ]
+ },
+ "cut/r_reader.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_50330027498.jpg"
+  ]
+ },
+ "cut/r_bags.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_486.png"
+  ]
+ },
+ "cut/r_plate.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_26155594585.jpg"
+  ]
+ },
+ "cut/st_tens.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/r_shopper2.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_655.png"
+  ]
+ },
+ "cut/r_shopper.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_652.png"
+  ]
+ },
+ "cut/r_carts.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_603.png"
+  ]
+ },
+ "cut/r_sign.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_42354494.jpg"
+  ]
+ },
+ "cut/r_book1.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643398738600-1643398752342-1.jpg"
+  ]
+ },
+ "cut/r_book2.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643398738600-1643398747521-0.jpg"
+  ]
+ },
+ "cut/esl_photo.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_56702909.jpg"
+  ]
+ },
+ "cut/fr1.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_35378472712.jpg"
+  ]
+ },
+ "cut/fr2.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fr3.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_37173138780.jpg"
+  ]
+ },
+ "cut/fr4.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_18627185924.jpg"
+  ]
+ },
+ "cut/fr5.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_35346211383.jpg"
+  ]
+ },
+ "cut/ph_bags.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_486.png"
+  ]
+ },
+ "cut/ph_line.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_600.png"
+  ]
+ },
+ "cut/ph_carts.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_603.png"
+  ]
+ },
+ "cut/ph_till.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_652.png"
+  ]
+ },
+ "cut/ph_produce.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_813.png"
+  ]
+ },
+ "cut/ph_home.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_473.png"
+  ]
+ },
+ "cut/ph_register.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657574.tif"
+  ]
+ },
+ "cut/r_tag2.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399842277-1643399842331-0.jpg"
+  ]
+ },
+ "cut/r_tag.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399842277-1643399842333-0.jpg"
+  ]
+ },
+ "cut/h_dress.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017825615.tif"
+  ]
+ },
+ "cut/h_back.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017825615.tif"
+  ]
+ },
+ "cut/h_floral.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017832076.tif"
+  ]
+ },
+ "cut/h_coat.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657526.tif"
+  ]
+ },
+ "cut/h_man2.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017832074.tif"
+  ]
+ },
+ "cut/h_man1.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017832074.tif"
+  ]
+ },
+ "cut/h_stripe.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017832079.tif"
+  ]
+ },
+ "cut/h_queue.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017832074.tif"
+  ]
+ },
+ "cut/p_pot.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/g_juice.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017825621.tif"
+  ]
+ },
+ "cut/g_orange.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017825621.tif"
+  ]
+ },
+ "cut/g_two.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017825621.tif"
+  ]
+ },
+ "cut/g_nut.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017825621.tif"
+  ]
+ },
+ "cut/g_tom.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017825621.tif"
+  ]
+ },
+ "cut/g_catsup.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017825621.tif"
+  ]
+ },
+ "cut/g_box.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657529.tif"
+  ]
+ },
+ "cut/g_box2.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657529.tif"
+  ]
+ },
+ "cut/g_deal.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/p_crate.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017825612.tif"
+  ]
+ },
+ "cut/wall46.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_17047064.jpg"
+  ]
+ },
+ "cut/pp_receipt.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_15209837.jpg"
+  ]
+ },
+ "cut/p_till.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1670319785995-1670319792233-0.jpg"
+  ]
+ },
+ "cut/h_cartw.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657570.tif"
+  ]
+ },
+ "cut/h_cust.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/g_crates.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017825612.tif"
+  ]
+ },
+ "cut/g_counter.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/h_film.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_652.png"
+  ]
+ },
+ "cut/fire00.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire01.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire02.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire03.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire04.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire05.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire06.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/p_scale_beam.webp": {
+  "kind": "photo",
+  "from": [
+   "met_629597.jpg"
+  ]
+ },
+ "cut/fire07.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire08.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire09.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire10.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire11.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire12.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/p_scale_post.webp": {
+  "kind": "photo",
+  "from": [
+   "met_629597.jpg"
+  ]
+ },
+ "cut/fire13.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire14.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire15.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire16.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire17.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/p_scale_pan.webp": {
+  "kind": "photo",
+  "from": [
+   "met_629597.jpg"
+  ]
+ },
+ "cut/fire18.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire19.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/ph_aerial.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_1074.png"
+  ]
+ },
+ "cut/fire20.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire21.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire22.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire23.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/p_olives.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_40063857685.jpg"
+  ]
+ },
+ "cut/fire24.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire25.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/p_glass.webp": {
+  "kind": "photo",
+  "from": [
+   "met_9058.jpg"
+  ]
+ },
+ "cut/fire26.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire27.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire28.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire29.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/p_bags.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_486.png"
+  ]
+ },
+ "cut/fire30.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire31.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire32.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire33.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire34.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/fire35.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8737405536.jpg"
+  ]
+ },
+ "cut/p_bag.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_486.png"
+  ]
+ },
+ "cut/p_sparks.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_18627185924.jpg"
+  ]
+ },
+ "cut/bk_cover.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643398738600-1643398747521-0.jpg"
+  ]
+ },
+ "cut/w_floral.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017832076.tif"
+  ]
+ },
+ "cut/w_man.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017832074.tif"
+  ]
+ },
+ "cut/w_queue.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017832074.tif"
+  ]
+ },
+ "cut/w_back.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017825615.tif"
+  ]
+ },
+ "cut/w_coat.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657526.tif"
+  ]
+ },
+ "cut/w_cart.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657570.tif"
+  ]
+ },
+ "cut/s_a.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017706767.tif"
+  ]
+ },
+ "cut/s_b.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017706748.tif"
+  ]
+ },
+ "cut/s_shop.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017706741.tif"
+  ]
+ },
+ "cut/s_roof.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017702821.tif"
+  ]
+ },
+ "cut/bk_full_a.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777784.jpg",
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/bk_full_b.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777784.jpg",
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/bk_blank_a.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777784.jpg",
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/bk_blank_b.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777784.jpg",
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/bk_one_a.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777784.jpg",
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/bk_one_b.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777784.jpg",
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/pp_tag_blank.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399842277-1643399842331-0.jpg"
+  ]
+ },
+ "cut/pp_tag_gift.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399842277-1643399842331-0.jpg"
+  ]
+ },
+ "cut/pp_tag_3.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399842277-1643399842331-0.jpg"
+  ]
+ },
+ "cut/pp_tag_cent.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399842277-1643399842331-0.jpg"
+  ]
+ },
+ "cut/pp_tag_store.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399842277-1643399842331-0.jpg"
+  ]
+ },
+ "cut/pp_shelf0.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_shelf1.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_shelf2.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_shelf3.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_shelf4.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_shelf5.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_shelf6.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_shelf7.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_shelfblank.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_bill.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_rep295.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_rep147.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_rep169.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_repnm.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_repnber.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_notice.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_news.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_quote.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_sign0.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_sign1.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_sign2.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_sticker.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_folder.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_bingo.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_game.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_survey.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_week1.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_week2.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_week3.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_week4.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_week5.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_banner.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_banner2.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_receipt_back.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_eshelf.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/st_blue.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/st_gold.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/st_plaid.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/doc_eagle.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2026687451.tif"
+  ]
+ },
+ "cut/doc_lion.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2024653439.tif"
+  ]
+ },
+ "cut/doc_crown.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2024652679.tif"
+  ]
+ },
+ "cut/map_east.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/map_west.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/sc_page.webp": {
+  "kind": "scan",
+  "from": [
+   "usrep405233.pdf"
+  ]
+ },
+ "cut/ph_court.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2011636057.jpg"
+  ]
+ }
+}

@@ -16,7 +16,12 @@
    "kaffeepetter perkolator",
    "electric coffee maker",
    "coffee pot aluminium",
-   "kaffeemaschine"
+   "kaffeemaschine",
+   "electric coffee pot",
+   "coffeepot stainless steel",
+   "coffee maker",
+   "coffee pot aluminum",
+   "tea kettle chrome"
   ],
   "answered": [
    "europeana",
@@ -33,7 +38,7 @@
    "pixabay": "needs a free key (PIXABAY_API_KEY)",
    "unsplash": "needs a free key (UNSPLASH_ACCESS_KEY)"
   },
-  "hits": 180,
+  "hits": 237,
   "last": "2026-12-23"
  },
  "stamp saver book": {
@@ -215,7 +220,17 @@
    "lincoln cent",
    "roosevelt dime",
    "jefferson nickel",
-   "kennedy half dollar"
+   "kennedy half dollar",
+   "franklin half dollar",
+   "washington quarter",
+   "one cent coin",
+   "ten cents coin",
+   "pennies",
+   "american coins change",
+   "penny lincoln",
+   "quarters dimes nickels",
+   "loose change",
+   "one cent"
   ],
   "answered": [
    "commons",
@@ -230,7 +245,7 @@
   "silent": {
    "commons": "overloaded right now, ask it again in a minute"
   },
-  "hits": 299,
+  "hits": 392,
   "last": "2026-12-23"
  },
  "shoppers": {
@@ -438,15 +453,19 @@
    "table lamp shade",
    "bordslampa",
    "tischlampe 1950",
-   "desk lamp white background"
+   "desk lamp white background",
+   "electric lamp shade",
+   "desk lamp 1950",
+   "lamp glass base"
   ],
   "answered": [
    "europeana",
    "flickr",
+   "met",
    "smithsonian"
   ],
   "silent": {},
-  "hits": 54,
+  "hits": 116,
   "last": "2026-12-23"
  },
  "drinking glasses": {
@@ -455,15 +474,19 @@
    "glass tumbler",
    "dricksglas",
    "trinkglas",
-   "empty glass tumbler"
+   "empty glass tumbler",
+   "tumbler glass",
+   "water glasses set",
+   "glass tumbler 1950"
   ],
   "answered": [
    "europeana",
    "flickr",
+   "met",
    "smithsonian"
   ],
   "silent": {},
-  "hits": 77,
+  "hits": 149,
   "last": "2026-12-23"
  },
  "bonfire": {
@@ -508,27 +531,38 @@
  "credit card": {
   "queries": [
    "credit card",
-   "credit cards pile"
+   "credit cards pile",
+   "credit card payment",
+   "card payment terminal",
+   "contactless payment",
+   "credit cards wallet",
+   "cash wallet dollars"
   ],
   "answered": [
    "flickr",
    "smithsonian"
   ],
   "silent": {},
-  "hits": 20,
+  "hits": 59,
   "last": "2026-12-23"
  },
  "olive jar": {
   "queries": [
    "olive jar",
-   "jar of olives"
+   "jar of olives",
+   "glass jar lid",
+   "pickle jar",
+   "jar food label",
+   "canning jar",
+   "jar"
   ],
   "answered": [
    "flickr",
+   "met",
    "smithsonian"
   ],
   "silent": {},
-  "hits": 30,
+  "hits": 129,
   "last": "2026-12-23"
  },
  "shelves": {
@@ -589,14 +623,20 @@
    "crumpled paper",
    "wooden table top empty",
    "green cloth",
-   "cardboard texture"
+   "cardboard texture",
+   "wooden table top",
+   "old wood planks",
+   "blue sky clouds",
+   "brown paper texture",
+   "plain wall texture",
+   "chalkboard blank"
   ],
   "answered": [
    "flickr",
    "smithsonian"
   ],
   "silent": {},
-  "hits": 224,
+  "hits": 287,
   "last": "2026-12-23"
  },
  "crate": {
@@ -721,6 +761,116 @@
    "loc": "HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=30)"
   },
   "hits": 24,
+  "last": "2026-12-23"
+ },
+ "plate of food": {
+  "queries": [
+   "dinner plate food",
+   "roast dinner plate",
+   "meal plate from above",
+   "empty plate"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 32,
+  "last": "2026-12-23"
+ },
+ "book edge and cover": {
+  "queries": [
+   "stack of books",
+   "closed book pages edge",
+   "old book cover",
+   "green cloth book",
+   "pile of old paper",
+   "notebook stack"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 69,
+  "last": "2026-12-23"
+ },
+ "milk and bread": {
+  "queries": [
+   "milk bottle",
+   "loaf of bread",
+   "tin can food",
+   "sliced bread",
+   "cereal box",
+   "glass milk bottle",
+   "canned food"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 68,
+  "last": "2026-12-23"
+ },
+ "wooden crate": {
+  "queries": [
+   "wooden crate",
+   "wooden box",
+   "crates stacked",
+   "warehouse pallets boxes",
+   "shipping crate"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 38,
+  "last": "2026-12-23"
+ },
+ "table and floor": {
+  "queries": [
+   "wooden table",
+   "wood grain",
+   "wooden floor",
+   "wooden board",
+   "old wood texture"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 45,
+  "last": "2026-12-23"
+ },
+ "electronic shelf label": {
+  "queries": [
+   "price tag shelf supermarket",
+   "electronic price label",
+   "shelf price tag",
+   "supermarket price"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 30,
+  "last": "2026-12-23"
+ },
+ "warehouse and map": {
+  "queries": [
+   "warehouse stacked wooden boxes",
+   "warehouse cases canned goods",
+   "map united states relief 1950s",
+   "shopping cart supermarket 1950s",
+   "store customers line cashier"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {
+   "loc": "HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=30)"
+  },
+  "hits": 14,
   "last": "2026-12-23"
  }
 }
