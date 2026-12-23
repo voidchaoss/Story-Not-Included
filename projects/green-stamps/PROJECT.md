@@ -1,7 +1,7 @@
 # Who Really Paid for Green Stamps
 
-**Stage now:** 4 Production, checkpoint "final film"
-**Waiting for:** the user's approval of the final film. Then stage 5, publishing
+**Stage now:** 5 Publishing, package in the making
+**Waiting for:** nothing
 
 | | |
 |---|---|
@@ -17,7 +17,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 |---|---|---|
 | Script | Version 1, 2026-12-23 | approved, 2026-12-23: "Approve, I make both" |
 | Rough preview | Version 1, 2026-12-23 (4:25, commit 26388ad) | approved, 2026-12-23: "Render final version" |
-| Final video | Version 1, 2026-12-23: `Who-Really-Paid-for-Green-Stamps.mp4`, 1080x1920, 30 fps, 4:25, 379 MB, made with `--mbps 11` because the upload limit is 400 MiB (too large for the repository, the user keeps the copy) | |
+| Final video | Version 1, 2026-12-23: `Who-Really-Paid-for-Green-Stamps.mp4`, 1080x1920, 30 fps, 4:25, 379 MB, made with `--mbps 11` because the upload limit is 400 MiB (too large for the repository, the user keeps the copy) | approved, 2026-12-23: "Approve final film" |
 | Publishing package | | |
 
 ## Voice and music
