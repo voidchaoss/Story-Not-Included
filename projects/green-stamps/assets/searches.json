@@ -1,0 +1,153 @@
+{
+ "the wallet": {
+  "queries": [
+   "wallet"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 19,
+  "last": "2026-12-23"
+ },
+ "ten cents": {
+  "queries": [
+   "one dime coin"
+  ],
+  "answered": [
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 0,
+  "last": "2026-12-23"
+ },
+ "card at the terminal": {
+  "queries": [
+   "credit card payment",
+   "credit cards"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 23,
+  "last": "2026-12-23"
+ },
+ "Department of Agriculture": {
+  "queries": [
+   "department of agriculture building",
+   "agriculture department building washington"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 10,
+  "last": "2026-12-23"
+ },
+ "woman behind in line": {
+  "queries": [
+   "supermarket queue",
+   "people waiting in line backs",
+   "supermarket"
+  ],
+  "answered": [
+   "flickr",
+   "loc"
+  ],
+  "silent": {},
+  "hits": 35,
+  "last": "2026-12-23"
+ },
+ "milk": {
+  "queries": [
+   "milk bottles"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 17,
+  "last": "2026-12-23"
+ },
+ "Boston Fed": {
+  "queries": [
+   "federal reserve bank boston"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 8,
+  "last": "2026-12-23"
+ },
+ "store across the street": {
+  "queries": [
+   "grand union east paterson",
+   "food fair business"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {
+   "loc": "HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=30)"
+  },
+  "hits": 16,
+  "last": "2026-12-23"
+ },
+ "one trading stamp": {
+  "queries": [
+   "s&h green stamps",
+   "trading stamps",
+   "green stamps",
+   "premium stamps coupons"
+  ],
+  "answered": [
+   "flickr",
+   "loc",
+   "met",
+   "smithsonian"
+  ],
+  "silent": {
+   "openverse": "its limit is used up, open again in 12 h 47 min"
+  },
+  "hits": 58,
+  "last": "2026-12-23"
+ },
+ "stamp book": {
+  "queries": [
+   "trading stamp book",
+   "stamp book",
+   "trading stamp saver book",
+   "trading stamp album"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "smithsonian",
+   "wellcome"
+  ],
+  "silent": {
+   "openverse": "its limit is used up, open again in 0 h 36 min"
+  },
+  "hits": 26,
+  "last": "2026-12-23"
+ },
+ "coffee pot": {
+  "queries": [
+   "percolator",
+   "stainless steel coffee pot",
+   "coffee pot"
+  ],
+  "answered": [
+   "flickr",
+   "met",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 29,
+  "last": "2026-12-23"
+ }
+}

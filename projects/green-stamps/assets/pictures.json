@@ -1,0 +1,290 @@
+{
+ "cut/shopper.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/cashier.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/clerk.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/cust_left.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/coat.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657526.tif"
+  ]
+ },
+ "cut/polka.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2023630508.tif"
+  ]
+ },
+ "cut/pot.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/dollars.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/blond.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657570.tif"
+  ]
+ },
+ "cut/peterson.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017646280.tif"
+  ]
+ },
+ "cut/gas.webp": {
+  "kind": "photo",
+  "from": [
+   "nara_548174.jpg"
+  ]
+ },
+ "cut/stamp.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/strip.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/page_full.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/page_empty.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/page_some.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/pr_showroom.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2018744320.tif"
+  ]
+ },
+ "cut/pr_showroom2.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2018744321.tif"
+  ]
+ },
+ "cut/pr_shipping.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2018744331.tif"
+  ]
+ },
+ "cut/pr_office.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2018744329.tif"
+  ]
+ },
+ "cut/pr_fed.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_8496308352.jpg"
+  ]
+ },
+ "cut/pr_checkout.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2018725055.tif"
+  ]
+ },
+ "cut/pr_aisle52.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2018725047.tif"
+  ]
+ },
+ "cut/pr_store42.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2017877914.tif"
+  ]
+ },
+ "cut/pr_store39.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2017877966.jpg"
+  ]
+ },
+ "cut/pr_gas.webp": {
+  "kind": "photo",
+  "from": [
+   "nara_548174.jpg"
+  ]
+ },
+ "cut/bg_soup.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657528.tif"
+  ]
+ },
+ "cut/bg_cans.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657526.tif"
+  ]
+ },
+ "cut/bg_cans_full.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657526.tif"
+  ]
+ },
+ "cut/bg_frozen.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657527.tif"
+  ]
+ },
+ "cut/terminal.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_43352955901.jpg"
+  ]
+ },
+ "cut/bg_busy.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2023630508.tif"
+  ]
+ },
+ "cut/bg_blond.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657570.tif"
+  ]
+ },
+ "cut/bg_till.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/bg_gifts.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/counter.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/pennies.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_28186903580.jpg"
+  ]
+ },
+ "cut/bg_checkout74.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2018654079.tif"
+  ]
+ },
+ "cut/doc_cover.webp": {
+  "kind": "scan",
+  "from": [
+   "usda_295_cover.png"
+  ]
+ },
+ "cut/doc_p19.webp": {
+  "kind": "scan",
+  "from": [
+   "usda_295_p19.png"
+  ]
+ },
+ "cut/doc_p20.webp": {
+  "kind": "scan",
+  "from": [
+   "usda_295_p20.png"
+  ]
+ },
+ "cut/doc_p27.webp": {
+  "kind": "scan",
+  "from": [
+   "usda_295_p27.png"
+  ]
+ },
+ "cut/doc_summary.webp": {
+  "kind": "scan",
+  "from": [
+   "usda_295_summary.png"
+  ]
+ },
+ "cut/doc_mark.webp": {
+  "kind": "scan",
+  "from": [
+   "loc_2024653631.tif"
+  ]
+ },
+ "cut/terminal2.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_50330027498.jpg"
+  ]
+ },
+ "cut/milk.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_4387398251.jpg"
+  ]
+ },
+ "cut/wallet.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_42965879922.jpg"
+  ]
+ },
+ "cut/register.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1670319785995-1670319792233-0.jpg"
+  ]
+ }
+}

@@ -7,3 +7,5 @@ sounds/
 .render/
 layers/
 assets/raw/*.tif
+.check/
+assets/raw/smithsonian*.jpg
