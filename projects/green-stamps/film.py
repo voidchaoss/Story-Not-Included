@@ -9,4 +9,4 @@ for c in range(1, 10):
 SC.sort(key=lambda s: s[0]); CUTS = [s[0] for s in SC[1:]]
 def build(): build_all()
 def scene(S, t):
-    S.bg = hexc("#0e1a15"); f = [s for s in SC if s[0] <= t or s is SC[0]][-1][1]; f(S, t); fx = dict(grain=.022, bloom=.05, scratch=.22, edge=.8, exposure=1.14); fx.update(S.fx); S.fx = fx
+    S.bg = hexc("#0d0e12"); f = [s for s in SC if s[0] <= t or s is SC[0]][-1][1]; f(S, t); fx = dict(grain=.022, bloom=.05, scratch=.22, edge=.8, exposure=1.14); fx.update(S.fx); S.fx = fx

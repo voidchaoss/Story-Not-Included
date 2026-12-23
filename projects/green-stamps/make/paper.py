@@ -75,3 +75,7 @@ if go("map"):
 if go("court"):
     import pypdfium2 as pdf
     pg = pdf.PdfDocument(RAW + "usrep405233.pdf")[3]; a = pg.render(scale=1500/pg.get_width()).to_numpy()[..., :3].astype("f4")/255; g = lum(a); b = stock(g.shape[1], g.shape[0], "#f1e8d4", 61); save("sc_page", b*np.clip(g[..., None], .08, 1), ["usrep405233.pdf"], kind="scan"); a = cv2.imread("/tmp/claude-0/s/392204559549/scratchpad/court.png").astype("f4")/255; h, w = a.shape[:2]; save("ph_court", np.clip(bw(a, 0)*1.05, 0, 1), "loc_2011636057.jpg")
+if go("bk_cover"):                                                                       # a worn cloth cover with a paper label of our own
+    a = cutf("bk_cover0"); h, w = a.shape[:2]; p = Page(860, 400, "#efe5cf", 71).t(430, 196, "STAMP BOOK", "hero", 250, mx=.80); c = p.c.copy()
+    for m, col in p.L: c = c*(1 - m[..., None]*.93) + hexb(col)*m[..., None]*.93
+    q = torn(c, 0, 9, 5, 7); H_, W_ = q.shape[:2]; y0, x0 = int(h*.56 - H_/2), int(w*.5 - W_/2); sh = np.zeros((h, w), "f4"); sh[y0+10:y0+10+H_, x0-6:x0-6+W_] = q[..., 3]; a[..., :3] *= 1 - .45*smooth(sh, 9)[..., None]; k = q[..., 3:]; a[y0:y0+H_, x0:x0+W_, :3] = a[y0:y0+H_, x0:x0+W_, :3]*(1 - k) + q[..., :3]*k; save("bk_cover", a, ["smithsonian_ld1-1643398738600-1643398747521-0.jpg", PAP], kind="photo")

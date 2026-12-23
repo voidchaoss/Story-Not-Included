@@ -136,7 +136,7 @@
  "cut/p_coin1.webp": {
   "kind": "photo",
   "from": [
-   "flickr_31448889748.jpg"
+   "europeana_SLM_item_320213.jpg"
   ]
  },
  "cut/ex_cream.webp": {
@@ -995,7 +995,8 @@
  "cut/bk_cover.webp": {
   "kind": "photo",
   "from": [
-   "smithsonian_ld1-1643398738600-1643398747521-0.jpg"
+   "smithsonian_ld1-1643398738600-1643398747521-0.jpg",
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
   ]
  },
  "cut/w_floral.webp": {
@@ -1398,6 +1399,120 @@
   "kind": "photo",
   "from": [
    "loc_2011636057.jpg"
+  ]
+ },
+ "cut/r_beaker.webp": {
+  "kind": "photo",
+  "from": [
+   "met_426.jpg"
+  ]
+ },
+ "cut/r_lamp.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_S_KPS_object_M20238.jpg"
+  ]
+ },
+ "cut/p_house.webp": {
+  "kind": "photo",
+  "from": [
+   "film_suburbs_1957_473.png"
+  ]
+ },
+ "cut/p_coin50.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_SLM_item_320210.jpg"
+  ]
+ },
+ "cut/p_coin50b.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_SLM_item_320218.jpg"
+  ]
+ },
+ "cut/p_lamp.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_S_KPS_object_M20238.jpg"
+  ]
+ },
+ "cut/p_coin10.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_SLM_item_320217.jpg"
+  ]
+ },
+ "cut/p_coin5.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_SLM_item_320212.jpg"
+  ]
+ },
+ "cut/p_coin5b.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_SLM_item_320215.jpg"
+  ]
+ },
+ "cut/p_cup.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/p_coin10b.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_SLM_item_320216.jpg"
+  ]
+ },
+ "cut/p_lamp_on.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_S_KPS_object_M20238.jpg"
+  ]
+ },
+ "cut/st_top.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777764.jpg"
+  ]
+ },
+ "cut/p_coin1b.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_SLM_item_320213.jpg"
+  ]
+ },
+ "cut/p_beaker.webp": {
+  "kind": "photo",
+  "from": [
+   "met_426.jpg"
+  ]
+ },
+ "cut/p_plate.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_26155594585.jpg"
+  ]
+ },
+ "cut/st_sheet.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/bk_cover0.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643398738600-1643398747521-0.jpg"
+  ]
+ },
+ "cut/ph_stamps.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
   ]
  }
 }

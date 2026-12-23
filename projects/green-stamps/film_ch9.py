@@ -1,14 +1,14 @@
 """Chapter 9, The price. The coffeepot alone; the three who paid; and then every other shelf, with a sliver of green on every tag."""
 from cast import *
 from film_ch8 import OUT as A0
-C = (527.05, 533.75); T_ = [Through(c, 1.5) for c in C]; MAN = hexc("#d9b27a"); SHD = (.05, -.07, 18, .6)
+C = (527.05, 533.75); T_ = [Through(c, 1.5) for c in C]; MAN = CREAM; SHD = (.05, -.07, 18, .6)
 
 def s1(S, t):                                                                         # who paid: the store, then the store across the street
     q1 = L(128) - .5; st = L(129) - .55; ac = L(130) - .45; ls = W(130, "lost") - .4; FY = -5.6; lx, rx, Z = -6.2, 6.2, -15.
     cam = rig(t, dict(x=0, y=1.0, d=13.0, az=-9, el=2), (516.2, 2.8, dict(d=18.4, az=3, y=1.0)), (st, 2.0, dict(x=-4.0, z=-4, d=20.5, az=-5, y=1.6)), (ac, 2.1, dict(x=4.0, az=5)), (ls + .5, 1.8, dict(d=19.4)), seed=141, ap=.34, add=dict(y=17*A0.inn(t), x=17*T_[0].out(t))); f = ez(t, st + .1, 1.6); cam.focus = mix(0, Z, f); S.camera(cam)
     S.quad(tex("night"), 0, 4, -40, w=160, h=110, dof=False); floor(S, "desk", FY, z=-14, w=150, d=70, shade=.5, haze=.3); a = ez(t, st + .2, 1.1); b = ez(t, st + .4, 1.2); off = ez(t, ls + .1, 1.6)
     for x, n, u, o in ((lx, "store_b", a, 0), (rx, "store_a", b, off)): S.quad(tex(n + "_off"), x, FY, Z, h=9.4, anchor=(.5, 1), shade=.75); S.quad(tex(n + "_on"), x, FY, Z + .02, h=9.4, anchor=(.5, 1), op=u*(1 - o)); glow(S, x, FY + 3, Z + 1, 15, .20*u*(1 - o))
-    for i in range(6): s = 1 if i % 2 else -1; q = ez(t, ls - .1 + i*.13, 2.2, e=SOFT); person(S, "ecgdce"[i], rx + (i - 2.5)*1.25 - 13*q, FY + .08*abs(math.sin(t*6 + i))*(0 < q < 1), Z + 3 + (i % 2)*1.2, 4.6, hexc("#16241d"), op=b*(1 - ez(q, .8, .2)), sh=.4, flip=q > .02)
+    for i in range(6): s = 1 if i % 2 else -1; q = ez(t, ls - .1 + i*.13, 2.2, e=SOFT); person(S, "ecgdce"[i], rx + (i - 2.5)*1.25 - 13*q, FY + .08*abs(math.sin(t*6 + i))*(0 < q < 1), Z + 3 + (i % 2)*1.2, 4.6, INK, op=b*(1 - ez(q, .8, .2)), sh=.4, flip=q > .02)
     p = ez(t, W(129, "paid") - .5, 1.0); drape_y = FY + 11.2; S.quad(tex("bill"), lx + .2, FY + 5.0 + 9*(1 - p), Z + 1.6, h=6.6, r=(0, 0, -4 + swing(t, W(129, "paid") + .1, 6, 1.4, 1.2)), op=min(1, 3*p), shadow=(.2, -.3, 22, .5)) if p > 0 else None
     pool(S, 0, FY + .04, 0, 13, 9, .34*(1 - .6*f)); glow(S, -.3, .6, -3, 17, .15*(1 - .5*f)); stand(S, "pot", 0, FY, 0, 8.4, sh=.7, shade=1 - .45*f)
     hero(S, "WHO PAID?", 0, 7.4, 0, 8.6, t, W(128, "paid") - .4, st, c=CREAM, shadow=SHD); lab(S, "THE STORE PAID FIRST", -4.0, 9.0, -4, 9.6, t, W(129, "store") - .4, ac, c=CREAM, h=1.3, shadow=SHD); lab(S, "THE STORE ACROSS THE STREET", 4.0, 9.0, -4, 10.2, t, W(130, "store") - .4, c=CREAM, h=1.3, shadow=SHD); lab(S, "LOST CUSTOMERS", 4.0, 7.6, -4, 7.4, t, ls + .1, c=MAN, h=1.3, shadow=SHD)
@@ -37,7 +37,7 @@ def s3(S, t):                                                                   
             x = c*GX; k = abs(c*5 + r*3 + (r*r) % 4) % 9; n = GOODS[k]; hh = GH[n]; dd = math.hypot(c, r); sh = (.24 + .66*ez(t, out + .15 + .12*dd, 1.6))*dm
             S.quad(tex(n), x, y, -.6, h=hh, anchor=(.5, 1), shade=sh, shadow=(.12, -.10, 12, .45))
             j = (c*3 + r*5) % 8; S.quad(tex(f"shelf{j}"), x, y - .62, .1, w=1.9, shade=sh*1.02, shadow=(.05, -.07, 8, .4)); tt = ev + .10*dd; g = ez(t, tt, .7); hp = pulse(t, tt, .3, .7)
-            if g > .01: S.quad(tex("bar"), x + .95 - .17, y - .62, .13, w=.34, h=1.10*g, tint=mix(hexc("#12b866"), hexc("#6dffb4"), .45 + .5*hp)); glow(S, x + .78, y - .62, .2, 3.0, .42*hp + .20*g, "gglow")
+            if g > .01: S.quad(tex("bar"), x + .95 - .17, y - .62, .13, w=.34, h=1.10*g, tint=mix(RED, REDL, .45 + .5*hp)); glow(S, x + .78, y - .62, .2, 3.0, .42*hp + .20*g, "gglow")
     S.quad(tex("blob"), .2, -2.33, .1, w=4.4, h=1.6, r=(-90, 0, 0), op=.6); S.quad(tex("pot"), 0, -2.35, 0, h=3.45, anchor=(.5, 1), shadow=(.15, -.12, 14, .5))
     e = ez(t, pt, .8)*(1 - ez(t, out + .5, .8)); S.quad(tex("dash"), 0, -2.97, .12, w=1.95, h=1.12, tint=MAN, op=e) if e > .01 else None; lab(S, "NO PRICE TAG", 0, -4.15, .2, 4.4, t, nt + .1, out + .3, c=CREAM, h=.85, shadow=SHD)
     if fd < 1: S.fx = dict(exposure=1.14*max(fd, 0)**1.4 + .0001)
