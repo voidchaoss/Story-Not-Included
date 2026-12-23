@@ -1587,5 +1587,83 @@
   "from": [
    "flickr_32520995162.jpg"
   ]
+ },
+ "cut/ph_pair.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/ph_customer.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/ph_checkout_bg.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647326.tif"
+  ]
+ },
+ "cut/ph_counter_bg.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/ph_clerk.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/ph_head.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2016647325.tif"
+  ]
+ },
+ "cut/ph_puck.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2011647252.tif"
+  ]
+ },
+ "cut/ph_wald.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2006686058.tif"
+  ]
+ },
+ "cut/ph_aisle.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657528.tif"
+  ]
+ },
+ "cut/ph_shelf.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657526.tif"
+  ]
+ },
+ "cut/ph_floor.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2023630508.tif"
+  ]
+ },
+ "cut/ph_front.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2023630689.tif"
+  ]
+ },
+ "cut/ph_cart.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657570.tif"
+  ]
  }
 }

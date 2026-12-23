@@ -21,7 +21,7 @@ def s1(S, t):                                                                   
         for i in range(100):
             c, r = i % 10, i // 10; a = SNAP((t - q4 - .15 - (c + r)*.035)/.6); k = sel.index(i) if i in sel else -1; g = ez(t, f4 + k*.12, .5) if k >= 0 else 0; x = X2 + (c - 4.5)*.98; y = 1.7 - r*.86
             if a > 0: S.quad(tex("survey"), x, y + 6*(1 - a), .05 + .5*g, w=.90*(1 + .28*g), r=(0, 0, rng(i, -3, 3)), op=min(1, 3*a), tint=mix((1, 1, 1), (1.3, .36, .28), g), shadow=(.04, -.06, 6, .35))
-        hero(S, "ONLY 4%", X2, 6.6, .3, 8.8, t, f4 - .1, c=RED); lab(S, "DEFINITELY WANTED STAMPS", X2, 4.35, .3, 9.0, t, W(102, "definitely") - .3, h=1.05); lab(S, "BY THE CHAIN'S OWN COUNT", X2, -7.8, .3, 7.6, t, W(102, "said") - .1, c=hexc("#4a4a4e"), h=.75)
+        hero(S, "ONLY 4%", X2, 6.6, .3, 8.8, t, f4 - .1, c=RED); lab(S, "DEFINITELY WANTED STAMPS", X2, 4.35, .3, 9.0, t, W(102, "definitely") - .3, h=1.05); lab(S, "BY THE CHAIN'S OWN COUNT", X2, -7.8, .3, 7.6, t, W(102, "said") - .1, c=INK, h=.75)
 
 def s2(S, t):                                                                         # out go the stamps; the newspaper
     th = W(103, "threw") - .3; nw = W(103, "newspaper") - .55; dn = W(103, "down") - .5
