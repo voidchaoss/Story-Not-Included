@@ -1,7 +1,7 @@
 # Who Really Paid for Green Stamps
 
-**Stage now:** 5 Publishing, package sent
-**Waiting for:** the user's changes, or a yes to close the project
+**Stage now:** closed on 2026-12-23
+**Waiting for:** nothing. If the user reports views, retention or comments, note here what was learned
 
 | | |
 |---|---|
@@ -18,7 +18,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 | Script | Version 1, 2026-12-23 | approved, 2026-12-23: "Approve, I make both" |
 | Rough preview | Version 1, 2026-12-23 (4:25, commit 26388ad) | approved, 2026-12-23: "Render final version" |
 | Final video | Version 1, 2026-12-23: `Who-Really-Paid-for-Green-Stamps.mp4`, 1080x1920, 30 fps, 4:25, 379 MB, made with `--mbps 11` because the upload limit is 400 MiB (too large for the repository, the user keeps the copy) | approved, 2026-12-23: "Approve final film" |
-| Publishing package | Version 1, 2026-12-23: `publish.md`, `captions.srt`, `thumbnail.jpg` | |
+| Publishing package | Version 1, 2026-12-23: `publish.md`, `captions.srt`, `thumbnail.jpg` | closed without changes, 2026-12-23: "Close the project" |
 
 ## Voice and music
 Asked together with the script approval. "Own" means the user makes and sends it, "built-in" means it is made here.
@@ -36,6 +36,11 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - Type: the reference typography, unchanged. Only if the user asked for something else, in their words:
 - Pictures that are not real, each with its reason, and whether the user has seen them: the stamp book page, laid out from a photographed stamp, because no free photograph of a book was found. Three outlines of people were completed where the photo ended. 90.4% of the picture area over time is real (audit, 2026-12-23). Shown with preview 1
 - Length: 4:25 instead of 5:00, because the voiceover is 4:15. Tell the user at the preview
+
+## Delivered
+- Final film, `Who-Really-Paid-for-Green-Stamps.mp4`, 1080x1920, 4:25, 379 MB. Not in the repository, the user has the copy. `render.py final` makes it again from this folder, after the audio is rebuilt (`make/`, `clips.py`, `mix.py`)
+- Thumbnail `thumbnail.jpg`, captions `captions.srt`, publishing package `publish.md`
+- Records: `research.md`, `CREDITS.md`, `SOUND_CREDITS.md`
 
 ## Files
 - `publish.md`: title, description, tags, comment, settings, thumbnail prompts. `captions.srt`. `thumbnail.jpg`, from the film's own photographs (`make/thumbnail.py`)
