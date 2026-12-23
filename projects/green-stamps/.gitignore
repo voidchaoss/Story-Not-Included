@@ -6,3 +6,6 @@ mix.wav
 .render/
 sounds/
 assets/raw/*.tif
+voice_film.wav
+assets/raw/*.pdf
+__pycache__/
