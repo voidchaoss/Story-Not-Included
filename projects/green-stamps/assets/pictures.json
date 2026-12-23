@@ -1514,5 +1514,78 @@
   "from": [
    "loc_2016647326.tif"
   ]
+ },
+ "cut/bk_gap_b.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_194777784.jpg",
+   "commons_42354679.jpg"
+  ]
+ },
+ "cut/ad_always1.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/ad_always2.webp": {
+  "kind": "scan",
+  "from": [
+   "news_sidney_herald_1955-05-12.jpg"
+  ]
+ },
+ "cut/pp_shelf8.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/pp_shelf9.webp": {
+  "kind": "scan",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399894037-1.jpg"
+  ]
+ },
+ "cut/m_card.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_50330027498.jpg"
+  ]
+ },
+ "cut/m_tag.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_37137626626.jpg"
+  ]
+ },
+ "cut/m_cash.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_50587154376.jpg"
+  ]
+ },
+ "cut/m_card2.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_50330027498.jpg"
+  ]
+ },
+ "cut/m_cash2.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_50587154376.jpg"
+  ]
+ },
+ "cut/m_shopper.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_49690755483.jpg"
+  ]
+ },
+ "cut/m_man.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_32520995162.jpg"
+  ]
  }
 }

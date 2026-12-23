@@ -31,7 +31,7 @@ if go("tag"):
     tagpage().t(C_, H_*.50, "gifts", "voice", 400, RED).t(C_, H_*.74, "from the", "info", 84).t(C_, H_*.82, "stamp company", "info", 84).save("pp_tag_gift", kind="photo")
     tagpage().t(C_, H_*.30, "shop price", "info", 92).t(C_, H_*.41, "about", "voice", 170).t(C_, H_*.68, "$3", "hero", 520).save("pp_tag_3", kind="photo"); tagpage().t(C_, H_*.55, "¢", "hero", 760).save("pp_tag_cent", kind="photo"); tagpage().t(C_, H_*.42, "paid by", "info", 120).t(C_, H_*.62, "the store", "voice", 260, RED).save("pp_tag_store", kind="photo")
 if go("shelf"):
-    for i, s in enumerate(("29", "43", "59", "37", "45", "25", "39", "35")): Page(420, 250, "#f4ecd8", 10 + i).t(210, 128, s + "¢", "hero", 190).save(f"pp_shelf{i}")
+    for i, s in enumerate(("29", "43", "59", "37", "45", "25", "39", "35", "51", "23")): Page(420, 250, "#f4ecd8", 10 + i).t(210, 128, s + "¢", "hero", 190).save(f"pp_shelf{i}")
     Page(420, 250, "#f4ecd8", 19).save("pp_shelfblank")
 if go("doc"):
     p = Page(1000, 1500, "#f1e8d4", 23); p.t(500, 190, "BILL", "hero", 250).r(90, 330, 910, 338).t(90, 430, "TO", "mono", 66, a="lm").t(910, 430, "THE STORE", "mono", 66, a="rm").t(90, 560, "1,200 STAMPS", "mono", 66, a="lm").t(910, 560, "$2.65", "mono", 66, a="rm").r(90, 670, 910, 673).t(500, 930, "$2.65", "hero", 330).t(500, 1230, "a book", "voice", 230, RED).save("pp_bill")
@@ -49,7 +49,7 @@ if go("doc"):
     for i, s in enumerate(("The only right", "which you acquire", "in said stamps is", "to paste them in", "books like this and", "present them to us", "for redemption.")): p.t(130, 500 + i*150, s, "mono", 88, a="lm")
     p.t(645, 1660, "quoted by the", "info", 56).t(645, 1735, "U.S. Supreme Court, 1972", "info", 56).save("pp_notice")
     NEWS = "news_sidney_herald_1955-05-12.jpg"
-    Page(1300, 1150, "#ddd6c4", 37).t(650, 330, "DOWN GO", "hero", 400).t(650, 780, "PRICES", "hero", 470).save("pp_news", "torn", amp=9, rim=12); Page(1250, 860, "#ddd6c4", 38).t(625, 190, "Stick to your", "voice", 190).t(625, 420, "COOKING", "hero", 270).t(625, 690, "and let us decide prices", "voice", 130).save("pp_quote", "torn", amp=9, rim=12)
+    Page(1300, 1150, "#ddd6c4", 37).t(650, 330, "DOWN GO", "hero", 400).t(650, 780, "PRICES", "hero", 470).save("pp_news", "torn", amp=9, rim=12); Page(1250, 860, "#ddd6c4", 38).t(625, 165, "Stick to your", "voice", 180).t(625, 430, "COOKING", "hero", 270).t(625, 690, "and let us decide prices", "voice", 130).save("pp_quote", "torn", amp=9, rim=12)
     for i, (a_, b_, col, ic) in enumerate((("LOWER", "PRICES", "#efe5cf", INK), ("BOY-", "COTT", "#d92f1c", CREAM), ("DOWN WITH", "PRICES", "#efe5cf", INK))): Page(900, 680, col, 40 + i).t(450, 210, a_, "hero", (260, 290, 190)[i], ic).t(450, 485, b_, "hero", (250, 290, 250)[i], ic).save(f"pp_sign{i}")
     yy, xx = np.mgrid[:520, :520]; m = np.clip(256 - np.hypot(xx - 259.5, yy - 259.5), 0, 1).astype("f4"); Page(520, 520, "#d92f1c", 43, mask=m).t(260, 205, "new", "voice", 150, CREAM).t(260, 330, "PRICE", "hero", 150, CREAM, mx=.7).save("pp_sticker")
     p = Page(1100, 780, "#c9a56c", 44); p.r(0, 96, 1100, 102, "#8f6d3c").t(60, 50, "COURT", "info", 62, a="lm").t(550, 380, "S&H", "hero", 300).t(550, 630, "against a merchant", "voice", 118).save("pp_folder")
@@ -57,7 +57,7 @@ if go("doc"):
     p = Page(700, 460, "#efe5cf", 47).t(350, 110, "do you want stamps?", "info", 64); [p.r(90 + k*330, 230, 170 + k*330, 310, w=8).t(190 + k*330, 270, s, "hero", 110, a="lm") for k, s in enumerate(("YES", "NO"))]; p.save("pp_survey")
     for k in range(5): Page(560, 640, "#f1e8d4", 51 + k).r(0, 0, 560, 170, "#d92f1c" if k == 4 else INK).t(280, 88, "WEEK", "info", 104, CREAM).t(280, 400, str(k + 1), "hero", 400).save(f"pp_week{k+1}")
     Page(1400, 330, "#d92f1c", 57).t(700, 168, "WE GIVE STAMPS", "hero", 215, CREAM).save("pp_banner"); Page(1400, 330, "#efe5cf", 58).t(700, 168, "TRADING STAMPS", "hero", 215).save("pp_banner2"); Page(900, 1955, "#ded5c2", 22).save("pp_receipt_back"); Page(420, 250, "#f6f3ea", 59).t(210, 128, "$", "hero", 200).save("pp_eshelf")
-    for i, (n, a_, b_) in enumerate((("blue", "BLUE CHIP", "stamps"), ("gold", "GOLD BOND", "stamps"), ("plaid", "PLAID", "stamps"))): Page(700, 460, ("#2f5f96", "#d3a83c", "#efe5cf")[i], 60 + i).t(350, 190, a_, "hero", 190, (CREAM, INK, RED)[i]).t(350, 370, b_, "voice", 130, (CREAM, INK, INK)[i]).save("st_" + n, "torn")
+    for i, (n, a_, b_) in enumerate((("blue", "BLUE CHIP", "stamps"), ("gold", "GOLD BELL", "stamps"), ("plaid", "PLAID", "stamps"))): Page(700, 460, ("#2f5f96", "#d3a83c", "#efe5cf")[i], 60 + i).t(350, 190, a_, "hero", 190, (CREAM, INK, RED)[i]).t(350, 370, b_, "voice", 130, (CREAM, INK, INK)[i]).save("st_" + n, "torn")
 if go("st"):                                                                             # three real registrations from the US Patent Office, 1904 and 1907; and real Top Value stamps
     for n, f in (("eagle", "loc_2026687451.tif"), ("lion", "loc_2024653439.tif"), ("crown", "loc_2024652679.tif")): a = rd(f); h, w = a.shape[:2]; save("doc_" + n, rs(a, w=900), f, kind="scan")
 if go("map"):

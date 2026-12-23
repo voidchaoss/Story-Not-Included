@@ -20,7 +20,7 @@ def s1(S, t):                                                                   
         S.quad(tex("ledger"), X2, 0, -1.2, w=30, h=40, dof=False, shade=.9); sel = (12, 37, 58, 83)
         for i in range(100):
             c, r = i % 10, i // 10; a = SNAP((t - q4 - .15 - (c + r)*.035)/.6); k = sel.index(i) if i in sel else -1; g = ez(t, f4 + k*.12, .5) if k >= 0 else 0; x = X2 + (c - 4.5)*.98; y = 1.7 - r*.86
-            if a > 0: S.quad(tex("survey"), x, y + 6*(1 - a), .05 + .5*g, w=.90*(1 + .28*g), r=(0, 0, rng(i, -3, 3)), op=min(1, 3*a), tint=mix((1, 1, 1), (.12, .85, .45), g), shadow=(.04, -.06, 6, .35))
+            if a > 0: S.quad(tex("survey"), x, y + 6*(1 - a), .05 + .5*g, w=.90*(1 + .28*g), r=(0, 0, rng(i, -3, 3)), op=min(1, 3*a), tint=mix((1, 1, 1), (1.3, .36, .28), g), shadow=(.04, -.06, 6, .35))
         hero(S, "ONLY 4%", X2, 6.6, .3, 8.8, t, f4 - .1, c=RED); lab(S, "DEFINITELY WANTED STAMPS", X2, 4.35, .3, 9.0, t, W(102, "definitely") - .3, h=1.05); lab(S, "BY THE CHAIN'S OWN COUNT", X2, -7.8, .3, 7.6, t, W(102, "said") - .1, c=hexc("#4a4a4e"), h=.75)
 
 def s2(S, t):                                                                         # out go the stamps; the newspaper
@@ -48,7 +48,7 @@ def s3(S, t):                                                                   
         for i in range(-3 - r, 4 + r):
             if r == 0 and abs(i) > 1: continue
             z = -1.0 - 5.2*r; x = i*3.5 + (1.7 if r % 2 else 0); k = i*3 + r*7; a = SNAP((t - (hw + .1 + .12*abs(i) if r < 1 else al - .7 + .16*r + .05*abs(i)))/.85)
-            if a > 0: picket(S, f"sign{(i + r) % 3}", x + .5, FY + 6.3, z - .1, 3.5, a, t, k); person(S, "ecdaeg"[(i*2 + r*3) % 6], x - .5, FY - 7*(1 - a) + .1*abs(math.sin(t*4.2 + k)), z, 5.6, mix(DK, GREY, r/5), sh=.4, flip=(i + r) % 2 == 0)
+            if a > 0: picket(S, f"sign{(i + r) % 3}", x + .5, FY + 6.3, z - .1, 3.5, a, t, k); person(S, "acdbea"[(i*2 + r*3) % 6], x - .5, FY - 7*(1 - a) + .1*abs(math.sin(t*4.2 + k)), z, 5.6, mix(DK, GREY, r/5), sh=.4, flip=(i + r) % 2 == 0)
     lab(S, "ALL OVER THE COUNTRY", 0, 12.6, -4, 15.0, t, al, h=2.4) if True else None
     lab(S, "1966", 0, 7.5, -.4, 5, t, W(104, "year") - .2, hw - .2, role="hero", h=2.1)
 
@@ -73,10 +73,10 @@ def s5(S, t):                                                                   
     hero(S, "5 CHAINS", 0, 8.0, -3, 9.6, t, W(108, "five") - .3, c=CREAM, shadow=SHD)
 
 def s6(S, t):                                                                         # the stamp burning
-    bi = W(110, "bingo") - .7; gm = W(110, "game") - .6; bk = W(110, "books") - .7; FY = -6.0; fl = .85 + .15*math.sin(t*9.1) + .10*math.sin(t*14.3 + 1); X = [(-3.9, 3.2, 6.2, "e", 0), (3.7, 3.4, 6.6, "d", 1), (-5.0, 1.0, 5.6, "c", 0), (5.2, .6, 5.4, "g", 1), (-2.5, 4.6, 3.5, "c", 0), (2.2, 5.0, 3.2, "e", 1), (-6.4, -1.5, 5.6, "g", 0), (6.6, -1.8, 5.4, "e", 1), (.4, 5.6, 2.9, "e", 0)]
+    bi = W(110, "bingo") - .7; gm = W(110, "game") - .6; bk = W(110, "books") - .7; FY = -6.0; fl = .85 + .15*math.sin(t*9.1) + .10*math.sin(t*14.3 + 1); X = [(-3.9, 3.2, 6.2, "e", 0), (3.7, 3.4, 6.6, "d", 1), (-5.0, 1.0, 5.6, "c", 0), (5.2, .6, 5.4, "g", 1), (-4.7, 4.8, 6.3, "c", 0), (4.9, 5.0, 6.3, "a", 1), (-6.4, -1.5, 5.6, "g", 0), (6.6, -1.8, 5.4, "e", 1)]
     S.camera(rig(t, dict(x=0, y=1.6, d=17, az=8, el=4), (434.2, 2.6, dict(d=21.5, az=-4, y=.6)), (L(110) - .4, 2.2, dict(d=18.2, az=4, y=.4)), (gm + .2, 2.4, dict(d=16.4, az=-3, y=.2)), seed=111, ap=.24, add=dict(y=-17*T_[4].inn(t), d=-1.1*T_[5].out(t))))
     S.quad(tex("dusk"), 0, 12, -72, w=220, h=110, dof=False, shade=.75); floor(S, "desk", FY, z=-20, w=160, d=90, shade=.45, haze=.3); pool(S, 0, FY + .04, 0, 24, 16, .55*fl, "eglow"); glow(S, 0, -1.5, -.8, 22, .42*fl, "eglow")
-    for i in range(16): S.quad(tex(("bk_cover", "bingo", "game", "bk_back")[i % 4]), rng(i, -2.6, 2.6, 1)*(1 - .05*i), FY + .25 + .13*i, -.6 + .05*i, w=(2.0, 2.4, 2.6, 2.0)[i % 4], r=(-66 + rng(i, -8, 8), 0, rng(i, -50, 50, 2)), tint=(.62, .40, .26), shade=.8)
+    for i in range(16): S.quad(tex(("bk_cover", "bingo", "game", "bk_cover")[i % 4]), rng(i, -2.6, 2.6, 1)*(1 - .05*i), FY + .25 + .13*i, -.6 + .05*i, w=(2.0, 2.4, 2.6, 2.0)[i % 4], r=(-66 + rng(i, -8, 8), 0, rng(i, -50, 50, 2)), tint=(.62, .40, .26), shade=.8)
     for j, (x, h, s) in enumerate(((-1.4, 6.4, 1), (1.5, 6.8, 2), (0, 9.8, 3))): fire(S, t, x, FY + .4, -.3 + .15*j, h, seed=s, flip=j == 1)
     items = [("bingo", bi + i*.17) for i in range(4)] + [("game", gm + i*.17) for i in range(4)] + [("bk_cover", bk + i*.15) for i in range(6)]
     for i, (n, a) in enumerate(items):
@@ -85,16 +85,16 @@ def s6(S, t):                                                                   
     for i in range(34):                                                              # embers
         q = ((t*.42 + rng(i, 0, 1)) % 1); S.quad(tex("dot"), rng(i, -2.6, 2.6, 1) + 1.6*math.sin(q*6 + i), FY + 2 + 15*q, rng(i, -2, 3, 2), w=.09 + .07*rng(i, 0, 1, 3), tint=(1.0, .55, .18), blend=1, op=(1 - q)*min(1, q*6))
     for i, (x, z, h, n, f) in enumerate(X): person(S, n, x + .12*math.sin(t*1.3 + i), FY + .05*math.sin(t*2.6 + i), z, h, mix(INK, INK, .5*fl), flip=bool(f), sh=.4)
-    lab(S, "ANAHEIM, CALIFORNIA", 0, 7.6, -1, 9.4, t, W(109, "anaheim") - .3, L(110) - .2, c=CREAM, h=1.3, shadow=SHD); hero(S, "STAMP BURNING", 0, 6.0, -1, 9.4, t, W(109, "stamp") - .35, L(110) + .6, c=hexc("#ffb56b"), shadow=SHD)
+    lab(S, "ANAHEIM, CALIFORNIA", 0, 7.6, -1, 9.4, t, W(109, "anaheim") - .3, L(110) - .2, c=CREAM, h=1.3, shadow=SHD); hero(S, "STAMP BURNING", 0, 6.0, -1, 9.4, t, W(109, "stamp") - .35, L(110) + .6, c=CREAM)
 
 def s7(S, t):                                                                         # most of the books were empty
-    op_ = W(111, "one") - .2; em = W(112, "empty") - .35; FY = -7; fl = .85 + .15*math.sin(t*9.1) + .10*math.sin(t*14.3 + 1); o = 176*ez(t, op_, 1.5); w = 4.85; k = ez(t, op_, 1.5)
+    op_ = W(111, "one") - .2; em = W(112, "empty") - .35; FY = -7; fl = .85 + .15*math.sin(t*9.1) + .10*math.sin(t*14.3 + 1); o = 180*ez(t, op_, 1.5); w = 7.0; k = ez(t, op_, 1.5)
     S.camera(rig(t, dict(x=.3, y=-.4, d=14.5, az=-7, el=-6, ro=3), (444.8, 2.4, dict(d=16.6, az=4, ro=0)), (op_ - .1, 1.9, dict(d=18.6, x=0, y=.3, az=-3)), (W(112, "books") - .5, 1.9, dict(d=16.8, y=.2, az=3)), seed=113, ap=.28, add=dict(d=.6*T_[5].inn(t)*-1, x=17*T_[6].out(t))))
     S.quad(tex("desk"), 0, 0, -2, w=70, h=60, dof=False, shade=.42); glow(S, 5.5, -7, -1.8, 30, .5*fl, "eglow"); glow(S, -6, 8, -1.8, 20, .16*fl, "eglow")
-    book(S, G(-3.0*(1 - k) + .05, .4, 0, (0, 0, -4 + 3*k)), w, "bk_blank", o if o < 176 else 176, inside="bk_blank", sh=(.35, -.45, 36, .6))
+    book(S, G(.05, mix(2.6, -.4, k), 0, (0, 0, -4 + 3*k)), w, "blank", o, sh=(.35, -.45, 36, .6))
     for i in range(5):
         a = SNAP((t - em + .1 - i*.07)/.5)
-    hero(S, "EMPTY", 0, 6.7, .8, 7.6, t, em, c=CREAM, shadow=SHD); dateline(S, "TIME MAGAZINE, 1966", 0, -6.6, .8, t, W(111, "time"), w=7.4)
+    hero(S, "EMPTY", 0, 6.95, .8, 7.0, t, em, c=CREAM, shadow=SHD); dateline(S, "TIME MAGAZINE, 1966", 0, -6.75, .8, t, W(111, "time"), w=7.4)
     for i in range(22): q = ((t*.35 + rng(i, 0, 1)) % 1); S.quad(tex("dot"), rng(i, -5, 6, 1) + 1.2*math.sin(q*6 + i), -10 + 20*q, 1 + 4*rng(i, 0, 1, 2), w=.10 + .08*rng(i, 0, 1, 3), tint=(1.0, .55, .18), blend=1, op=.9*(1 - q)*min(1, q*6))
 
 def s8(S, t):                                                                         # the company's answer; and the size of the climb

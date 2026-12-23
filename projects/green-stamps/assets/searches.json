@@ -536,14 +536,21 @@
    "card payment terminal",
    "contactless payment",
    "credit cards wallet",
-   "cash wallet dollars"
+   "cash wallet dollars",
+   "blank bank card",
+   "contactless payment card",
+   "chip bank card front",
+   "card payment terminal contactless"
   ],
   "answered": [
    "flickr",
    "smithsonian"
   ],
-  "silent": {},
-  "hits": 59,
+  "silent": {
+   "commons": "overloaded right now, ask it again in a minute",
+   "openverse": "its limit is used up, open again in 3 h 33 min"
+  },
+  "hits": 127,
   "last": "2026-12-23"
  },
  "olive jar": {
@@ -871,6 +878,34 @@
    "loc": "HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=30)"
   },
   "hits": 14,
+  "last": "2026-12-23"
+ },
+ "price tag and cash": {
+  "queries": [
+   "supermarket shelf price tags",
+   "hand holding dollar bills cash",
+   "electronic shelf label price",
+   "cash wallet dollars hand"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 61,
+  "last": "2026-12-23"
+ },
+ "modern shoppers": {
+  "queries": [
+   "woman back supermarket aisle shopping cart",
+   "people waiting line checkout supermarket back",
+   "shopper grocery store walking away",
+   "customer standing at supermarket checkout"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 49,
   "last": "2026-12-23"
  }
 }

@@ -47,16 +47,18 @@ def build_all():
     for n in ("cream", "kraft", "cool", "night", "dim", "sky", "dusk", "ledger", "desk", "wood", "counter", "road", "ground"): I(n, "ex_" + n, .7 if n != "ledger" else 1., 0)
     I("plank", "ex_plank", .8, 40); I("bookedge", "ex_bookedge", 1., 40); I("wall46", None, 1., 40)
     # groceries of 1942, 1955, 1957 and 1965, cut from photographs and newspaper advertisements
-    for n, f, s in (("can1", "g_juice", .7), ("can2", "g_tom", .7), ("can3", "g_orange", .7), ("milk", "g_two", .8), ("cereal", "g_box2", .8), ("soap", "g_box", .8), ("bread", "g_deal", .8), ("catsup", "g_catsup", .5), ("nut", "g_nut", .7), ("bag", "p_bag", .7), ("bags", "p_bags", .8), ("cl_milk", "cl_milk", .8), ("cl_oats", "cl_oats", .8), ("cl_jell", "cl_jell", .8), ("cl_sugar", "cl_sugar", .8)): I(n, f, s, 70, contrast=.22, gamma=1.15)
-    I("glass", "p_glass", .8, 70, gamma=1.35)
-    for n, s in dict(pot=1., cup=.6, olives=.9, lamp=.9, lamp_on=.9, beaker=.6, crate=.7, till=.7, plate=.8, house=.35, scale_post=.8, scale_beam=.8, scale_pan=.8, sparks=.8, coin50=.9, coin50b=.7, coin10=.9, coin10b=.7, coin5=.7, coin5b=.7, coin1=.9, coin1b=.7).items(): I(n, "p_" + n, s, 70)
-    I("till_open", "ph_register", .55, 60); I("shop", "s_shop", .6, 40); I("roofsign", "s_roof", .7, 40); I("sign_sh", "r_sign", .6, 60); I("reader", "r_reader", .7, 60); I("phonepay", "r_phonepay", .8, 60); I("eshelf_photo", "esl_photo", .8, 20)
-    for n in "ab": I(f"store_{n}_on", "s_" + n, .75, 70); I(f"store_{n}_off", "s_" + n, .75, 70, gain=.26)
+    for n, f, s in (("can1", "g_juice", .7), ("can2", "g_tom", .7), ("can3", "g_orange", .7), ("milk", "g_two", .8), ("cereal", "g_box2", .8), ("soap", "g_box", .8), ("deal", "g_deal", .8), ("catsup", "g_catsup", .5), ("nut", "g_nut", .7), ("bag", "p_bag", .7), ("bags", "p_bags", .8), ("cl_milk", "cl_milk", .8), ("cl_oats", "cl_oats", .8), ("cl_jell", "cl_jell", .8), ("cl_sugar", "cl_sugar", .8)): I(n, f, s, 70, contrast=.30, gamma=1.15, gain=.80)
+    I("olives", "p_olives", .9, 70, sat=.55); I("glass", "p_glass", .8, 70, gamma=1.35)
+    I("bread", "r_bread", .9, 70, sat=.12, contrast=.2, gain=.95)
+    for n, s in dict(pot=1., cup=.6, lamp=.9, lamp_on=.9, beaker=.6, till=.7, plate=.8, house=.45, scale_post=.8, scale_beam=.8, scale_pan=.8, sparks=.8, coin50=.9, coin50b=.7, coin10=.9, coin10b=.7, coin5=.7, coin5b=.7, coin1=.9, coin1b=.7).items(): I(n, "p_" + n, s, 70)
+    I("crate", "p_crate", .7, 70, gain=.74, contrast=.15)
+    I("till_open", "ph_register", .55, 60); I("shop", "s_shop", .6, 40); I("roofsign", "s_roof", .7, 40); I("sign_sh", "r_sign", .6, 60); [I("m_" + n, None, .9, 0) for n in ("card", "card2", "tag", "cash", "cash2")]; [I("m_" + n, None, .7, 60) for n in ("shopper", "man")]
+    for n in "ab": I(f"store_{n}_on", "s_" + n, .75, 70, sat=.1); I(f"store_{n}_off", "s_" + n, .75, 70, gain=.26, sat=.1)
     for n in ("green", "green2", "ten", "fifty", "tens", "gold", "top", "blue", "plaid"): I("st_" + n, None, .8, 40)
     I("st_sheet", None, .6, 60); [I("doc_" + n, None, .8, 60) for n in ("eagle", "lion", "crown")]
-    for n in ("full_a", "full_b", "blank_a", "blank_b", "one_a", "one_b", "cover"): I("bk_" + n, None, .62, 60)
-    for n in ("tag_gift", "tag_blank", "tag_3", "tag_cent", "tag_store", "receipt", "receipt_back", "bill", "rep295", "rep147", "rep169", "repnm", "repnber", "notice", "news", "quote", "sign0", "sign1", "sign2", "sticker", "folder", "bingo", "game", "survey", "dollar", "eshelf", "banner", "banner2", "week1", "week2", "week3", "week4", "week5", "shelfblank", *(f"shelf{i}" for i in range(8))): I(n, "pp_" + n, .8 if n not in ("notice", "banner", "banner2") else 1., 60)
-    for n in ("cl_chops", "cl_orange", "cl_coffee", "cl_coupon1", "cl_coupon2", "cl_shield", "ad_head", "ad_who", "ad_dont", "ad_page", "nat_page", "nat_head"): I(n, None, .7, 40)
+    for n in ("full_a", "full_b", "blank_a", "blank_b", "one_a", "one_b", "gap_b", "cover"): I("bk_" + n, None, .62, 60)
+    for n in ("tag_gift", "tag_blank", "tag_3", "tag_cent", "tag_store", "receipt", "receipt_back", "bill", "rep295", "rep147", "rep169", "repnm", "repnber", "notice", "news", "quote", "sign0", "sign1", "sign2", "sticker", "folder", "bingo", "game", "survey", "dollar", "eshelf", "banner", "banner2", "week1", "week2", "week3", "week4", "week5", "shelfblank", *(f"shelf{i}" for i in range(10))): I(n, "pp_" + n, .8 if n not in ("notice", "banner", "banner2") else 1., 60)
+    for n in ("cl_chops", "cl_orange", "cl_coffee", "cl_coupon1", "cl_coupon2", "cl_shield", "ad_head", "ad_who", "ad_dont", "ad_page", "ad_always1", "ad_always2", "nat_page", "nat_head"): I(n, None, .7, 40)
     I("ph_puck", None, .8, 60); I("ph_stamps", None, 1., 60); I("ph_customer", None, 1., 60, sat=.45)
     for n, s in dict(pair=1., checkout_bg=.55, counter_bg=.75, clerk=.8, head=.7, cart=.7, coat=.7, aisle=.8, shelf=.8, floor=.8, front=.9, wald=.9, line=.8, carts=.8, bags=.8, produce=.8, home=.8, aerial=.9, court=.5, till=.8).items(): I("ph_" + n, None, s, 0 if n in ("checkout_bg", "counter_bg", "aisle", "shelf", "floor", "front", "wald", "court", "aerial", "line", "carts", "bags", "produce", "home", "till") else 60, sat=.30)
     for c, f in SIL.items(): I("sil_" + c, f, .6, 90)
@@ -83,8 +85,8 @@ def _skip0(q):                                                                  
 if not getattr(Stage, "_skip0", False): Stage.quad = _skip0(Stage.quad); Stage._skip0 = True
 def floor(S, n, y, z=-4, w=44, d=30, haze=.5, op=1., **k):
     """Lies flat. Built from strips, so the part behind the camera can be left out."""
-    m = 30; q = tex(n); Z = np.linspace(z - d/2, z + d/2, m + 1); P = np.array([(x, y, zz) for zz in Z for x in (-w/2, w/2)], "f8"); uv = np.array([(u, i/m) for i in range(m + 1) for u in (0, 1)], "f4"); dd = -((P - S.C) @ S.R.T)[:, 2]
-    T = [tr for i in range(m) for tr in ((2*i, 2*i + 1, 2*i + 3), (2*i, 2*i + 3, 2*i + 2)) if min(dd[j] for j in tr) > .3]
+    m = 45; mx = 40; q = tex(n); Z = np.linspace(z - d/2, z + d/2, m + 1); X = np.linspace(-w/2, w/2, mx + 1); P = np.array([(x, y, zz) for zz in Z for x in X], "f8"); uv = np.array([(j/mx, i/m) for i in range(m + 1) for j in range(mx + 1)], "f4"); dd = -((P - S.C) @ S.R.T)[:, 2]; K = mx + 1
+    T = [tr for i in range(m) for j in range(mx) for tr in ((K*i + j, K*i + j + 1, K*i + K + j + 1), (K*i + j, K*i + K + j + 1, K*i + K + j)) if min(dd[k_] for k_ in tr) > .3]
     if T: S.add(q, P, uv, T, op=op, dof=False, **k)
     if haze: S.quad(tex("blob"), 0, y + .6, z - d/2 + 5, w=w*1.6, h=13, op=haze, dof=False)
 def glow(S, x, y, z, w, op, n="glow"): S.quad(tex("glow" if n == "gglow" else n), x, y, z, w=w, h=w, blend=1, op=op, dof=False)
@@ -95,11 +97,12 @@ def stand(S, n, x, y, z, h, rz=0, sh=.55, w=None, ry=0, lift=0, spread=1.25, **k
     ww = w or wid(n, h); s = max(0., 1 - lift/3.); o = sh*k.get("op", 1)*s
     if o > .01: S.quad(tex("blob"), x + ww*.08 + lift*.1, y + .02, z + .1, w=ww*spread*(1 + lift*.12), h=max(.5, ww*.55), r=(-90, 0, 0), op=o)
     return S.quad(tex(n), x, y + lift, z, h=h, anchor=(.5, 1), r=(0, ry, rz), **k)
+MID = dict(hero=.43, info=.365, voice=.30, mono=.355)                                  # half the height of the letters: y is the middle of the line
 _SHD = {True: dict(hero=(.1, -.16, 20, .65), info=(.05, -.06, 14, .6), voice=(.06, -.09, 14, .9)), False: dict(voice=(.05, -.08, 8, .3))}          # shadows of the reference, on dark and on light
 def lab(S, s, x, y, z=1, w=5., t=0, t0=0, out=None, c=INK, role="info", h=.62, fn=None, al="c", shadow=0, **k):
     """A label. h: largest letter size. Never smaller than .45 on screen. Colour: INK, CREAM or RED (REDL on dark)."""
     wd = textw(s, role, w, height=h, align=al); sh = _SHD[c in (CREAM, REDL)].get(role) if shadow == 0 else shadow
-    S.word(wd, x, y - wd.em*.34, z, fn=(fn or rise)(t, t0, wd.em, out=out), tint=c, shadow=sh, **k); return wd
+    S.word(wd, x, y - wd.em*MID[role], z, fn=(fn or rise)(t, t0, wd.em, out=out), tint=c, shadow=sh, **k); return wd
 def heroh(s, w): return 1.95*w/sum(.55 if ch in "1.,I :'" else 1. for ch in s)            # Anton is narrow: short words would grow far taller than their place
 def hero(S, s, x, y, z=1, w=8., t=0, t0=0, out=None, c=INK, h=99, al="c", **k): return lab(S, s, x, y, z, w, t, t0, out, c, "hero", min(h, heroh(s, w)), None, al, **k)
 def voice(S, s, x, y, z=1, w=6., t=0, t0=0, out=None, c=INK, h=99, **k): return lab(S, s, x, y, z, w, t, t0, out, c, "voice", h, focusin, **k)
@@ -114,7 +117,7 @@ def digits(S, s, x, y, z, em, c=INK, op=1., al="c", role="hero", blur=0, shadow=
     """A number that may change every frame: every figure keeps its own cell, so nothing jitters."""
     d0 = text("0", role, em).w; w = [d0*(1.0 if ch.isdigit() and ch != "1" else 0) or text(ch, role, em).w + (.04*em if ch == "1" else 0) if ch != " " else .25*em for ch in s]; X = x - {"c": sum(w)/2, "l": 0, "r": sum(w)}[al]; sh = _SHD[c in (CREAM, REDL)].get(role) if shadow == 0 else shadow
     for ch, a in zip(s, w):
-        if ch != " ": S.word(text(ch, role, em), X + a/2, y - em*.34, z, tint=c, op=op, blur=blur, shadow=sh, **k)
+        if ch != " ": S.word(text(ch, role, em), X + a/2, y - em*MID[role], z, tint=c, op=op, blur=blur, shadow=sh, **k)
         X += a
     return sum(w)
 
@@ -165,7 +168,7 @@ def tag(S, n, x, y, z, h=6., rz=0, ry=0, string=None, back="tag_blank", sh=(.25,
 def swing(t, t0, a, per=1.9, dec=1.1): return 0 if t < t0 else a*math.sin((t - t0)*2*math.pi/per)*math.exp(-(t - t0)*dec)*min(1, (t - t0)*4)
 
 # ---------- people: shoppers of 1942, 1957 and 1965, from behind or from the side, none of them named ----------
-SIL = dict(a="w_floral", b="w_man", c="w_back", d="w_queue", e="w_coat", g="ph_customer")
+SIL = dict(a="w_floral", b="w_man", c="w_back", d="w_queue", e="w_coat", g="w_queue")
 def person(S, n, x, y, z, h, c=CREAM, flip=False, sh=.5, lift=0, rz=0, saver=None, **k):
     """c: how much light falls on the person (its brightness counts). SAVER, or a mix with it: a real stamp is laid on them."""
     c = np.array(c); g = clamp((c[1] - c[0]*1.05)/max(1e-6, c[1])) if c[1] > .2 and c[2] < c[1]*.6 and c[0] < c[1]*.8 else 0.; g = g if saver is None else saver; l = max(.30, min(1., (float(c.max()) if g else float(c @ [.21, .72, .07]))**.45*1.04)); P = stand(S, "sil_" + n, x, y, z, h, tint=(l, l, l), flip=flip, sh=sh, lift=lift, rz=rz, **k)
