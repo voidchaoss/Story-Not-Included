@@ -2,7 +2,7 @@
 
   python images.py index                                     once per machine: what the Flickr and Smithsonian pictures show (setup.sh does this)
   python images.py search "supermarket checkout" --project P --shot "shopper at the till" --sheet hits.jpg [--in loc,flickr] [--max 8]
-  python images.py get loc:2017657526 flickr:24197167113 --out P/assets/raw          originals plus credits.json
+  python images.py get loc:2017657526 loc:afc1991022_01035@30 flickr:24197167113 --out P/assets/raw    (@30: picture 30 of a roll) originals plus credits.json
   python images.py sheet P/assets/raw --out sheet.jpg                                all of them on one page, to look at
   python images.py verify P                                                          reads each licence again at its source and records it
   python images.py verify P loc_2017657526.tif --basis "..." --page URL              when a person has to read the rights: what you found, and where
@@ -61,8 +61,12 @@ def loc_item(x):
     return d
 def loc(q, n): return [{**loc_item(x), "thumb": next((u for u in x.get("image_url", []) if "_150px" not in u), "")} for x in ask("https://www.loc.gov/photos/", q=q, fo="json", c=max(n * 2, 10), fa="online-format:image")["results"] if "/item/" in x.get("id", "")][:n]
 def loc_get(i):
-    j = ask(f"https://www.loc.gov/item/{i}/", fo="json"); F = [f for r in j.get("resources", []) for g in r.get("files", []) for f in (g if isinstance(g, list) else [g]) if str(f.get("mimetype", "")).startswith("image/") and "gif" not in f["mimetype"]]; T = [f for f in F if f["mimetype"] == "image/tiff"]; J = [f for f in F if f["mimetype"] != "image/tiff"]; big = lambda f: int(f.get("width") or 0) * int(f.get("height") or 0)
-    ok = [f for f in T if big(f) >= 6e6]; f = max(J, key=big) if J and (big(max(J, key=big)) > 3e6 or not T) else min(ok, key=lambda f: int(f.get("size") or 9e9)) if ok else max(T, key=big); return f["url"], loc_item({**j["item"], "id": i})
+    i, _, frame = i.partition("@"); j = ask(f"https://www.loc.gov/item/{i}/", fo="json"); G = [g if isinstance(g, list) else [g] for r in j.get("resources", []) for g in r.get("files", [])]; G = [g for g in G if any(str(f.get("mimetype", "")).startswith("image/") for f in g)]      # one group of files for each frame of a roll or page of an album
+    if not G: raise ValueError("the library shows no picture file for this item, only its record")
+    if not 1 <= int(frame or 1) <= len(G): raise ValueError(f"this item has {len(G)} pictures, there is no number {frame}")
+    if len(G) > 1: print(f"loc:{i} has {len(G)} pictures, this is number {frame or 1}. Others: loc:{i}@2 to @{len(G)}, to be seen on https://www.loc.gov/item/{i}/")
+    F = [f for f in G[int(frame or 1) - 1] if str(f.get("mimetype", "")).startswith("image/") and "gif" not in f["mimetype"]]; T = [f for f in F if f["mimetype"] == "image/tiff"]; J = [f for f in F if f["mimetype"] != "image/tiff"]; big = lambda f: int(f.get("width") or 0) * int(f.get("height") or 0)
+    ok = [f for f in T if big(f) >= 6e6]; f = max(J, key=big) if J and (big(max(J, key=big)) > 3e6 or not T) else min(ok, key=lambda f: int(f.get("size") or 9e9)) if ok else max(T, key=big); return f["url"], {**loc_item({**j["item"], "id": i}), "id": f"loc:{i}" + (f"@{frame}" if frame else "")}
 
 def met_item(d): return dict(id=f"met:{d['objectID']}", title=clean(d["title"]), date=clean(d.get("objectDate")), by=clean(d.get("artistDisplayName")) or "Unknown", rights="CC0 (Met Open Access)" if d.get("isPublicDomain") else "NOT FREE", page=d.get("objectURL", ""), kind="photo" if re.search("photograph", str(d.get("classification")) + str(d.get("medium")), re.I) else "art" if re.search("painting|drawing|print", str(d.get("classification")), re.I) else "photo")
 def met(q, n):
@@ -213,7 +217,7 @@ def search(o):
                 v, w = rights.verdict({**r, "verified": {"basis": r["ground"]} if r.get("ground") else None}); odd = rights.unreal(r); hits += v != "no" and not odd; look += [r] if v != "no" and r.get("thumb") else []
                 print(f"{r['id']}  [{v.upper()}]{' NOT A PHOTOGRAPH? (' + odd + ')' if odd else ' ARTWORK' if r.get('kind') == 'art' else ' DOCUMENT' if r.get('kind') == 'scan' else ''} {r.get('size', '')}\n    {r['title'][:170]} | {r['date']} | {r['by'][:60]}\n    {r['rights'][:150]} | {r['page']}")
     if o.sheet and look: tiles([(f"{r['id']} {r.get('size', '')}", thumb(r)) for r in look], o.sheet)
-    if o.project and o.shot: e = rights.log(o.project, o.shot, q, list(seen), silent, hits); print(f"\nShot '{o.shot}': {len(e['queries'])} wordings, {len(e['answered'])} libraries answered, {e['hits']} usable hits so far")
+    if o.project and o.shot: e = rights.log(o.project, o.shot, q, list(seen), silent, hits); print(f"\nShot '{o.shot}': {len(e['queries'])} wordings, {len(e['answered'])} libraries answered, {e['hits']} results so far. Look at them: a result is not yet a picture that fits")
 def pixels(b):
     from PIL import Image; Image.MAX_IMAGE_PIXELS = None; w, h = Image.open(io.BytesIO(b)).size; return f"{w}x{h}" + (", SMALL: only for something small in the frame" if max(w, h) < 900 else "")
 def get(o):
