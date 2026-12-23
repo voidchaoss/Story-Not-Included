@@ -1,7 +1,7 @@
 # Who Really Paid for Green Stamps
 
-**Stage now:** 4 Production (pictures and storyboard done, animation next)
-**Waiting for:** nothing. Next stop: the rough preview, for the user's approval
+**Stage now:** 4 Production, checkpoint "rough preview" (animation, sound and mix done)
+**Waiting for:** the user's approval of the rough preview, then the final render
 
 | | |
 |---|---|
@@ -16,7 +16,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 | Checkpoint | Version shown, date | Result, in the user's words |
 |---|---|---|
 | Script | Version 1, 2026-12-23 | approved, 2026-12-23: "Approve, I make both" |
-| Rough preview | | |
+| Rough preview | Version 1, 2026-12-23 | |
 | Final video | | |
 | Publishing package | | |
 
@@ -26,7 +26,7 @@ Asked together with the script approval. "Own" means the user makes and sends it
 | | Choice: own / built-in | Chosen on, in the user's words | File, and its state |
 |---|---|---|---|
 | Voice | own | 2026-12-23: "Approve, I make both" | received 2026-12-23. `originals/narration.flac`, 255.4 s, 24 kHz, clean. One slip at 18.5 s: "one little grown stamp". Patched with the user's own "Green" from another line. **Tell the user and offer a new take of that line.** 13 pauses lengthened (`make/voice_edit.py`), film voice 265.3 s |
-| Music | own (Suno) | 2026-12-23: "Approve, I make both" | received 2026-12-23. `originals/background-music.flac`, 230.9 s, C minor, about 92 BPM. Shorter than the film: silences and a repeat are planned in the mix |
+| Music | own (Suno) | 2026-12-23: "Approve, I make both" | received 2026-12-23. `originals/background-music.flac`, 230.9 s, C minor, about 92 BPM. Shorter than the film: so it stops after "So who?", at "But hold on" and through chapter 4 (173 to 195 s), and about 6 s of it are heard twice. Placement is at the end of `mix.py`. Never sped up |
 
 Built-in voice: which `voices/N.wav`, so that later films can keep the same narrator:
 
@@ -34,13 +34,14 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - Keep, because the user liked it:
 - Look: bottle green `#10291f` (dark `#0a1a14`), cream paper `#eee4ce`, stamps in green ink `#0e4828`, photographs black and white with tint (.98, 1, .95) and contrast +.12. Report cover keeps its yellow. Recurring objects: the coffee pot, the strip of stamps, the receipt
 - Type: the reference typography, unchanged. Only if the user asked for something else, in their words:
-- Pictures that are not real, each with its reason, and whether the user has seen them: the stamp book page, laid out from a photographed stamp, because no free photograph of a book was found. Not seen yet
+- Pictures that are not real, each with its reason, and whether the user has seen them: the stamp book page, laid out from a photographed stamp, because no free photograph of a book was found. Three outlines of people were completed where the photo ended. 90.4% of the picture area over time is real (audit, 2026-12-23). Shown with preview 1
 - Length: 4:25 instead of 5:00, because the voiceover is 4:15. Tell the user at the preview
 
 ## Files
 - `script.txt`: spoken words only, version 1, 683 words
 - `script.md`: the package for the user: script, direction table, delivery instructions, Suno prompt, sources, pictures
 - `shots.md`, `storyboard.md`: pictures and scenes. `make/`: scripts that rebuild voice, cutouts, prints and pages
+- `clips.py`, `mix.py`: every sound and its reason. `SOUND_CREDITS.md`: all recordings are CC0. `CREDITS.md`: all pictures
 - `research.md`: fact ledger with sources. Fact numbers in `script.md` point here
 
 ## Open points
