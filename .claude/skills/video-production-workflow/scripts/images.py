@@ -12,7 +12,7 @@
 
 LIBRARIES  Without a key: flickr (10 million photographs without copyright, everyday life of today above all, up to 1024 px), loc and commons (history, places,
            people), nasa, met and smithsonian (objects), wellcome (medicine, science, trades), europeana (Europe's archives)
-           With a free key: pexels (PEXELS_API_KEY), pixabay (PIXABAY_API_KEY), unsplash (UNSPLASH_ACCESS_KEY): stock photography in full size
+           With a free key, set by the user in the environment's settings: pexels (PEXELS_API_KEY), pixabay (PIXABAY_API_KEY), unsplash (UNSPLASH_ACCESS_KEY): stock photography in full size
            Only when named with --in: openverse (800 million pictures, credit often due, but only 10 searches a day). Keep it for the hardest shots
 Use two to four plain words. The libraries match words, not meaning: try the thing, the action, the place, the period and other names for it.
 Every search with --project and --shot is written down: audit.py lets something be rendered or drawn only after a real search for that shot.
@@ -82,7 +82,10 @@ def com_item(p):
     return d
 def com(**k): return ask("https://commons.wikimedia.org/w/api.php", action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|size", **k).get("query", {}).get("pages", {}).values()
 SHARE = "-haswbstatement:" + "|".join("P275=" + x for x in "Q18199165 Q14946043 Q19068220 Q19113751".split())     # leaves out share-alike 4.0, 3.0, 2.0, 2.5
-def commons(q, n): return [x for x in ({**com_item(p), "thumb": p["imageinfo"][0].get("thumburl")} for p in com(generator="search", gsrnamespace=6, gsrsearch=f"{q} filetype:bitmap {SHARE}", gsrlimit=min(50, n * 3), iiurlwidth=500)) if rights.verdict(x)[0] != "no"][:n]
+def commons(q, n):
+    try: return commons_ask(q, n, SHARE, n * 3)
+    except Busy: return commons_ask(q, n, "", 50)                                # the filter is hard work for a busy server: sort them out here instead
+def commons_ask(q, n, sift, get): return [x for x in ({**com_item(p), "thumb": p["imageinfo"][0].get("thumburl")} for p in com(generator="search", gsrnamespace=6, gsrsearch=f"{q} filetype:bitmap {sift}".strip(), gsrlimit=min(50, get), iiurlwidth=500)) if rights.verdict(x)[0] != "no"][:n]
 def commons_get(i): p = next(iter(com(pageids=i))); return p["imageinfo"][0]["url"], com_item(p)
 
 OV = "https://api.openverse.org/v1/images/"
@@ -120,7 +123,7 @@ def si_part(path):
 def si_rows(where, args, n):
     import duckdb
     if not os.path.exists(SIINDEX): raise NoIndex()
-    c = duckdb.execute(f"select * from read_parquet('{SIINDEX}') where {where} limit {n}", args); k = [x[0] for x in c.description]; return [dict(zip(k, r)) for r in c.fetchall()]
+    c = duckdb.connect().execute(f"select * from read_parquet('{SIINDEX}') where {where} limit {n}", args); k = [x[0] for x in c.description]; return [dict(zip(k, r)) for r in c.fetchall()]
 def smithsonian(q, n):
     W = stems(q); hit = " + ".join("regexp_matches(say, ?)::int" for _ in W); return si_rows(f"{hit} = {len(W)} order by length(say)", ["\\b" + w for w in W], n)
 def smithsonian_get(i): d = si_rows("id = ?", ["smithsonian:" + i], 1)[0]; d.pop("say"); return d.pop("file"), d
@@ -173,7 +176,7 @@ def fl_look(page):
 def fl_rows(where, args, n):
     import duckdb
     if not os.path.exists(FLINDEX + "/ready"): raise NoIndex()
-    return duckdb.execute(f"select page, any_value(say) say, {where}", args).fetchmany(n)
+    return duckdb.connect().execute(f"select page, any_value(say) say, {where}", args).fetchmany(n)
 def stems(q): return [w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in re.findall(r"[a-z0-9]+", q.lower()) if w not in "a an the of in on at with and or to for from by".split()]
 def flickr(q, n):
     W = stems(q); hit = " + ".join("(say like ?)::int" for _ in W); A = [f"% {w}%" for w in W]
@@ -208,7 +211,7 @@ def search(o):
             print(f"== {s}: {len(R)} shown"); seen[s] = len(R)
             for r in R:
                 v, w = rights.verdict({**r, "verified": {"basis": r["ground"]} if r.get("ground") else None}); odd = rights.unreal(r); hits += v != "no" and not odd; look += [r] if v != "no" and r.get("thumb") else []
-                print(f"{r['id']}  [{v.upper()}]{' NOT A PHOTOGRAPH? (' + odd + ')' if odd else ''} {r.get('size', '')}\n    {r['title'][:170]} | {r['date']} | {r['by'][:60]}\n    {r['rights'][:150]} | {r['page']}")
+                print(f"{r['id']}  [{v.upper()}]{' NOT A PHOTOGRAPH? (' + odd + ')' if odd else ' ARTWORK' if r.get('kind') == 'art' else ' DOCUMENT' if r.get('kind') == 'scan' else ''} {r.get('size', '')}\n    {r['title'][:170]} | {r['date']} | {r['by'][:60]}\n    {r['rights'][:150]} | {r['page']}")
     if o.sheet and look: tiles([(f"{r['id']} {r.get('size', '')}", thumb(r)) for r in look], o.sheet)
     if o.project and o.shot: e = rights.log(o.project, o.shot, q, list(seen), silent, hits); print(f"\nShot '{o.shot}': {len(e['queries'])} wordings, {len(e['answered'])} libraries answered, {e['hits']} usable hits so far")
 def pixels(b):

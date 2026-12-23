@@ -4,6 +4,8 @@ The user chose one video as the definitive guide for type: "Woven by Hand", 9:16
 
 **These are the only fonts, in every film.** No other typeface, no lookalike, no extra weight, no "more fitting" font for a topic, a period or a mood. A viewer should recognise the channel by its letters alone. What makes films different from each other is their pictures, places and story, not their type.
 
+The video is the guide for **type only**. Its rings, keypad and needle were rendered in 3D, before the user asked for real photographs. For pictures follow `images.md`.
+
 ## The four fonts
 
 | Role | Font | Set as | Used for |

@@ -56,6 +56,8 @@ Record every approval in `P/PROJECT.md` with the date and their words.
 
 **A new topic:** go to stage 1. Copy `<skill>/assets/starter/PROJECT.md` into the new project folder once you have the answers.
 
+**The user brings their own script:** the stages stay the same. Ask for the orientation, take the duration from the script (`voice.py plan`), check every claim as in stage 2, and return their script with only the corrections the facts require, marked, together with the delivery instructions, the music prompt and the voice and music choices. Suggest other improvements separately, do not rewrite their words.
+
 If there is no way to save files, keep the same status block at the end of each message, so the user can paste it into a new conversation.
 
 ---
