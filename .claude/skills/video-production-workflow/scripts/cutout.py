@@ -2,7 +2,7 @@
 
   python cutout.py photo.jpg --out assets/cut/lander                      automatic cutout (BiRefNet)
   python cutout.py photo.jpg --out assets/cut/lander --box .1,0,.8,.9     only this part of the photo (left, top, right, bottom, 0 to 1)
-  python cutout.py print.jpg --out assets/cut/weaver --poly ".2,.1 .7,.15 .8,.9 .1,.95" [--soft 4]   hand-drawn outline, for engravings and busy pictures
+  python cutout.py print.jpg --out assets/cut/weaver --poly ".2,.1 .7,.15 .8,.9 .1,.95" [--soft 4]   hand-drawn outline, for engravings and busy pictures. Corners come out round: write a point twice to keep it sharp
   options: --max 2600 (longest side), --edge 10 (paper edge in px), --edge-color "#f6ecd9", --keep-largest (drop stray bits)
 
 Always look at OUT_check.jpg: the cutout on blue and on white, with a warning if it touches the picture's border.
@@ -32,4 +32,4 @@ v = np.hstack([o_[..., :3] * al + np.array(bg) * (1 - al) for bg in ((200, 90, 3
 print(f"{o.out}.webp {o_.shape[1]}x{o_.shape[0]}, solid {(al > .95).mean() * 100:.0f}%, half-clear {((al > .05) & (al < .95)).mean() * 100:.1f}%" + (f" | cut off at the {', '.join(B)}: hide that side behind something or off the frame" if B else ""))
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]; import rights
 root, src = rights.project_of(o.out), os.path.basename(o.src)
-if root: C = rights.credits(root); print("origin recorded:", rights.record(root, os.path.relpath(os.path.abspath(o.out) + ".webp", os.path.join(root, "assets")), kind=C.get(src, {}).get("kind", "photo"), **{"from": [src]}) if src in C else f"NOT recorded: {src} is not in credits.json. Download it with images.py get")
+if root: C = rights.credits(root); print("origin recorded: " + rights.record(root, os.path.relpath(os.path.abspath(o.out) + ".webp", os.path.join(root, "assets")), kind=C.get(src, {}).get("kind", "photo"), **{"from": [src]}) if src in C else f"NOT recorded: {src} is not in credits.json. If it is a download, fetch it with images.py get. If you retouched or joined downloads, name them: images.py origin PROJECT {os.path.relpath(os.path.abspath(o.out), os.path.join(root, 'assets'))} --from RAW FILES")

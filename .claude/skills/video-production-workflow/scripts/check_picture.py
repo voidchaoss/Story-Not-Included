@@ -11,6 +11,7 @@ while True:
     ok, i = C.read()
     if not ok: break
     i = cv2.cvtColor(cv2.resize(i, None, fx=q, fy=q, interpolation=cv2.INTER_AREA), 6); i[:26, :110] = i[26:52, :110]; G.append(cv2.GaussianBlur(i, (0, 0), 1.6))
+len(G) > 1 or sys.exit(f"{sys.argv[1]} has no picture in it. Render the preview again and read its messages.")
 D = cv2.DISOpticalFlow_create(1); V = []; k = 1080 / 320
 for a, b in zip(G, G[1:]):
     f = D.calc(a, b, None); g = cv2.magnitude(cv2.Sobel(a, 5, 1, 0), cv2.Sobel(a, 5, 0, 1)); e = g > np.percentile(g, 70); V.append((*(np.median(f[..., c][e]) * k for c in (0, 1)), np.median(np.hypot(f[..., 0], f[..., 1])[e]) * k, np.abs(a.astype("f4") - b).mean(), np.percentile(g, 97)))

@@ -130,7 +130,7 @@ python scripts/cutout.py P/assets/raw/engraving.jpg --out P/assets/cut/weaver --
 ```
 
 - Look at every `_check.jpg`, on blue and on white: halos, missing fingers, leftover background, holes that should be see-through (handles, wheels, between arm and body).
-- The model handles photographs well. Prints and crowded pictures need `--poly`, an outline of 15 to 40 points read off the picture.
+- The model handles photographs well. Prints and crowded pictures need `--poly`, an outline of 15 to 40 points read off the picture. Its corners come out round. For a sharp one, such as a roof, write the point twice.
 - A cutout that runs off the photo's edge gives a straight cut. Hide it behind another layer or place it at the frame edge.
 - Separate what must move: head, arm, lid, wheel. Fill in what the moving part uncovers from the same photograph.
 - Backgrounds must continue behind the subject, because camera moves expose the gap. Use a second photograph without the subject, a real wall, paper or sky, or fill it in from its surroundings.

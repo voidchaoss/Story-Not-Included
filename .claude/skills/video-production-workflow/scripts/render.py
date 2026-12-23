@@ -46,7 +46,11 @@ def run(o, short, sub, crf, clock, final):
     ok = subprocess.run([sys.executable, os.path.join(HERE, "audit.py"), o.project]).returncode == 0
     if final and not ok: raise SystemExit("No final render: the film breaks the user's rules on type or pictures, see above.")
     m, kit = film(o.project, short); N = round(m.DUR * m.FPS); audio = o.audio or os.path.join(o.project, "mix.wav"); h = hashlib.sha256(f"{short} {sub} {clock}".encode())
-    if not os.path.exists(audio): raise SystemExit(f"No sound at {audio}. Make the mix first, or pass --audio.")
+    if o.silent and not final:
+        import wave
+        audio = os.path.join(o.project, ".render", "silent.wav"); os.makedirs(os.path.dirname(audio), exist_ok=True)
+        with wave.open(audio, "wb") as q: q.setnchannels(2); q.setsampwidth(2); q.setframerate(48000); q.writeframes(bytes(4 * round(m.DUR * 48000)))
+    if not os.path.exists(audio): raise SystemExit(f"No sound at {audio}. Make the mix first, or pass --audio. To see only the motion, pass --silent (never for the user's preview).")
     code = [f for f in sorted(os.listdir(o.project)) if f.endswith((".py", ".json"))]
     for f in code: h.update(open(os.path.join(o.project, f), "rb").read()) if f != "mix.py" else None
     for d, _, fs in sorted(os.walk(os.path.join(o.project, "assets"))):
@@ -91,7 +95,7 @@ def verify(path, m=None, kit=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("do", choices=["sheet", "still", "preview", "final", "verify", "piece"]); p.add_argument("project")
     for n, t, d in (("--a", float, 0), ("--b", float, None), ("--n", int, 12), ("--at", float, 0), ("--out", str, None), ("--audio", str, None), ("--like", str, None), ("--short", int, None), ("--sub", int, 24), ("--crf", int, 12), ("--f0", int, 0), ("--f1", int, 0), ("--code", str, None), ("--workers", int, None), ("--redo", str, None), ("--mbps", int, 14)): p.add_argument(n, type=t, default=d)
-    p.add_argument("--clock", action="store_true"); o = p.parse_args()
+    p.add_argument("--clock", action="store_true"); p.add_argument("--silent", action="store_true"); o = p.parse_args()
     if o.do == "piece": piece(o)
     elif o.do == "verify": sys.exit(0 if verify(o.project, *(film(o.like, 1080) if o.like else ())) else 1)
     elif o.do == "preview": o.out = o.out or "preview.mp4"; run(o, o.short or 540, 6, 22, True, False)

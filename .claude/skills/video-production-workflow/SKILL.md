@@ -197,7 +197,7 @@ Then ask whether anything should change, and mark the project closed when they a
 | Voiceover differs from the script | Small wording: follow the recording. Changed fact: ask for the line again |
 | No real picture for a shot | Search wider, change the shot, show another real thing. Only then make one, on record and named at the preview |
 | The user wants another font, or sends a new type reference | Their rule, their change. Ask whether it is for this film or for all, see `references/typography.md` |
-| They ask for the look before the film is built | One page: the fixed type and colours with words from the script, the grading, and real photographs already found and licensed, with their sources. Name the gaps. Then ask for a yes or changes |
+| They ask for the look before the film is built | One page: the fixed type and colours with words from the script, the grading, and real photographs already found and licensed, with their sources. Name the gaps. Then ask for a yes or changes. If they want to see scenes, build only those: set `DUR` to the end of the last one, let `audit.py` pass, send a full-size still of each, and say what stands in for what. Note it in `PROJECT.md` as an extra stop. It replaces no checkpoint |
 | A network host is blocked | Propose access through the session's environment tool if there is one, or tell the user exactly which hosts to allow. Keep working on the rest |
 | Two projects at once | One folder and one `PROJECT.md` each. Say at the top of the message which one it is about |
 
