@@ -32,7 +32,9 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 
 ## Decisions
 - Keep, because the user liked it:
-- Look: every colour with its hex value, fonts, texture, recurring object, how it differs from earlier films
+- Look: background and grading colours with hex values, texture, recurring object, how it differs from earlier films
+- Type: the reference typography, unchanged. Only if the user asked for something else, in their words:
+- Pictures that are not real, each with its reason, and whether the user has seen them:
 
 ## Files
 - What each file in this folder is, and which version is current

@@ -8,6 +8,7 @@
   python render.py verify  film.mp4 [--like PROJECT]                      check a finished file
 
 preview and final render in short pieces on several workers and can be stopped and started again: finished pieces are kept.
+Before both, audit.py checks the type and the pictures. A final is not rendered while it fails.
 They work on a frozen copy of the code, so film.py may be edited while a render runs. A final takes long: run it in the background."""
 import argparse, hashlib, importlib.util, json, os, re, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -42,6 +43,8 @@ def workers():
     ram = next((int(l.split()[1]) / 1e6 for l in open("/proc/meminfo") if l.startswith("MemAvailable")), 8) if os.path.exists("/proc/meminfo") else 8
     return max(1, min((os.cpu_count() or 2) * 3 // 4, int(ram // 3)))
 def run(o, short, sub, crf, clock, final):
+    ok = subprocess.run([sys.executable, os.path.join(HERE, "audit.py"), o.project]).returncode == 0
+    if final and not ok: raise SystemExit("No final render: the film breaks the user's rules on type or pictures, see above.")
     m, kit = film(o.project, short); N = round(m.DUR * m.FPS); audio = o.audio or os.path.join(o.project, "mix.wav"); h = hashlib.sha256(f"{short} {sub} {clock}".encode())
     if not os.path.exists(audio): raise SystemExit(f"No sound at {audio}. Make the mix first, or pass --audio.")
     code = [f for f in sorted(os.listdir(o.project)) if f.endswith((".py", ".json"))]

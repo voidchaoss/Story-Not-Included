@@ -91,25 +91,21 @@ Use at least four kinds in a film of a minute or more, chosen by the story: a ne
 
 ## 7. Type
 
-| Voice | Look | Free fonts to start from |
-|---|---|---|
-| **Hero** | Ultra-condensed heavy sans, fat serif or chunky wide black | Anton, Abril Fatface, Dela Gothic One |
-| **Emotion** | Tight serif italic, one word or a short phrase | Playfair Display Italic, Instrument Serif Italic |
-| **Information** | Neutral tight sans or mono for labels, dates, sources | Inter Tight, Roboto Mono, a typewriter face |
+**Which fonts, colours and sizes: fixed.** [`typography.md`](typography.md) holds the user's reference and applies to every film. Read it before the first line of type. This part is only about how type moves and where it stands.
 
 - Key words only, one to four at a time, landing on the spoken word. Not running subtitles, unless the user asks. The caption file covers those.
-- One accent colour, on the key word only. Strong size contrast within a group.
-- Everything that must be read is readable on a phone at arm's length: at least 0.45 units high for labels (45 px of 1080), and on screen for as long as it takes to read twice.
-- Type belongs to the scene: behind a head, taped to a wall, along a thread.
-- Use `textw` with a width that fits the frame, and check the first and last letters at every camera position. For 9:16 keep key content out of the top 10% and bottom 20%, where the app draws its own buttons.
+- The accent red on the key word only. Strong size contrast within a group.
+- On screen for as long as it takes to read twice, and readable on a phone at arm's length.
+- Type belongs to the scene: behind a head, on a torn label, along a thread.
+- Check the first and last letters at every camera position. For 9:16 keep key content out of the top 10% and bottom 20%, where the app draws its own buttons.
 - A number on screen matches the spoken number and the ledger.
-- Animate entrances: blur to sharp, letters rising in, weight growing, a counter rolling, a highlighter crossing on the word.
+- Beside the entrances of the reference, a counter may roll and a highlighter may cross a word. The letters stay the same.
 
 ## 8. Colour, light, finish
 
-A limited palette with **one** accent. Colour carries the turn of the story: warm to cold, colour to grey. Light moves too: a lamp switches on, window shadows drift. One finish over everything: grain, slight vignette, softened edges.
+A limited palette with **one** accent, the red of the typography. Colour carries the turn of the story: warm to cold, colour to grey. Light moves too: a lamp switches on, window shadows drift. One finish over everything: grain, slight vignette, softened edges.
 
-**Each film gets its own look.** Process and quality stay the same, but palette, type, textures, recurring object and transitions are chosen from the topic. Write the palette with hex values and the font names into `PROJECT.md`, because the thumbnail needs them later. Read the "Look" line of earlier `PROJECT.md` files in the repo and do something different. Channels whose videos look made from one template can lose monetisation ([YouTube](https://support.google.com/youtube/answer/1311392)), and viewers tire of them before that.
+**What stays and what changes.** The type and its red are the channel's signature and never change. Everything else comes from the topic: the photographs, the places, the paper, wall or street behind them, the grading, the recurring object, the transitions and the sound. Read the "Look" line of earlier `PROJECT.md` files in the repo and choose other places, objects and transitions. Channels whose videos look made from one template can lose monetisation ([YouTube](https://support.google.com/youtube/answer/1311392)), and with real pictures of a new subject this takes care of itself. Write the grading and background colours with hex values into `PROJECT.md`, because the thumbnail needs them later.
 
 ## 9. Planning a film
 
@@ -128,6 +124,7 @@ Write `storyboard.md` after the voiceover arrives, because its timing decides ev
 - [ ] Camera has a reason and lands softly
 - [ ] At least three depths, with overlap and a foreground
 - [ ] Cut on a breath, one move across it, same direction
-- [ ] Type readable, inside the frame, spelled right, matching the ledger
+- [ ] Type exactly as in the reference, readable, inside the frame, spelled right, matching the ledger
+- [ ] Real photographs carry the scene. Anything made has its reason on record
 - [ ] No holes behind cutouts, no visible edges, no halos
 - [ ] Looks like the same film as the scene before

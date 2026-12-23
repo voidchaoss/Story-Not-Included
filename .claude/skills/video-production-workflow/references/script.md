@@ -51,7 +51,7 @@ This is a shape, not a form to fill in. A film over 3 minutes repeats object, tu
 - Try at least three hooks and keep the one that is most surprising and still exactly true. Patterns: *Everyone knows X. Almost no one knows Y.* / *What if [a feeling] could become [a thing]?* / *Most [things] come from A. This one came from B.*
 - **End late.** Resolve the tension as close to the last word as possible. The usual weak ending answers the question and then explains it for two more lines. Meaning can come before the final beat, or be left to the viewer.
 - Write for the ear: short sentences, one idea in each, everyday words, no brackets, no lists. Read it aloud in your head and cut every word that is not missed.
-- Prefer nouns that can be cut out and verbs that can be animated. Write the picture beside each line. If a line has no picture, rewrite it.
+- Prefer nouns that can be cut out and verbs that can be animated. Write the picture beside each line, one that exists as a real photograph. If a line has no picture, rewrite it.
 - Mark one word per line that carries the emphasis. It will get the accent colour and the big move.
 - Vary the rhythm: a long sentence, then a very short one.
 - Avoid the phrases that make narration sound machine-written: "in a world where", "little did they know", "it's not just X, it's Y", "let's dive in", "a testament to".
@@ -120,7 +120,7 @@ Save `script.md` (the full package) and `script.txt` (spoken words only) in the 
 3. Delivery instructions and the short voice brief
 4. Suno prompt: style, exclude, structure
 5. Sources, and anything disputed or left out that a viewer may ask about
-6. If pictures are thin for this topic: what will be shown instead
+6. Moments without a real photograph so far: which other real picture will be shown instead
 
 End with the three numbered questions from `SKILL.md` stage 3: script, voice, music. Give each choice the one fact that helps to decide:
 

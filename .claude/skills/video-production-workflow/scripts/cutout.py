@@ -5,7 +5,8 @@
   python cutout.py print.jpg --out assets/cut/weaver --poly ".2,.1 .7,.15 .8,.9 .1,.95" [--soft 4]   hand-drawn outline, for engravings and busy pictures
   options: --max 2600 (longest side), --edge 10 (paper edge in px), --edge-color "#f6ecd9", --keep-largest (drop stray bits)
 
-Always look at OUT_check.jpg: the cutout on blue and on white, with a warning if it touches the picture's border."""
+Always look at OUT_check.jpg: the cutout on blue and on white, with a warning if it touches the picture's border.
+Which downloaded picture it came from is written into the project's assets/pictures.json, for audit.py and the credits."""
 import argparse, os, sys
 import cv2, numpy as np
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("src"); p.add_argument("--out", required=True); p.add_argument("--box"); p.add_argument("--poly"); p.add_argument("--max", type=int, default=2600); p.add_argument("--soft", type=float, default=2.5); p.add_argument("--edge", type=int, default=0); p.add_argument("--edge-color", default="#f6ecd9"); p.add_argument("--keep-largest", action="store_true"); o = p.parse_args()
@@ -29,3 +30,6 @@ ys, xs = np.where(a > .02); len(xs) or sys.exit("Nothing was found to cut out. T
 o_ = np.dstack([c, a * 255])[y0:y1, x0:x1].clip(0, 255).astype("u1"); os.makedirs(os.path.dirname(o.out) or ".", exist_ok=True); cv2.imwrite(o.out + ".webp", o_, [cv2.IMWRITE_WEBP_QUALITY, 92]); al = o_[..., 3:] / 255.
 v = np.hstack([o_[..., :3] * al + np.array(bg) * (1 - al) for bg in ((200, 90, 30), (255, 255, 255))]); r = min(1, 1600 / max(v.shape)); cv2.imwrite(o.out + "_check.jpg", cv2.resize(v, None, fx=r, fy=r, interpolation=cv2.INTER_AREA).clip(0, 255).astype("u1"))
 print(f"{o.out}.webp {o_.shape[1]}x{o_.shape[0]}, solid {(al > .95).mean() * 100:.0f}%, half-clear {((al > .05) & (al < .95)).mean() * 100:.1f}%" + (f" | cut off at the {', '.join(B)}: hide that side behind something or off the frame" if B else ""))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]; import rights
+root, src = rights.project_of(o.out), os.path.basename(o.src)
+if root: C = rights.credits(root); print("origin recorded:", rights.record(root, os.path.relpath(os.path.abspath(o.out) + ".webp", os.path.join(root, "assets")), kind=C.get(src, {}).get("kind", "photo"), **{"from": [src]}) if src in C else f"NOT recorded: {src} is not in credits.json. Download it with images.py get")

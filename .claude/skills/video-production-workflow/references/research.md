@@ -53,7 +53,7 @@ Checked on <date>.
 ## Left out: could not be confirmed, or turned out false
 ## Common myths about this topic
 ## Pronunciation of names and terms (with source, or marked "natural reading, not confirmed")
-## What can be shown: people, places, objects, documents that exist as free pictures
+## What can be shown: real photographs of people, places, objects and documents that exist and may be used, with links
 ```
 
 - **Confirmed:** two independent sources, or a primary document for what it directly shows.
@@ -71,6 +71,6 @@ For living people, use only what is well documented, on public matters, and word
 - Every planned claim is Confirmed, or is worded as disputed.
 - Someone who wanted to embarrass the channel would find no wrong date, number or quote.
 - The angle is not already the standard video on this topic.
-- You know which pictures exist. If the topic is thin (recent events, living people, brands), plan what to show instead and say so when you send the script.
+- You know which real photographs exist, from quick searches with `images.py search` for the main people, places and objects. The film may not be filled with renders later (`images.md`), so a story that nobody photographed needs its answer now: another real thing to show for those moments. Say so when you send the script.
 
 **When to stop and ask.** Normally research goes straight into the script, without a stop. Stop only if it breaks the idea itself: the story is false, too little can be confirmed for the requested length, or the best true story differs from what the user asked for. Say what you found and offer the closest angle that is true.

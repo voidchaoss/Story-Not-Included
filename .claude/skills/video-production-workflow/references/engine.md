@@ -1,6 +1,6 @@
 # Stage 4: The animation engine and the render tools
 
-A small 2.5D engine made for this style: a real perspective camera, flat cutouts at any depth, eased moves, focus blur, motion blur, animated type, one film finish. It runs without a graphics card, about 10 to 40 times faster than Blender or a browser for these scenes. Use it by default. Use other free tools where they are better: Blender for 3D props (as stills), Manim or matplotlib for exact diagrams (rendered to transparent stills), a browser for complex layouts as stills.
+A small 2.5D engine made for this style: a real perspective camera, flat cutouts at any depth, eased moves, focus blur, motion blur, animated type, one film finish. It runs without a graphics card, about 10 to 40 times faster than Blender or a browser for these scenes. Use it by default. Its material is real photographs, cut out (`images.md`), and its type is fixed (`typography.md`). Other free tools are for the exceptions: matplotlib or Manim for an exact diagram, Blender for a prop that no photograph shows, both as transparent stills with the reference fonts.
 
 ## Contents
 1. Project folder
@@ -18,16 +18,18 @@ projects/<slug>/
   PROJECT.md      stage, approvals, decisions, open points
   research.md     facts and sources
   script.md       the approved package       script.txt  spoken words only
-  voice.wav       from the user              words.json  word times
-  music.*         from the user              music.json  tempo and energy
+  voice.wav       the user's or ours            words.json  word times
+  music.*         the user's or ours            music.json  tempo and energy
   shots.md storyboard.md
   film.py         scenes (split long films into film_ch1.py ...)
   mix.py          sound cue sheet            clips.py    sounds used
-  assets/raw/ assets/cut/ fonts/ audio/sfx/ sounds/
+  assets/raw/ assets/cut/    downloads and cutouts, with credits.json, pictures.json, searches.json
+  audio/sfx/ sounds/
+  CREDITS.md      every picture with its licence
   publish.md      thumbnail prompt and SEO package
 ```
 
-Start by copying `assets/starter/` into it. The starter is a small film that runs in both orientations; read `film.py` first, because it shows every technique once.
+Start by copying `assets/starter/` into it. The starter is a small film that runs in both orientations; read `film.py` first, because it shows every technique once. Its planet, hill and seed are stand-ins drawn in code, and `audit.py` refuses the final film until real pictures have replaced them.
 
 ## 2. Setup and commands
 
@@ -41,6 +43,7 @@ Then use `PY=${VIDEO_HOME:-$HOME/.cache/video-studio}/venv/bin/python`.
 |---|---|---|
 | `$PY render.py sheet P --a 4 --b 9 --n 12 --out s.jpg` | Look at a scene while building it. Look after every change | seconds |
 | `$PY render.py still P --at 3.2 --out f.png` | One frame at full quality: sharpness, edges, spelling | seconds |
+| `$PY audit.py P --list` | The user's rules on type and pictures: every line, every picture, what breaks them | seconds |
 | `$PY render.py preview P --out preview.mp4` | The rough preview: whole film, small, running timecode, full sound | about 3 min per film minute |
 | `$PY check_picture.py preview.mp4 P` | Speed across cuts, pops, frozen or black frames | under 1 min |
 | `$PY render.py final P --out film.mp4` | Full quality | about 20 to 40 min per film minute |
@@ -62,7 +65,7 @@ def build():                                    # runs once
 def s1(S, t):                                   # a pure function of time
     S.camera(Cam(17 * T1.out(t) + drift(t, 1, .14), 0, zoom(9, 18, ez(t, 0, 1.4)), focus=-1, ap=.28))
     backdrop(S, "wall", -14, 20, travel=17)
-    S.word(textw("BY HAND", "hero", 10), 0, 4, -4, fn=rise(t, .5, 3.4), tint=hexc("#111111"))
+    line(S, t, "By hand", "hero", 10, 0, 4, -4, .5, on="light", out=3.4)
     S.quad(tex("lander"), 0, 0, 0, w=7, shadow=(.25, -.35, 26, .45, -.6))
 
 def scene(S, t):
@@ -86,10 +89,11 @@ def scene(S, t):
 | `backdrop(S, name, z, dist, travel=)` | Far plane, fixed in the world, always large enough |
 | `S.quad(tex(name), x, y, z, w= or h=, r=(rx,ry,rz), anchor=, shadow=, flip=, op=, blur=, tint=, sat=, blend=1)` | A cutout. `anchor` is the pivot. `blend=1` adds light |
 | `S.ribbon(tex, points, width, a=, b=, shadow=)` | Thread, wire, route on a map. Animate `b` to draw it. Returns its end point |
-| `S.word(text(...) or textw(...), x, y, z, fn=rise(...) or focusin(...))` | Type, animated letter by letter |
-| `TYPE[role] = ("Font-700", tracking)` | The film's fonts, after `fonts.py P "Font:700"` |
+| `line(S, t, words, role, width, x, y, z, t0, on="dark" or "light", key=False, out=None)` | A line of type exactly as in the reference: font, capitals, spacing, colour, shadow, entrance. `role` is `hero`, `info`, `voice` or `mono`. `key=True` is the red word |
+| `label(name, words, stock="paper", "red" or "ink", role="info" or "hero")` | A torn paper label, then placed with `S.quad` |
+| `S.word(text(...) or textw(...), x, y, z, fn=rise(...) or focusin(...))` | Type in the same four roles with a movement of your own, such as a counter |
 | `image(name, file, scale=, pad=, wrap=, sat=, gain=, gamma=, tint=, contrast=)` | A picture with its grading |
-| `paint(name, rgba)`, `paper`, `disc`, `strand`, `noise` | Textures made in code |
+| `paint(name, rgba, mark=)`, `paper`, `disc`, `strand`, `noise` | Textures made in code. `mark=True` says that it is light, shadow, a line or plain paper. Without it, it counts as a made picture |
 | `curve(points)`, `sag(p, q, depth)` | Smooth path, hanging line |
 | `S.fx` | `grain, scratch, bloom, edge, exposure, flash, sat` for this moment |
 
@@ -102,14 +106,14 @@ def scene(S, t):
 - **Blurred things need `pad`** (40 to 140 px), or their blur is cut off in a straight line.
 - **Large flat areas** can show bands. Paper texture and grain hide them.
 - **Text that looks soft** in a still means it is out of focus: lower `ap`, or move `focus` closer to the text's z.
-- **`textw` sizes text at z=0.** Further back it looks smaller, closer larger.
+- **`line` and `textw` size text at z=0.** Further back it looks smaller, closer larger.
 - **Texture memory:** use `scale` so a picture is not much larger than its largest size on screen.
 - `film.py` must not read the clock, use unseeded random numbers or remember anything between frames, because pieces render in separate processes.
 
 ## 6. Working order and time
 
 1. Block all scenes with plain shapes and the real voice timing. Check the whole film as a sheet.
-2. Add cutouts and type scene by scene, looking at a sheet each time and a still per scene.
+2. Add cutouts and type scene by scene, looking at a sheet each time and a still per scene. Run `audit.py P --list` after the first scene.
 3. Sound (`references/sound.md`).
 4. Preview, checks, your own review. Then the user's preview.
 

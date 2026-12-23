@@ -1,13 +1,21 @@
 """Building blocks every film uses: assets, fonts, framing, type entrances and paths. `from kit import *` also brings in stage.py."""
 import math, os
 import cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFont
 from stage import *
 
 ROOT, W, H, TS = ".", 1080, 1920, 1.0
-_TX, _SPEC, _FN, _WD = {}, {}, {}, {}
-_FALLBACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts")
-# The three voices of a film's type: role -> (font file without .ttf, tracking). Change them per film.
-TYPE = {"hero": ("Anton-Regular", 0), "voice": ("VoiceSerif-600i", -.022), "info": ("InterTight-800", -.018), "mono": ("RobotoMono-500", 0)}
+_TX, _SPEC, _FN, _WD, _MARK, _LABELS = {}, {}, {}, {}, set(), {}
+
+# ---------- the typography, fixed ----------
+# Measured from the user's reference video (references/typography.md) and the same in every film: four fonts, their spacing, three colours,
+# their entrances. The user decided this, so nothing here is a setting. Only they can change it.
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts")
+class _Fixed(dict):
+    def _no(s, *a, **k): raise SystemExit("The typography is fixed by the reference video (references/typography.md). A film cannot change its fonts, spacing or colours.")
+    __setitem__ = __delitem__ = update = pop = clear = setdefault = __ior__ = _no
+TYPE = _Fixed(hero=("Anton-Regular", 0), voice=("VoiceSerif-600i", -.022), info=("InterTight-800", -.018), mono=("RobotoMono-500", 0))     # role -> (font file, letter spacing). VoiceSerif is Playfair Display Italic at weight 600
+INKS = _Fixed(cream="#f6ecd9", ink="#10131a", red="#dc2f1c")                                                                              # on dark, on light, the one key word
 
 def setup(root, w, h):
     """Called by render.py before the film is built. TS shrinks textures for small previews."""
@@ -34,7 +42,10 @@ def grade(a, sat=1., gain=1., gamma=1., tint=None, contrast=0.):
 def image(name, file=None, scale=1., pad=80, wrap=False, **look):
     """Register a picture from the project's assets folder. pad: clear border in px, so focus blur and soft shadows can spread. look: options of grade()."""
     _SPEC[name] = (file or name, None, scale, pad, wrap, look)
-def paint(name, rgba, scale=1., pad=0, wrap=False): _SPEC[name] = (None, np.asarray(rgba, "f4"), scale, pad, wrap, {})         # register a picture made in code
+def paint(name, rgba, scale=1., pad=0, wrap=False, mark=False):
+    """Register something drawn in code. mark=True: only light, shadow, a line or plain paper behind the pictures. Anything a viewer would call a thing or a place
+    is a picture and must be a real photograph (references/images.md). audit.py lists what was drawn here."""
+    _SPEC[name] = (None, np.asarray(rgba, "f4"), scale, pad, wrap, {}); _MARK.add(name) if mark else _MARK.discard(name)
 def tex(name):
     if name in _TX: return _TX[name]
     if name not in _SPEC: raise SystemExit(f"tex('{name}') was never registered with image() or paint()")
@@ -52,22 +63,44 @@ def strand(color, n=64, L=256, twist=5): y, x = np.mgrid[0:L, 0:n].astype("f4");
 
 # ---------- type ----------
 def font(name, size):
+    if name not in [n for n, _ in TYPE.values()]: TYPE._no()
     k = (name, size)
-    if k not in _FN:
-        p = next((q for q in (os.path.join(ROOT, "fonts", name + ".ttf"), os.path.join(_FALLBACK, name + ".ttf")) if os.path.exists(q)), None)
-        if not p: raise SystemExit(f"Missing font: {name}.ttf (get it with scripts/fonts.py)")
-        _FN[k] = Font(p, max(16, int(size * TS)))
+    if k not in _FN: _FN[k] = Font(os.path.join(FONTS, name + ".ttf"), max(16, int(size * TS)))
     return _FN[k]
-def text(txt, role, em, track=None, align="c"):
-    """A line of type, em = letter size in world units. TYPE[role] sets the font."""
-    k = (txt, role, em, track, align)
-    if k not in _WD: n, tr = TYPE[role]; _WD[k] = Word(font(n, min(900, max(80, int(em * 105)))), txt, em, tr if track is None else track, align)
+def _set(txt, role):
+    """The reference sets hero and info in capitals. A letter the fonts do not have stops the film: another font may not step in."""
+    if role not in TYPE: raise SystemExit(f"'{role}' is not a type role. Use hero, voice, info or mono.")
+    txt = txt.upper() if role in ("hero", "info") else txt; f = font(TYPE[role][0], 200).hb; miss = sorted({c for c in txt if c != " " and not f.get_nominal_glyph(ord(c))})
+    if miss: raise SystemExit(f"{TYPE[role][0]} has no letter {' '.join(miss)} (in '{txt}'). Do not switch fonts. Reword the line, or ask the user how this script should be set.")
+    return txt
+def text(txt, role, em, align="c"):
+    """A line of type, em = letter size in world units."""
+    txt = _set(txt, role); k = (txt, role, em, align)
+    if k not in _WD: n, tr = TYPE[role]; w = _WD[k] = Word(font(n, min(900, max(80, int(em * 105)))), txt, em, tr, align); w.txt, w.role = txt, role
     return _WD[k]
-def textw(txt, role, width, track=None, align="c", height=99):
+def textw(txt, role, width, align="c", height=99):
     """A line of type sized to a width in world units (and to a letter size no bigger than height). The safest way to keep words inside the frame."""
-    k = (txt, role, -width, track, align, height)
-    if k not in _WD: n, tr = TYPE[role]; f = font(n, 200); _, w = f.shape(txt, tr if track is None else track); _WD[k] = text(txt, role, round(min(height, width / (w / f.size)), 3), track, align)
+    txt = _set(txt, role); k = (txt, role, -width, align, height)
+    if k not in _WD: n, tr = TYPE[role]; f = font(n, 200); _, w = f.shape(txt, tr); _WD[k] = text(txt, role, round(min(height, width / (w / f.size)), 3), align)
     return _WD[k]
+def line(S, t, txt, role, width, x, y, z, t0, on="dark", key=False, out=None, height=99, **k):
+    """A line of type in the full treatment of the reference: colour, shadow and entrance come with the role. Use this for every line.
+    on: "dark" or "light" background. key=True: the one accented word, in red. t0: when it starts to enter, out: when it leaves."""
+    w = textw(txt, role, width, height=height); c = hexc(INKS["red" if key else "cream" if on == "dark" else "ink"]); c = tuple(v * g for v, g in zip(c, (1.2, 1.3, 1.3))) if key and on == "dark" else c
+    fn = focusin(t, t0, w.em, .035, .55, out) if role == "voice" else rise(t, t0, w.em, *((.018, .6) if role == "info" else (.03, .6)), out)
+    sh = {"dark": dict(hero=(.1, -.16, 20, .65), info=(.05, -.06, 14, .6), voice=(.06, -.09, 14, .9), mono=None), "light": dict(voice=(.05, -.08, 8, .3))}[on].get(role)
+    S.word(w, x, y, z, fn=fn, tint=c, shadow=sh, **k); return w
+def label(name, txt, stock="paper", role="info", seed=1):
+    """Register a torn paper label as in the reference, then place it with S.quad(tex(name), ..., shadow=(.25, -.35, 14, .42, -.6)).
+    stock: "paper" (ink on cream), "red" or "ink" (cream on colour). role: "info" for names and places, "hero" for figures."""
+    txt = _set(txt, role); col, ink = dict(paper=("#f1e7d3", INKS["ink"]), red=("#d92f1c", INKS["cream"]), ink=(INKS["ink"], INKS["cream"]))[stock]; size, px, py, tr = (120, 70, 44, 4) if role == "info" else (200, 62, 28, 0)
+    f = ImageFont.truetype(os.path.join(FONTS, TYPE[role][0] + ".ttf"), size); tw = sum(f.getlength(c) + tr for c in txt); w, h = int(tw) + 2 * px, int(size * 1.12) + 2 * py; im = Image.new("L", (w + 40, h + 40)); d = ImageDraw.Draw(im); x = px + 20
+    for c in txt: d.text((x, py + 20), c, 255, f); x += f.getlength(c) + tr
+    T = np.asarray(im, "f4") / 255; H_, W_ = T.shape; r = np.random.default_rng(seed)
+    def torn(n, amp): z = np.cumsum(r.standard_normal(n + 200)); z = cv2.GaussianBlur((z - np.linspace(z[0], z[-1], n + 200)).astype("f4")[None], (0, 0), 2)[0][100:100 + n]; return z / np.abs(z).max() * amp
+    yy, xx = np.mgrid[0:H_, 0:W_].astype("f4"); e = np.minimum(np.minimum(yy - 20 - torn(W_, 3)[None], h + 20 - yy + torn(W_, 3)[None]), np.minimum(xx - 22 - torn(H_, 13)[:, None], w + 18 - xx + torn(H_, 13)[:, None]))
+    rim = np.clip(1 - np.abs(e - 4) / 5, 0, 1)[..., None] * .35; T *= np.clip(1.06 - .12 * np.abs(noise(H_, W_, 5, seed + 2)), 0, 1); p = rgb(col) * (1 + .03 * noise(H_, W_, 16, seed)[..., None]); c = p * (1 - T[..., None]) + rgb(ink) * T[..., None]
+    paint(name, np.dstack([np.clip(c + (np.array([.97, .95, .9]) - c) * rim, 0, 1), np.clip(e + .5, 0, 1)]), .8, 40, mark=True); _LABELS[name] = (txt, role)
 def rise(t, t0, em, st=.028, dur=.62, out=None):
     """Letters rise into the line one after another. Pass as fn= to Stage.word. out: time when they leave."""
     def f(i, n):

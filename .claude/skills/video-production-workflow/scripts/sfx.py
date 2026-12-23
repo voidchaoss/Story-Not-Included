@@ -22,7 +22,7 @@ COLS = ["title", "description", "tags", "username", "freesound_id", "license"]; 
 
 class Remote(io.RawIOBase):
     """A file on Hugging Face that reads like a local one, through HTTP range requests."""
-    def __init__(s, path, tail=1 << 17): s.src, s.p = f"{BASE}{REPO}/resolve/main/{path}", 0; s._resolve(); r = s.span(f"bytes=-{tail}"); s.size = int(r.headers["Content-Range"].split("/")[1]); s.tail = r.content; s.t0 = s.size - len(s.tail); s.near = (0, 0, b"")
+    def __init__(s, path, tail=1 << 17, repo=REPO): s.src, s.p = f"{BASE}{repo}/resolve/main/{path}", 0; s._resolve(); r = s.span(f"bytes=-{tail}"); s.size = int(r.headers["Content-Range"].split("/")[1]); s.tail = r.content; s.t0 = s.size - len(s.tail); s.near = (0, 0, b"")
     def _ses(s):
         if not hasattr(_tl, "s"): _tl.s = requests.Session()
         return _tl.s
