@@ -278,7 +278,7 @@ put(518.6, DUR, 541.0, 193.95, fi=1.4, fo=.4, g=-1)                             
 # ================================================ mix ================================================
 def even(v):
     """Small words the voice almost swallows ("and", "but") come up a little; nothing else moves."""
-    W_ = [w for l in J["lines"] for w in l["words"]]; R = [10 * np.log10((v[int(a * SR):int(e * SR)] ** 2).mean() + 1e-12) for a, e, _ in W_]; m = np.median(R); g = np.zeros(N)
+    W_ = [w for l in J["lines"] for w in l["words"] if w[1] - w[0] > .02]; R = [10 * np.log10((v[int(a * SR):int(e * SR)] ** 2).mean() + 1e-12) for a, e, _ in W_]; m = np.median(R); g = np.zeros(N)
     for (a, e, _), r_ in zip(W_, R): g[int(a * SR):int(e * SR)] = np.clip((m - 4 - r_) * .7, 0, 7)
     return v * db(smooth(g, 35))[:, None]
 def soft_s(v):
