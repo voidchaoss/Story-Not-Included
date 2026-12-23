@@ -44,7 +44,7 @@ def s2(S, t):                                                                   
     for i, (x, y) in enumerate(P):
         u = SNAP((t - (t17 + .75 + i*(five - t17 - .85)/4))/.65)
         if u > 0: S.quad(tex(f"week{i+1}"), x, CY + y, .1 + i*.04 + 4*(1 - u), w=2.95, r=(40*(1 - u), 0, rng(i, -5, 5) + 25*(1 - u)), op=min(1, u*3), shadow=(.14, -.2, 16, .4))
-    lab(S, "A CITY FAMILY IN THE 1950s", 0, CY + 6.6, .1, 9.0, t, W(17, "city") - .3, h=.95); voice(S, "of food", 0, CY - 3.25, .8, 4.6, t, W(17, "food") - .45, c=RED)
+    lab(S, "A CITY FAMILY IN THE 1950s", 0, CY + 6.6, .1, 9.0, t, W(17, "city") - .3, h=.95); voice(S, "of food", 0, CY - 3.25, .8, 4.6, t, W(17, "food") - .8, c=RED)
     for i, (n, h, x) in enumerate((("cereal", 3.0, -3.2), ("milk", 2.8, -1.45), ("bread", 1.45, 2.6), ("can1", 1.9, .35), ("can3", 1.9, 4.05))):
         u = ez(t, t17 - .75 + i*.12, .95); S.quad(tex(n), x, CY - 10.1 + 3.0*u + (0 if n != "bread" else -.2), 1.8 + .3*(i % 2), h=h, anchor=(.5, 1), shadow=(.2, -.2, 18, .35))
 

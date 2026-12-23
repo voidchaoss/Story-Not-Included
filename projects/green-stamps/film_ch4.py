@@ -131,7 +131,7 @@ def s9(S, t):                                                                   
     voice(S, "just stop?", 0, 7.4, 0, 7.0, t, W(63, "just") - .3, L(64) - .2, c=RED); lab(S, "ALBUQUERQUE", 0, 8.1, 0, 8.4, t, al - .3, e8 - .1, h=1.6); dateline(S, "TIME MAGAZINE, 1955", 0, 6.35, .1, t, W(64, "time") - .05, e8 - .15, w=7.4)
     for i in range(10):
         q = ez(t, lo - .35 + [0, 5, 2, 7, 9, 1, 4, 9, 3, 6][i]*.16, 1.9, e=SOFT) if i not in (4, 7) else 0; s = -1 if i < 5 else 1; a = SNAP((t - 247.6 - i*.07)/.8); x = (i - 4.5)*1.02 + s*9.5*q; z = (1.6, 3.0)[i % 2]; person(S, "abcdegcabd"[i], x, FY + .02 + .10*abs(math.sin(t*7 + i))*(0 < q < 1), z, 3.7, mix(INK, INK, q), flip=(s < 0) if q else i % 2 == 0, sh=.45, lift=9*(1 - a))
-    hero(S, "−80%", 0, 6.7, .3, 8.2, t, e8, c=INK, h=3.6); lab(S, "OF ITS BUSINESS, IN TWO WEEKS", 0, 4.3, .3, 8.8, t, W(65, "its") - .3, h=.95)
+    hero(S, "−80%", 0, 6.7, .3, 8.2, t, e8, c=INK, h=3.6); lab(S, "OF ITS BUSINESS, IN TWO WEEKS", 0, 4.3, .3, 8.8, t, W(65, "percent") - .1, h=.95)
 
 def s10(S, t):                                                                        # squeezed from both sides; the bill goes behind the price tag
     st = L(66); ca = W(66, "carrying"); mv_ = L(67) - .35; pb = W(67, "put"); pt = W(68, "price") - .15; Y2 = -19.; FY = -3.6

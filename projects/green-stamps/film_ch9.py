@@ -22,7 +22,7 @@ def s2(S, t):                                                                   
     for i in range(22):                                                              # cents fall from her hand, a few at a time
         q = (t - fc - i*.17)/1.05; x = -1.1 + rng(i, -.3, .9); land = FY + .16
         if q > 0: e = min(1, q); y = mix(1.4, land, e*e); lay = min(1, max(0, (q - 1)*5)); coin(S, 1, x + .9*e*rng(i, .2, 1.6, 2), y + .35*math.sin(math.pi*min(1, max(0, (q - 1)*3))), .8 + rng(i, -.4, 1.6, 3), .82, 360*e*rng(i, .5, 1.5, 4), rx=-76*max(lay, e*.4), op=min(1, q*8), sh=(.05, -.05, 8, .4))
-    lab(S, "THE SHOPPER BEHIND YOU", -.6, 7.8, 0, 8.6, t, W(131, "shopper") - .4, gi + .3, c=CREAM, h=1.3, shadow=SHD); voice(S, "a few cents at a time", -.6, 6.1, 0, 7.8, t, fc, gi + .4, c=MAN, shadow=SHD); lab(S, "A GIFT SHE NEVER TOOK HOME", .4, 6.2, 0, 9.0, t, nv - .1, c=MAN, h=1.05, shadow=SHD)
+    lab(S, "THE SHOPPER BEHIND YOU", -.6, 7.8, 0, 8.6, t, W(131, "shopper") - .4, gi + .3, c=CREAM, h=1.3, shadow=SHD); voice(S, "a few cents at a time", -.6, 6.1, 0, 7.8, t, fc, gi + .4, c=MAN, shadow=SHD); lab(S, "A GIFT SHE NEVER TOOK HOME", .4, 6.2, 0, 9.0, t, W(131, "gift") - .15, c=MAN, h=1.05, shadow=SHD)
 
 GOODS = ("cereal", "milk", "can1", "bread", "can2", "soap", "olives", "can3", "glass"); GH = dict(cereal=3.1, milk=2.9, can1=2.1, can2=2.1, can3=2.1, bread=1.45, soap=1.9, olives=2.3, glass=2.0)
 def s3(S, t):                                                                         # the pot has no price; everything else has

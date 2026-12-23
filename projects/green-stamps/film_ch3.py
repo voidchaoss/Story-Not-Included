@@ -21,7 +21,7 @@ def s1(S, t):                                                                   
 def s2(S, t):                                                                         # $2.65 on the desk
     tw = W(27, "two"); s6 = W(27, "sixtyfive"); bk = L(28)
     S.camera(rig(t, dict(x=0, y=.6, d=16.5, el=-14, az=-5, ro=2), (98.6, 2.6, dict(d=17.6, el=-8, az=4, ro=-1)), (tw - .6, 1.8, dict(y=.2, d=16.2, az=-3)), (bk - .3, 1.9, dict(d=18.2, y=-.4, az=3, el=-5)), seed=33, ap=.3, add=dict(x=17*T_[0].inn(t), y=17*T_[1].out(t))))
-    desk(S); k = ez(t, bk - .2, 1.2); y = 2.0 + 2.6*k; lab(S, "1,200 STAMPS COST THE STORE", 0, 7.0, .2, 9.2, t, W(27, "twelve") - .2, tw - .55, c=CREAM, h=.95)
+    desk(S); k = ez(t, bk - .2, 1.2); y = 2.0 + 2.6*k; lab(S, "1,200 STAMPS COST THE STORE", 0, 7.0, .2, 9.2, t, W(27, "twelve") - .5, tw - .55, c=CREAM, h=.95)
     for i in range(12):                                                              # twelve sheets of a hundred
         a = SNAP((t - 98.75 - i*.075)/.7); g = ez(t, tw - .75 + i*.035, .9)
         if a > 0 and g < 1: S.quad(tex("st_sheet"), (i % 4 - 1.5)*2.3 + rng(i, -.1, .1), 3.6 - (i // 4)*2.75 - 15*g + 8*(1 - a), .05 + .01*i, w=2.05, r=(0, 0, rng(i, -5, 5, 1) + 30*(1 - a)), op=min(1, 3*a), shadow=(.08, -.12, 12, .4))

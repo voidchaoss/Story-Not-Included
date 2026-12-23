@@ -22,7 +22,7 @@ def s1(S, t):
     op = add_(t, 180, (5.15, 1.25, -180)); bx = 0; w = 6.3; by = add_(t, -2.75, (5.3, 1.4, 4.7)); rz = add_(t, 4, (-.5, 3, -6), (5.2, 1.5, -1.5)); q = ez(t, W(2, "three") - .45, .75, e=HERO)
     for i in range(3): a = ez(t, W(2, "three") - .5 + i*.13, .8, e=HERO); note(S, -.1 + (i - 1)*.5*a, by - 2.3 - 3.1*a - i*.35*a, -.7 + .15*i, 5.6, (i - 1)*7*a + 2, shade=1 - .55*q)
     book(S, G(bx, by, 0, (0, 0, rz)), w, "full", op)
-    if q > 0: hero(S, "$3", 0, by - 5.95, 1.2, 3.0, t, W(2, "three") - .28, c=CREAM); lab(S, "OF GOODS", 0, by - 7.75, 1.2, 6, t, W(2, "goods") - .3, c=CREAM, h=.9)
+    if q > 0: hero(S, "$3", 0, by - 5.95, 1.2, 3.0, t, W(2, "three") - .28, c=CREAM); lab(S, "OF GOODS", 0, by - 7.75, 1.2, 6, t, W(2, "of") - .35, c=CREAM, h=.9)
     rain(True)
 
 def s2(S, t):
