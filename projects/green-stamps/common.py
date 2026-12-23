@@ -2,6 +2,8 @@
 import json
 from kit import *
 INK, CREAM, RED = INKS["ink"], INKS["cream"], INKS["red"]; GREEN, DEEP, PAPER = "#10291f", "#0a1a14", "#eee4ce"
+_drift = drift
+def drift(t, seed=0, amp=1., per=7.): return _drift(t, seed, amp * 1.8, per * .9) if .07 < amp < .17 else _drift(t, seed, amp, per)      # the camera (.08 to .16) breathes enough to be seen, objects keep their own small sway
 SH = (.25, -.35, 26, .45, -.6); SHS = (.10, -.14, 12, .42, -.2)                                        # one soft shadow for cutouts, a tighter one for flat paper
 L_ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "words.json")))["lines"]
 def wt(i, w, k=0): """Start of a spoken word: line number, word, k-th time it is said."""; h = [q[0] for q in L_[i]["words"] if q[2].strip(".,?!").lower() == w.lower()]; return h[k]

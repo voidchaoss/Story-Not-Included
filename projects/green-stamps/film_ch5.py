@@ -40,8 +40,8 @@ def s22(S, t):
 
 def s23(S, t):
     """A tower of books at its highest in 1969. Six years later a third of it is left."""
-    f = ez(t, wt(64, "fallen") - .3, 1.5); y = -13 * T2.inn(t) * -1
-    S.camera(Cam(drift(t, 7, .12) + .5 * f + 12 * TB[225.0].out(t), y + 1.6 * ez(t, 218.8, 1.8) - 1.8 * f + drift(t, 8, .1), 17.6 - .8 * f, 0, 0, Track((218.7, 1), (220.4, -1.5), (222.8, -1.5), (224.4, .5))(t), focus=0, ap=.34))
+    f = ez(t, wt(64, "fallen") - .3, 1.5); y = -13 * T2.inn(t)
+    S.camera(Cam(drift(t, 7, .12) + .5 * f + 12 * TB[225.0].out(t), y + 1.6 * ez(t, 219.2, 1.7) - 1.8 * f + drift(t, 8, .1), 17.6 - .8 * f, 0, 0, Track((218.7, 1), (220.4, -1.5), (222.8, -1.5), (224.4, .5))(t), focus=0, ap=.34))
     S.quad(tex("green"), 0, 0, -9, w=60, h=60); S.quad(tex("bg_gifts_f"), -1, -2, -8.6, w=30, blur=7, tint=(.20, .28, .22)); glow(S, 0, 3, -6, 20, "#cfe0b8", .18)
     N = 27; keep = 9
     for k in range(N):

@@ -48,14 +48,15 @@ def s3b(S, t):
     """The stamp in front of the till, before the page comes up behind it."""
     u, q, f = bigstamp(S, t); k = 8.8 / Z0; up = (1 - ez(t, 19.75, .78, e=GLIDE)) * -17.5
     if up > -17.4:
-        S.quad(S.white, 1.45, -2.2 + up - 1.5, 2.15, w=16, h=19, tint=hexc(GREEN), dof=False)
-        for K in (K0 - 5, K0 - 4, K0 - 1, K0): S.quad(tex("page_empty" if K == K0 else "page_full"), 1.45 + (PG(K)[0] - SX) * k, -2.2 + (PG(K)[1] - SY) * k + up, 2.2, w=PW * k, shadow=SHS, dof=False)
+        S.quad(S.white, 1.45, -2.2 + up - 1.5, .5, w=20, h=22, tint=hexc(GREEN), dof=False)
+        for K in (K0 - 5, K0 - 4, K0 - 1, K0): S.quad(tex("page_empty" if K == K0 else "page_full"), 1.45 + (PG(K)[0] - SX) * k, -2.2 + (PG(K)[1] - SY) * k + up, 2.2 - (0 if K == K0 else (.2 + .02 * abs(K - K0)) * k), w=PW * k, r=(0, 0, 0 if K == K0 else (K % 3 - 1) * .7), shadow=(SHS[0] * k, SHS[1] * k, SHS[2], SHS[3], SHS[4] * k), dof=False)
     if u > 0: S.quad(tex("stamp"), mix(1.75, 1.45, u) + drift(t, 4, .05), mix(-2.6, -2.0, u) + math.sin(u * math.pi) * .8, mix(.6, 3.2, u), w=mix(.35, 3.5, u), r=(26 * f, 0, mix(-50, -5, u) + drift(t, 6, 1.6)), shadow=(.18, -.26, 20, .5, -.4), op=clamp(u * 6)); line(S, t, "one green stamp", "voice", 3.7, 1.45, -3.95, 3.4, wt(4, "little") - .3, out=20.35, height=.95)
 def s4(S, t):
     """One stamp, one page, twenty-four pages, one book. Then what it cost, and what it bought."""
     u, q, f = bigstamp(S, t); z0 = Z0; a = ez(t, 22.7, 2.4, e=GLIDE); b = ez(t, 25.0, 1.3); c = ez(t, 26.5, 1.5); e = ez(t, 29.6, 1.5); g = ez(t, 32.8, 1.7); w = T3.out(t)
     x, y, d = mix(SX, 0, a), mix(SY, 0, a), zoom(z0, 19.5, a); d = mix(d, 17.4, b) + .5 * ez(t, 31.0, 1.8) ; x += .35 * e * (1 - g) + g * 14 + w * 8; y += -1.2 * e + 1.2 * g
-    S.camera(Cam(x + drift(t, 5, .1) * min(1, d / 18), y + drift(t, 6, .1) * min(1, d / 18), d, 0, 0, Track((20.6, 0), (22.3, -5), (24.4, 2.5), (25.8, 0), (26.6, 0), (28, -1.2), (30.8, .8), (33, 0), (34.6, 0))(t), focus=0, ap=.34 * clamp(d / 10)))
+    hs = 1 - ez(t, 20.6, 1.8); ks = Z0 / 8.8      # the hand-held sway of the shot before runs on into this one
+    S.camera(Cam(x + mix(drift(t, 5, .1) * min(1, d / 18), drift(t, 9, .14) * ks, hs), y + mix(drift(t, 6, .1) * min(1, d / 18), drift(t, 10, .1) * ks, hs), d, 0, 0, Track((20.6, 0), (22.3, -5), (24.4, 2.5), (25.8, 0), (26.6, 0), (28, -1.2), (30.8, .8), (33, 0), (34.6, 0))(t), focus=0, ap=.34 * clamp(d / 10)))
     backdrop(S, "green", -6, 24, x=7, travel=22, extra=1.5); 
     if t > 22.6: S.quad(tex("bg_frozen_f"), 3, 1, -5.8, w=44, blur=8, tint=(.17, .26, .20)); S.quad(tex("bg_gifts_f"), 22, -2, -5.7, w=22, blur=8, tint=(.2, .28, .23), op=ez(t, 32.6, .8, e=SOFT)) if t > 32.6 else None
     glow(S, 0, 0, -5, 26, "#6fa07c", .16); glow(S, 14, 0, -5, 20, "#cfe0b8", .16)
@@ -68,7 +69,7 @@ def s4(S, t):
     for i in range(1, 50): o = clamp((fl * 60 - i) / 6); cx, cy = cell(i, PS); S.quad(tex("stamp"), PX + cx, PY + cy, .001 + (1 - SNAP(o)) * .25, w=PS * .178, op=SNAP(o)) if o > 0 and t < 25.95 else None
     S.quad(tex("page_full"), PX, PY, .002, w=PS, op=ez(t, 24.5, .4, e=SOFT)) if t > 24.5 else None
     if t < 24.95:
-        cw = PS * .178; S.quad(tex("stamp"), PX + cell(0, PS)[0] + drift(t, 4, .005) * (1 - q), PY + cell(0, PS)[1] + mix(.0105, 0, q), mix(.975, .003, q), w=mix(cw * .98, cw, q), r=(26 * f, 0, mix(-5, 0, q) + drift(t, 6, 1.6) * (1 - q)), shadow=(.02, -.03, 16 * (1 - q) + 2, .45, 0))
+        cw = PS * .178; S.quad(tex("stamp"), PX + cell(0, PS)[0] + drift(t, 4, .05) * ks * (1 - q), PY + cell(0, PS)[1] + mix(.2 * ks, 0, q), mix(ks, .003, q), w=mix(3.5 * ks, cw, q), r=(26 * f, 0, mix(-5, 0, q) + drift(t, 6, 1.6) * (1 - q)), shadow=(mix(.18 * ks, .01, q), mix(-.26 * ks, -.015, q), 18 * (1 - q) + 2, mix(.5, .45, q), mix(-.4 * ks, 0, q)))
     dm = ez(t, 23.6, .8) * (1 - ez(t, 25.2, .8)); dim(S, .62 * dm, z=.6)
     roll(S, t, "1,200", "hero", 8.7, 0, -.9, 1.2, wt(6, "twelve") - .15, 1.0, out=25.1) if t < 25.7 else None; line(S, t, "stamps", "info", 5.0, 0, -2.1, 1.25, wt(6, "stamps") - .35, out=25.05)
     tag(S, t, "l_book", -1.4, -4.3, .5, 4.2, wt(6, "full") - .2, rz=-3, out=30.0)
@@ -86,12 +87,12 @@ def s4(S, t):
 
 def s5(S, t):
     """Whose stamps these were: the company's own showroom, then its trademark. We leave through the black of its seal."""
-    i = T3.inn(t); p = ez(t, 38.0, 2.2); a = ez(t, 40.1, 1.6); u = T4.out(t) / T4.k; q = ez(t, 42.2, 1.0); ox, oy = 10.62, -.42
-    S.camera(Cam(mix(8 * i + mix(0, .1, p), 10.6, a) + drift(t, 1, .12) * (1 - u), mix(mix(-.4, .5, p), .1, a) + (oy - .1) * SOFT(clamp(u * 1.6)) + drift(t, 2, .1) * (1 - u), zoom(zoom(18, 14.6, p) + 2.6 * a, .42, u), 0, 0, Track((36.4, 3), (38, -1.5), (40.1, -1.5), (41.6, 1.2), (43.2, 6))(t), focus=0, ap=.3 * (1 - u)))
+    i = T3.inn(t); p = ez(t, 38.0, 2.2); a = ez(t, 40.1, 1.6); u = T4.out(t) / T4.k; q = ez(t, 42.2, 1.0); ox, oy = 10.455, -1.207
+    S.camera(Cam(mix(8 * i + mix(0, .1, p), 10.6, a) + (ox - 10.6) * SOFT(clamp(u * 1.6)) + drift(t, 1, .12) * (1 - u), mix(mix(-.4, .5, p), .1, a) + (oy - .1) * SOFT(clamp(u * 1.6)) + drift(t, 2, .1) * (1 - u), zoom(zoom(18, 14.6, p) + 2.6 * a, .42, u), 0, 0, Track((36.4, 3), (38, -1.5), (40.1, -1.5), (41.6, 1.2), (43.2, 6))(t), focus=0, ap=.3 * (1 - u)))
     backdrop(S, "green", -5, 24, x=5, travel=16, extra=1.4); glow(S, 0, 1, -4, 22, "#cfe0b8", .3); glow(S, 11, 0, -4, 20, "#cfe0b8", .22)
     S.quad(tex("pr_office"), -5.2, -7.0, -2.6, w=9, r=(0, 0, 11), shadow=SHS, tint=(.5, .55, .5), blur=3); S.quad(tex("pr_showroom2"), 5.4, 7.6, -2.6, w=9, r=(0, 0, -9), shadow=SHS, tint=(.5, .55, .5), blur=3)
     v = ez(t, 36.0, 1.5); S.quad(tex("pr_showroom"), 0, .6 - (1 - v) * 3, .1, w=10.0, r=(0, 0, -1.6 + (1 - v) * -6), shadow=SH)
-    line(S, t, "biggest", "voice", 6.6, 0, 4.75, 1.0, wt(10, "biggest") - .3, height=2.2); tag(S, t, "l_sh", 0, -3.9, 1.0, 8.2, wt(10, "sperry") - .45, rz=1.4)
+    line(S, t, "biggest", "voice", 6.6, 0, 4.75, 1.0, wt(10, "biggest") - .3, height=2.2); tag(S, t, "l_sh", -.2, -3.9, 1.0, 7.8, wt(10, "sperry") - .45, rz=1.4)
     r = ez(t, 40.0, 1.5); S.quad(tex("doc_mark"), 10.6 + (1 - r) * 5, -.4, .2, w=9.4, r=(0, 0, 0 + (1 - r) * 12), shadow=SH)
     o = 1 - ez(t, 42.35, .35, e=SOFT); line(S, t, "since", "voice", 4.4, 9.2, 1.9, 1.2, wt(11, "since") - .35, on="light", out=42.3); line(S, t, "1896", "hero", 7.6, 10.75, -6.35, 1.0, wt(11, "1896") - .4, on="light", key=True, out=42.3)
     dust(S, t, -8, 18, n=20, seed=5, op=.4 * (1 - u))
@@ -100,7 +101,7 @@ CAST = [("cust_left", -7.6, -3.2, -2.6, 5.4, 0), ("polka", -3.9, -3.3, -1.0, 4.4
 def s6(S, t):
     """Three out of five carry stamps. Then the question nobody could answer: a book with an empty price tag."""
     i = ez(t, 43.05, 1.9, 1, 0); a = ez(t, 49.3, 1.7); w = T5.out(t)
-    S.camera(Cam(mix(ez(t, 43.2, 5.5, -2.0, .3, GLIDE), 0, a) + drift(t, 3, .14), a * 21 + w * 9 + drift(t, 4, .12), 18 + 1.4 * i - 1.6 * ez(t, 51.6, 3.0) + ez(t, 47.4, 1.6, 0, 1.0) * (1 - a), 0, 0, Track((43.2, 3), (45.6, 0), (49.4, 0), (50.3, -4), (51.4, 0))(t), focus=0, ap=.34))
+    S.camera(Cam(mix(ez(t, 43.2, 5.5, -2.0, .3, GLIDE), 0, a) + drift(t, 3, .14), a * 21 + w * 9 + drift(t, 4, .12), zoom(18, 40, -T4.inn(t)) - 1.6 * ez(t, 51.6, 3.0) + ez(t, 47.4, 1.6, 0, 1.0) * (1 - a), 0, 0, Track((43.2, 3), (45.6, 0), (49.4, 0), (50.3, -4), (51.4, 0))(t), focus=0, ap=.34))
     S.quad(tex("bg_busy_f"), 0, 1, -10, w=52, blur=8, tint=(.18, .27, .21)); S.quad(tex("bg_soup"), 0, 24, -9.9, w=30, blur=10, tint=(.13, .20, .16), op=ez(t, 48.9, .8, e=SOFT)) if t > 48.9 else None; glow(S, 0, 3, -9, 22, "#cfe0b8", .16); glow(S, 0, 21, -9, 24, "#cfe0b8", .30)
     line(S, t, "in 1964, more than", "info", 7.6, 0, 7.15, -3.6, wt(12, "1964") - .25); roll(S, t, "60%", "hero", 9.6, 0, 1.75, -3.8, wt(12, "sixty") - .4, 1.0, key=True)
     for k, (n, x, y, z, ww, s) in enumerate(CAST):
@@ -113,7 +114,7 @@ def s6(S, t):
         sw = 16 * math.exp(-max(0, t - 53.2) * .9) * math.sin((t - 53.2) * 3.4) * ez(t, 53.0, .5, e=SOFT); u = ez(t, wt(13, "idea") - .75, .8); hx, hy = 1.5, 23.4; aa = math.radians(sw - 90); tx_, ty_ = hx + 2.6 * math.cos(aa), hy + 2.6 * math.sin(aa) + (1 - u) * 4
         S.ribbon(tex("cord"), np.linspace((hx, hy + (1 - u) * 4, .9), (tx_, ty_, .9), 12), .07, b=1) if u > 0 else None; S.quad(tex("l_q"), tx_, ty_ - .75, 1.0, w=4.6, r=(0, 0, sw), op=clamp(u * 4), shadow=(.2, -.3, 16, .5, -.4)) if u > 0 else None
         line(S, t, "almost", "voice", 4.2, -1.7, 27.1, 1.0, wt(13, "almost") - .35); line(S, t, "half", "hero", 6.6, -1.2, 23.6, -.9, wt(13, "half") - .4); line(S, t, "had no idea", "info", 7.8, 0, 15.75, 1.6, wt(13, "had") - .2)
-    dust(S, t, -9, 9, -10, 30, n=40, seed=6)
+    dust(S, t, -9, 9, -10, 30, n=40, seed=6); dim(S, 1 - ez(t, 43.2, .75, e=SOFT), z=6, w=90, h=90, c="#1a1613")
 
 def s7(S, t):
     """The same pot as in the first shot, now alone in one lamp. Somebody paid for it."""

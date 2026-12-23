@@ -106,7 +106,7 @@ def s18(S, t):
         S.quad(tex("doc_summary"), SM[0], SM[1], 0, w=SM[2], r=(0, 0, SM[3]), shadow=SH); D = ("doc_summary", *SM)
         for y0, x0, x1, t0 in ((.810, .32, .92, 169.7), (.827, .08, .92, 170.2)): p, q = on(*D, x0, y0), on(*D, x1, y0); mark(S, t, (p[0], p[1], .06), (q[0], q[1], .06), t0, .6, .055)
         yy = py + 4.3; S.quad(S.white, 17, yy + .4, .4, w=26, h=7.4 * c, tint=hexc(DEEP), op=.94) if c > 0 else None
-        tag(S, t, "n_got", 14.6, yy + 2.65, .9, 4.5, wt(48, "savers") - .3, rz=-2); line(S, t, "$3", "hero", 3.6, 14.6, yy - 2.0, .8, wt(48, "got") - .2, key=True, height=4.4)
+        tag(S, t, "n_got", 15.0, yy + 2.65, .9, 4.5, wt(48, "savers") - .3, rz=-2); line(S, t, "$3", "hero", 3.6, 14.85, yy - 2.0, .8, wt(48, "got") - .2, key=True, height=4.4)
         tag(S, t, "n_took", 18.95, yy + 1.0, .9, 4.3, wt(48, "higher") - .3, rz=2); line(S, t, "70¢", "hero", 2.1, 18.95, yy - 1.9, .8, wt(48, "prices") - .2)
     dust(S, t, -8, 26, n=36, seed=17)
 

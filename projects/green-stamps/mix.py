@@ -249,4 +249,4 @@ play(194.92, 160.72, DUR, fi=.06)                                        # after
 t = np.arange(N) / SR
 ride = np.interp(t, [0, .5, 4.7, 5.4, 42.6, 44, 55.8, 56.4, 59, 110.2, 111.4, 113, 171.5, 173, 178, 195, 197, 223.5, 225, 239, 246.4, 250, 256.8, 258.5, DUR], [.9, 1, 1, 1, 1, 1, 1, .8, .8, .95, .75, 1, 1, .85, .8, 1, 1, .95, 1, 1.05, .74, .74, .74, .95, 1])
 V = voice_chain(read("voice.wav"), N); act = speaking(V)
-master(dict(voice=.52 * V, music=.47 * make_way(music * ride[:, None], act, .64, .42), beds=.95 * make_way(S.render("bed"), act, .6, .25), foley=1.2 * make_way(S.render("fx"), act, .55, .15)), "mix.wav", ".mix", solo=S.solo, fade_in=.02, fade_out=.5)
+master(dict(voice=.52 * V, music=.47 * make_way(music * ride[:, None], act, .64, .42), beds=.95 * make_way(S.render("bed"), act, .6, .25), foley=limit(1.2 * make_way(S.render("fx"), act, .55, .15), .55)), "mix.wav", ".mix", solo=S.solo, fade_in=.02, fade_out=.5, peak=-3.0)
