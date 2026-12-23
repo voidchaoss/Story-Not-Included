@@ -1,7 +1,7 @@
 # Who Really Paid for Green Stamps?
 
-**Stage now:** 3 Script (approved, waiting for the recording)
-**Waiting for:** two files from the user: the voiceover (one clean WAV) and the instrumental track. Production starts when the voiceover arrives. The music can come later, up to the rough preview: remind once
+**Stage now:** 4 Production
+**Waiting for:** nothing. Next stop: the rough preview, shown to the user before any final render
 
 | | |
 |---|---|
@@ -25,8 +25,8 @@ Asked together with the script approval. "Own" means the user makes and sends it
 
 | | Choice: own / built-in | Chosen on, in the user's words | File, and its state |
 |---|---|---|---|
-| Voice | own | 2026-12-23, "Approve, I make both." | not here yet |
-| Music | own (Suno prompt in `script.md`, part 4) | 2026-12-23, "Approve, I make both." | not here yet |
+| Voice | own | 2026-12-23, "Approve, I make both." | arrived 2026-12-23. `voice.flac` (same samples as the WAV sent), 8:44, 24 kHz mono. Every number and name right. Word times in `words.json` |
+| Music | own (Suno prompt in `script.md`, part 4) | 2026-12-23, "Approve, I make both." | arrived 2026-12-23. `music.flac` (same samples), Suno, 3:19, 48 kHz stereo, about 103 bpm, G minor, clean ending. Map in `music.json` |
 
 Built-in voice: which `voices/N.wav`, so that later films can keep the same narrator:
 
@@ -45,3 +45,6 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - "Waldbaum's" pronunciation is not confirmed by a source
 - Mrs. Paul West: read through Money (2016), not in the original Life issue
 - The scans on archive.org open as text only. Its picture servers are blocked here (needed only if old catalog pages from 1915 or 1921 are wanted as pictures)
+- The voiceover is 8:44, not 10:00, because it was read faster than planned. The film follows the voice, with some longer breaths at the chapter turns
+- The music is 3:19, about a third of the film: use it in sections, with silences, and keep its own ending for the last picture
+- "Sales" at 3:10 of the voiceover sounds a little blurred ("soils"). No fact depends on it, so no new take is needed

@@ -1,0 +1,8 @@
+# large files that can be made again: voice.wav and music.wav come from the .flac copies (identical samples)
+voice.wav
+music.wav
+mix.wav
+.mix/
+.render/
+sounds/
+assets/raw/*.tif
