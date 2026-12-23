@@ -1,7 +1,7 @@
 # Who Really Paid for Green Stamps
 
-**Stage now:** 5 Publishing, package in the making
-**Waiting for:** nothing
+**Stage now:** 5 Publishing, package sent
+**Waiting for:** the user's changes, or a yes to close the project
 
 | | |
 |---|---|
@@ -18,7 +18,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 | Script | Version 1, 2026-12-23 | approved, 2026-12-23: "Approve, I make both" |
 | Rough preview | Version 1, 2026-12-23 (4:25, commit 26388ad) | approved, 2026-12-23: "Render final version" |
 | Final video | Version 1, 2026-12-23: `Who-Really-Paid-for-Green-Stamps.mp4`, 1080x1920, 30 fps, 4:25, 379 MB, made with `--mbps 11` because the upload limit is 400 MiB (too large for the repository, the user keeps the copy) | approved, 2026-12-23: "Approve final film" |
-| Publishing package | | |
+| Publishing package | Version 1, 2026-12-23: `publish.md`, `captions.srt`, `thumbnail.jpg` | |
 
 ## Voice and music
 Asked together with the script approval. "Own" means the user makes and sends it, "built-in" means it is made here.
@@ -38,6 +38,7 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - Length: 4:25 instead of 5:00, because the voiceover is 4:15. Tell the user at the preview
 
 ## Files
+- `publish.md`: title, description, tags, comment, settings, thumbnail prompts. `captions.srt`. `thumbnail.jpg`, from the film's own photographs (`make/thumbnail.py`)
 - `stills/`: six frames from the finished film, for the thumbnail and as a record of its look
 - `script.txt`: spoken words only, version 1, 683 words
 - `script.md`: the package for the user: script, direction table, delivery instructions, Suno prompt, sources, pictures
