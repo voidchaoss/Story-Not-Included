@@ -68,3 +68,8 @@ Checked on 2026-12-25.
 - A chrome Westinghouse toaster from a national park collection, Wikimedia Commons (public domain).
 - Pages of the hearings, the 1933 Bulletin and the 1970 memo: US government documents.
 - **No photograph found so far:** the toy dog, the Chicago bank and its Cadillac, a bank counter full of gifts.
+
+## Data for the ceiling chart (checked 2026-12-25)
+
+- **Red line, highest rate a member bank could pay on savings:** 3% from 1 Nov 1933, 2.5% from 1 Feb 1935, 3% from 1 Jan 1957, up to 4% from 1 Jan 1962 (3.5% if held less than 12 months until 24 Nov 1964), still 4% in January 1970. Federal Reserve Bulletin, [January 1961](https://fraser.stlouisfed.org/files/docs/publications/FRB/1960s/frb_011961.pdf) and [January 1970, p. A11](https://fraser.stlouisfed.org/files/docs/publications/FRB/1970s/frb_011970.pdf)
+- **Cream line, market rate:** 3-month Treasury bills, yearly average, [Economic Report of the President 1975, table C-58](https://fraser.stlouisfed.org/files/docs/publications/ERP/1975/ERP_1975.pdf). 1933 0.515, 1940 0.014, 1950 1.218, 1955 1.753, 1956 2.658, 1957 3.267, 1958 1.839, 1959 3.405, 1960 2.928, 1961 2.378, 1962 2.778, 1963 3.157, 1964 3.549, 1965 3.954, 1966 4.881, 1967 4.321, 1968 5.339, 1969 6.677. No figures for 1934 to 1938 in the table, so the line is drawn from the years that have one

@@ -1,0 +1,1103 @@
+{
+ "umbrella": {
+  "queries": [
+   "umbrella",
+   "black umbrella",
+   "umbrella closed",
+   "umbrella shop window",
+   "red umbrella",
+   "umbrella stand",
+   "folded umbrella",
+   "open umbrella black rain",
+   "umbrellas",
+   "people umbrellas rain city"
+  ],
+  "answered": [
+   "flickr",
+   "loc",
+   "smithsonian"
+  ],
+  "silent": {
+   "met": "blocked by this machine's network settings"
+  },
+  "hits": 175,
+  "last": "2026-12-25"
+ },
+ "toy dog": {
+  "queries": [
+   "toy",
+   "toy dog",
+   "plush dog toy",
+   "stuffed dog toy",
+   "toy dog plush",
+   "stuffed animal",
+   "toys department store",
+   "cocker spaniel toy",
+   "soft toy dog brown",
+   "plush puppy",
+   "stuffed animal dog shelf",
+   "dog figurine",
+   "stuffed toy animals"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "loc",
+   "smithsonian"
+  ],
+  "silent": {
+   "nasa": "blocked by this machine's network settings"
+  },
+  "hits": 190,
+  "last": "2026-12-25"
+ },
+ "suitcase": {
+  "queries": [
+   "suitcase",
+   "vintage suitcase",
+   "luggage",
+   "luggage store display",
+   "suitcases station"
+  ],
+  "answered": [
+   "flickr",
+   "loc",
+   "smithsonian"
+  ],
+  "silent": {
+   "met": "blocked by this machine's network settings"
+  },
+  "hits": 83,
+  "last": "2026-12-25"
+ },
+ "elderly people": {
+  "queries": [
+   "elderly women 1970s",
+   "elderly women washington 1970s",
+   "senior citizens rally 1970s",
+   "elderly couple bench",
+   "elderly woman purse",
+   "senior citizens",
+   "elderly leffler 1970s",
+   "old people protest sign washington",
+   "social security elderly demonstration",
+   "elderly couple"
+  ],
+  "answered": [
+   "flickr",
+   "loc",
+   "wellcome"
+  ],
+  "silent": {},
+  "hits": 55,
+  "last": "2026-12-25"
+ },
+ "hearing room": {
+  "queries": [
+   "senate committee hearing 1979",
+   "house committee hearing room 1978",
+   "congressional hearing witness table 1977",
+   "senate hearing u.s. news",
+   "house banking committee",
+   "congressional hearing 1979 leffler",
+   "rayburn building hearing room",
+   "house of representatives committee hearing",
+   "house office building committee room"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 58,
+  "last": "2026-12-25"
+ },
+ "chrome toaster": {
+  "queries": [
+   "toaster chrome",
+   "toaster 1950",
+   "vintage toaster",
+   "toaster bread slices",
+   "old toaster",
+   "toaster",
+   "electric toaster chrome",
+   "toast popping toaster",
+   "vintage chrome toaster",
+   "sunbeam toaster",
+   "toastmaster toaster",
+   "electric toaster 1950s"
+  ],
+  "answered": [
+   "commons",
+   "europeana",
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 168,
+  "last": "2026-12-25"
+ },
+ "bread slices": {
+  "queries": [
+   "slice of toast"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 30,
+  "last": "2026-12-25"
+ },
+ "bank counter": {
+  "queries": [
+   "savings bank interior tellers",
+   "seamen's bank for savings",
+   "bank interior gottscho",
+   "bank teller counter",
+   "bank tellers customers window 1950s",
+   "gottscho-schleisner savings bank tellers",
+   "bank vault gottscho",
+   "savings and loan interior gottscho"
+  ],
+  "answered": [
+   "flickr",
+   "loc"
+  ],
+  "silent": {},
+  "hits": 89,
+  "last": "2026-12-25"
+ },
+ "television set": {
+  "queries": [
+   "vintage television",
+   "old television set",
+   "television set",
+   "television set living room 1950s",
+   "television store display"
+  ],
+  "answered": [
+   "flickr",
+   "loc",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 78,
+  "last": "2026-12-25"
+ },
+ "bank failure": {
+  "queries": [
+   "bank run 1931 crowd",
+   "closed bank great depression",
+   "abandoned bank farm security",
+   "crowd outside bank",
+   "world-telegram bank depositors 1933",
+   "nywts bank runs depression 1933",
+   "bank holiday 1933"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 57,
+  "last": "2026-12-25"
+ },
+ "capitol": {
+  "queries": [
+   "capitol dome washington highsmith",
+   "us capitol dome",
+   "united states capitol highsmith dome",
+   "capitol leffler"
+  ],
+  "answered": [
+   "flickr",
+   "loc"
+  ],
+  "silent": {},
+  "hits": 64,
+  "last": "2026-12-25"
+ },
+ "passbook": {
+  "queries": [
+   "bank book",
+   "savings bank",
+   "passbook savings",
+   "bank book ledger",
+   "old ledger book"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 50,
+  "last": "2026-12-25"
+ },
+ "Carter Glass": {
+  "queries": [
+   "carter glass steagall",
+   "senator carter glass 1933"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 1,
+  "last": "2026-12-25"
+ },
+ "magnifier": {
+  "queries": [
+   "magnifying glass",
+   "magnifier lens",
+   "loupe"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 26,
+  "last": "2026-12-25"
+ },
+ "Federal Reserve building": {
+  "queries": [
+   "federal reserve board building washington",
+   "federal reserve building horydczak",
+   "federal reserve building highsmith"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 36,
+  "last": "2026-12-25"
+ },
+ "penny": {
+  "queries": [
+   "one cent coin",
+   "penny coin"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 32,
+  "last": "2026-12-25"
+ },
+ "five dollar bill": {
+  "queries": [
+   "5 dollars federal reserve note"
+  ],
+  "answered": [
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 0,
+  "last": "2026-12-25"
+ },
+ "electric plug": {
+  "queries": [
+   "electrical outlet plug",
+   "power cord plug",
+   "plug electric cord"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 30,
+  "last": "2026-12-25"
+ },
+ "one dollar bill": {
+  "queries": [
+   "1 dollar silver certificate"
+  ],
+  "answered": [
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 0,
+  "last": "2026-12-25"
+ },
+ "bank facade": {
+  "queries": [
+   "bank building main street highsmith",
+   "bank building columns",
+   "old bank building"
+  ],
+  "answered": [
+   "flickr",
+   "loc"
+  ],
+  "silent": {},
+  "hits": 34,
+  "last": "2026-12-25"
+ },
+ "New York bank street": {
+  "queries": [
+   "wall street 1930s",
+   "broad street new york stock exchange 1932",
+   "wall street skyscrapers gottscho"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 20,
+  "last": "2026-12-25"
+ },
+ "supermarket 1970s": {
+  "queries": [
+   "supermarket shopping 1970s u.s. news",
+   "shopper meat counter supermarket 1973",
+   "grocery store prices inflation 1974",
+   "food prices 1973 supermarket leffler",
+   "grocery shopping trikosko",
+   "meat boycott 1973",
+   "shopping food prices harrity"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 12,
+  "last": "2026-12-25"
+ },
+ "banknotes": {
+  "queries": [
+   "dollar bills",
+   "one hundred dollar bills pile"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 25,
+  "last": "2026-12-25"
+ },
+ "time clock": {
+  "queries": [
+   "wall clock"
+  ],
+  "answered": [
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 16,
+  "last": "2026-12-25"
+ },
+ "cadillac": {
+  "queries": [
+   "cadillac 1970",
+   "vintage cadillac front"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 18,
+  "last": "2026-12-25"
+ },
+ "bank vault": {
+  "queries": [
+   "bank vault door",
+   "safe deposit vault"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 30,
+  "last": "2026-12-25"
+ },
+ "Gray Panthers": {
+  "queries": [
+   "gray panthers",
+   "maggie kuhn",
+   "senior citizens demonstration",
+   "maggie kuhn gray panthers"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {
+   "commons": "overloaded right now, ask it again in a minute"
+  },
+  "hits": 26,
+  "last": "2026-12-25"
+ },
+ "kitchen table": {
+  "queries": [
+   "vintage kitchen table",
+   "farm family kitchen table bills",
+   "formica table kitchen"
+  ],
+  "answered": [
+   "flickr",
+   "loc"
+  ],
+  "silent": {},
+  "hits": 48,
+  "last": "2026-12-25"
+ },
+ "adding machine": {
+  "queries": [
+   "adding machine"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 30,
+  "last": "2026-12-25"
+ },
+ "Proxmire": {
+  "queries": [
+   "william proxmire",
+   "proxmire"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 4,
+  "last": "2026-12-25"
+ },
+ "calendar": {
+  "queries": [
+   "calendar 1971",
+   "wall calendar",
+   "desk calendar pages"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 31,
+  "last": "2026-12-25"
+ },
+ "groceries": {
+  "queries": [
+   "grocery bag food"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 15,
+  "last": "2026-12-25"
+ },
+ "sign": {
+  "queries": [
+   "price tag blank",
+   "enamel sign blank"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 28,
+  "last": "2026-12-25"
+ },
+ "Volcker": {
+  "queries": [
+   "paul volcker",
+   "volcker federal reserve"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 4,
+  "last": "2026-12-25"
+ },
+ "Carter signing": {
+  "queries": [
+   "jimmy carter signing bill 1980",
+   "president carter signing legislation",
+   "jimmy carter desk oval office 1979"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 9,
+  "last": "2026-12-25"
+ },
+ "Chicago 1971": {
+  "queries": [
+   "chicago loop 1970s",
+   "chicago bank lasalle street"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 4,
+  "last": "2026-12-25"
+ },
+ "kitchen": {
+  "queries": [
+   "woman kitchen toaster 1950s",
+   "kitchen appliances display store",
+   "breakfast table toaster",
+   "housewife kitchen 1950s",
+   "modern kitchen gottscho"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 12,
+  "last": "2026-12-25"
+ },
+ "money market": {
+  "queries": [
+   "stock exchange trading floor 1970s",
+   "money bills counting treasury"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 16,
+  "last": "2026-12-25"
+ },
+ "cash register": {
+  "queries": [
+   "old cash register"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 15,
+  "last": "2026-12-25"
+ },
+ "tv": {
+  "queries": [
+   "television",
+   "crt television",
+   "old tv"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 48,
+  "last": "2026-12-25"
+ },
+ "money": {
+  "queries": [
+   "currency",
+   "federal reserve note",
+   "bank teller money",
+   "counting money bank",
+   "bureau of engraving and printing currency sheets",
+   "cash money hand",
+   "stack of dollars",
+   "money counting",
+   "stacks of money",
+   "dollar bill"
+  ],
+  "answered": [
+   "flickr",
+   "loc",
+   "smithsonian"
+  ],
+  "silent": {
+   "loc": "503 Server Error: Service Unavailable for url: https://www.loc.gov/photos/?q=stacks+of+money&fo=json&c=32&fa=online-format%3Aimage"
+  },
+  "hits": 106,
+  "last": "2026-12-25"
+ },
+ "grocery": {
+  "queries": [
+   "supermarket shelves cans",
+   "shopping cart groceries",
+   "grocery store shelves woman shopping 1960s",
+   "supermarket",
+   "inflation prices food"
+  ],
+  "answered": [
+   "flickr",
+   "loc"
+  ],
+  "silent": {
+   "loc": "('Connection broken: IncompleteRead(290816 bytes read, 121464 more expected)', IncompleteRead(290816 bytes read, 121464 more expected))"
+  },
+  "hits": 45,
+  "last": "2026-12-25"
+ },
+ "clock": {
+  "queries": [
+   "clock bank"
+  ],
+  "answered": [
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 2,
+  "last": "2026-12-25"
+ },
+ "toaster in kitchen": {
+  "queries": [
+   "electric toaster table",
+   "toaster"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 20,
+  "last": "2026-12-25"
+ },
+ "massachusetts bank": {
+  "queries": [
+   "savings bank massachusetts"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 16,
+  "last": "2026-12-25"
+ },
+ "bread": {
+  "queries": [
+   "loaf of bread slices white",
+   "toasted bread slice"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 30,
+  "last": "2026-12-25"
+ },
+ "coins": {
+  "queries": [
+   "quarters nickels dimes",
+   "penny coin"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {
+   "loc": "('Connection broken: IncompleteRead(57344 bytes read, 523481 more expected)', IncompleteRead(57344 bytes read, 523481 more expected))"
+  },
+  "hits": 8,
+  "last": "2026-12-25"
+ },
+ "hands": {
+  "queries": [
+   "elderly hands",
+   "old woman hands"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 28,
+  "last": "2026-12-25"
+ },
+ "purse": {
+  "queries": [
+   "vintage purse handbag"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 14,
+  "last": "2026-12-25"
+ },
+ "bow": {
+  "queries": [
+   "red gift bow ribbon",
+   "gift wrapped box ribbon"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 29,
+  "last": "2026-12-25"
+ },
+ "marble": {
+  "queries": [
+   "marble floor",
+   "marble wall texture"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 26,
+  "last": "2026-12-25"
+ },
+ "paper": {
+  "queries": [
+   "old paper texture"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 15,
+  "last": "2026-12-25"
+ },
+ "wood desk": {
+  "queries": [
+   "wooden desk top"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 16,
+  "last": "2026-12-25"
+ },
+ "green wall": {
+  "queries": [
+   "green wall texture"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 15,
+  "last": "2026-12-25"
+ },
+ "street": {
+  "queries": [
+   "main street small town"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 16,
+  "last": "2026-12-25"
+ },
+ "luggage": {
+  "queries": [
+   "suitcases stack"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 14,
+  "last": "2026-12-25"
+ },
+ "microphone": {
+  "queries": [
+   "microphone table conference"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 13,
+  "last": "2026-12-25"
+ },
+ "gavel": {
+  "queries": [
+   "gavel"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 15,
+  "last": "2026-12-25"
+ },
+ "dog toy": {
+  "queries": [
+   "teddy bear dog",
+   "toy puppy",
+   "stuffed puppy"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 43,
+  "last": "2026-12-25"
+ },
+ "dollar": {
+  "queries": [
+   "one dollar bill",
+   "five dollar bill",
+   "us currency banknotes"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 47,
+  "last": "2026-12-25"
+ },
+ "car": {
+  "queries": [
+   "cadillac coupe deville",
+   "1971 cadillac",
+   "cadillac eldorado",
+   "cadillac sedan"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 43,
+  "last": "2026-12-25"
+ },
+ "two banks": {
+  "queries": [
+   "savings bank building",
+   "bank building facade columns",
+   "bank highsmith",
+   "bank 1970s u.s. news",
+   "bank building riggs washington",
+   "drive-in bank"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {
+   "loc": "('Connection broken: IncompleteRead(753664 bytes read, 404801 more expected)', IncompleteRead(753664 bytes read, 404801 more expected))"
+  },
+  "hits": 48,
+  "last": "2026-12-25"
+ },
+ "television": {
+  "queries": [
+   "portable tv",
+   "black and white television antenna",
+   "television retro room",
+   "family watching television",
+   "television set"
+  ],
+  "answered": [
+   "flickr",
+   "loc"
+  ],
+  "silent": {},
+  "hits": 53,
+  "last": "2026-12-25"
+ },
+ "Chicago": {
+  "queries": [
+   "state street chicago 1970s",
+   "chicago skyline 1970",
+   "chicago street highsmith loop",
+   "chicago leffler",
+   "chicago 1970 trikosko"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 19,
+  "last": "2026-12-25"
+ },
+ "Cadillac": {
+  "queries": [
+   "automobile showroom 1970s",
+   "cadillac automobile",
+   "cadillac car 1960s",
+   "automobile show cadillac"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {
+   "loc": "503 Server Error: Service Unavailable for url: https://www.loc.gov/photos/?q=Cadillac+car+1960s&fo=json&c=32&fa=online-format%3Aimage"
+  },
+  "hits": 32,
+  "last": "2026-12-25"
+ },
+ "stock exchange": {
+  "queries": [
+   "new york stock exchange floor 1979",
+   "stock exchange floor traders"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 19,
+  "last": "2026-12-25"
+ },
+ "toaster": {
+  "queries": [
+   "toaster kitchen counter",
+   "silver toaster",
+   "toaster museum",
+   "1950s kitchen",
+   "kitchen appliances retro"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 64,
+  "last": "2026-12-25"
+ },
+ "savings and loan": {
+  "queries": [
+   "savings and loan highsmith",
+   "savings and loan association building"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 18,
+  "last": "2026-12-25"
+ },
+ "bank": {
+  "queries": [
+   "savings bank building",
+   "first national bank building",
+   "bank window"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 45,
+  "last": "2026-12-25"
+ },
+ "scissors": {
+  "queries": [
+   "scissors"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 16,
+  "last": "2026-12-25"
+ },
+ "knife": {
+  "queries": [
+   "bread knife"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 15,
+  "last": "2026-12-25"
+ },
+ "counter": {
+  "queries": [
+   "marble counter top",
+   "wood table top surface"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 31,
+  "last": "2026-12-25"
+ },
+ "curtain": {
+  "queries": [
+   "velvet curtain"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 14,
+  "last": "2026-12-25"
+ },
+ "floor": {
+  "queries": [
+   "checkerboard floor"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 15,
+  "last": "2026-12-25"
+ },
+ "sky": {
+  "queries": [
+   "clouds sky"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 13,
+  "last": "2026-12-25"
+ },
+ "city": {
+  "queries": [
+   "chicago skyline",
+   "chicago downtown street"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 30,
+  "last": "2026-12-25"
+ },
+ "keys": {
+  "queries": [
+   "car keys"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 14,
+  "last": "2026-12-25"
+ },
+ "road": {
+  "queries": [
+   "night road headlights",
+   "city street night lights"
+  ],
+  "answered": [
+   "flickr"
+  ],
+  "silent": {},
+  "hits": 31,
+  "last": "2026-12-25"
+ },
+ "office": {
+  "queries": [
+   "women typists office adding machines"
+  ],
+  "answered": [
+   "loc"
+  ],
+  "silent": {},
+  "hits": 3,
+  "last": "2026-12-25"
+ },
+ "power cord and plug": {
+  "queries": [
+   "electrical cord plug",
+   "electric plug",
+   "power cord"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 38,
+  "last": "2026-12-25"
+ }
+}

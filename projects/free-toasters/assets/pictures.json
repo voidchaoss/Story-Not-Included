@@ -1,0 +1,416 @@
+{
+ "cut/toA0.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_4022861993.jpg"
+  ]
+ },
+ "cut/toB0.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_27595212043.jpg"
+  ]
+ },
+ "cut/proxmire.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2024639947.tif"
+  ]
+ },
+ "cut/dogs.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_30929019640.jpg"
+  ]
+ },
+ "cut/dog1.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_3203838913.jpg"
+  ]
+ },
+ "cut/hatbox.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643398738600-1643398751141-0.jpg"
+  ]
+ },
+ "cut/lens0.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399927672-0.jpg"
+  ]
+ },
+ "cut/case0.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_18808652991.jpg"
+  ]
+ },
+ "cut/toast0.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_42012916852.jpg"
+  ]
+ },
+ "cut/umb0.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_51476953406.jpg"
+  ]
+ },
+ "cut/bow0.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_51243869206.jpg"
+  ]
+ },
+ "cut/eldo0.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_42690607671.jpg"
+  ]
+ },
+ "cut/patman0.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2020631033.tif"
+  ]
+ },
+ "cut/volcker.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2024630612.tif"
+  ]
+ },
+ "cut/vaultdoor.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_ca1295_18.tif"
+  ]
+ },
+ "cut/coin.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_60952153.jpg"
+  ]
+ },
+ "cut/bill.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_38832491274.jpg"
+  ]
+ },
+ "cut/dogF.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_30929019640.jpg"
+  ]
+ },
+ "cut/bankA.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2018700866.tif"
+  ]
+ },
+ "cut/bankB.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2015630059.jpg"
+  ]
+ },
+ "cut/bankD.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_ct0400_1.tif"
+  ]
+ },
+ "cut/plug.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_4106215673.jpg"
+  ]
+ },
+ "cut/capitol.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2011630697.jpg"
+  ]
+ },
+ "cut/umb.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_51476953406.jpg"
+  ]
+ },
+ "set/hear72.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2020631033.tif"
+  ]
+ },
+ "set/senate.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2025164447.tif"
+  ]
+ },
+ "set/senate2.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2025164446.tif"
+  ]
+ },
+ "set/teller.jpg": {
+  "kind": "scan",
+  "from": [
+   "loc_ca1295_11.tif"
+  ]
+ },
+ "set/teller95.jpg": {
+  "kind": "scan",
+  "from": [
+   "loc_2016811485.tif"
+  ]
+ },
+ "set/crowd33.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2002709319.tif"
+  ]
+ },
+ "set/vault.jpg": {
+  "kind": "scan",
+  "from": [
+   "loc_ca1295_18.tif"
+  ]
+ },
+ "set/fedvault.jpg": {
+  "kind": "scan",
+  "from": [
+   "loc_mt0187_8.tif"
+  ]
+ },
+ "set/dome.jpg": {
+  "kind": "scan",
+  "from": [
+   "loc_ca1295_13.tif"
+  ]
+ },
+ "set/hall.jpg": {
+  "kind": "scan",
+  "from": [
+   "loc_ca1295_10.tif"
+  ]
+ },
+ "set/chicago.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2017702562.tif"
+  ]
+ },
+ "set/aisle76.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2024630174.tif"
+  ]
+ },
+ "set/check80.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2026162830.tif"
+  ]
+ },
+ "set/byob74.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2018654079.tif"
+  ]
+ },
+ "set/super57.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2017657528.tif"
+  ]
+ },
+ "set/tv81.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2026160324.tif"
+  ]
+ },
+ "set/seniors.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2026162962.tif"
+  ]
+ },
+ "set/kitchen.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2020741789.tif"
+  ]
+ },
+ "set/phone.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2020741847.tif"
+  ]
+ },
+ "set/peoples.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_91480754.tif"
+  ]
+ },
+ "set/tellers2.jpg": {
+  "kind": "scan",
+  "from": [
+   "loc_ca0847_9.tif"
+  ]
+ },
+ "set/boston5.jpg": {
+  "kind": "photo",
+  "from": [
+   "flickr_15705195044.jpg"
+  ]
+ },
+ "set/fedland.jpg": {
+  "kind": "photo",
+  "from": [
+   "flickr_27180474167.jpg"
+  ]
+ },
+ "set/stereo27.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2017659379.tif"
+  ]
+ },
+ "set/wall27.jpg": {
+  "kind": "photo",
+  "from": [
+   "loc_2017659379.tif"
+  ]
+ },
+ "set/springfield.jpg": {
+  "kind": "scan",
+  "from": [
+   "loc_2018733232.tif"
+  ]
+ },
+ "set/seamen.jpg": {
+  "kind": "scan",
+  "from": [
+   "loc_2018728088.tif"
+  ]
+ },
+ "set/outlet.jpg": {
+  "kind": "photo",
+  "from": [
+   "flickr_7061968891.jpg"
+  ]
+ },
+ "set/pennies.jpg": {
+  "kind": "photo",
+  "from": [
+   "flickr_60952153.jpg"
+  ]
+ },
+ "set/doc_act.jpg": {
+  "kind": "scan",
+  "from": [
+   "doc_act33.png"
+  ]
+ },
+ "set/doc_frb.jpg": {
+  "kind": "scan",
+  "from": [
+   "doc_frb33.png"
+  ]
+ },
+ "set/doc_memo.jpg": {
+  "kind": "scan",
+  "from": [
+   "doc_memo70.png"
+  ]
+ },
+ "cut/car0.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_51791252910.jpg"
+  ]
+ },
+ "cut/seniorW.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2026162962.tif"
+  ]
+ },
+ "cut/tvset.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2026160324.tif"
+  ]
+ },
+ "cut/crowdL.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2002709319.tif"
+  ]
+ },
+ "cut/crowdM.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2002709319.tif"
+  ]
+ },
+ "cut/crowdR.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2002709319.tif"
+  ]
+ },
+ "cut/toA.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_4022861993.jpg"
+  ]
+ },
+ "cut/toA_mid.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_4022861993.jpg"
+  ]
+ },
+ "cut/toA_front.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_4022861993.jpg"
+  ]
+ },
+ "cut/bankB2.webp": {
+  "kind": "photo",
+  "from": [
+   "loc_2015630059.jpg"
+  ]
+ },
+ "cut/toastS.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_42012916852.jpg"
+  ]
+ },
+ "cut/billS.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_38832491274.jpg"
+  ]
+ },
+ "cut/plug3.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_4106215673.jpg"
+  ]
+ }
+}

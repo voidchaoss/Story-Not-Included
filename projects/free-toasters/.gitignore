@@ -1,0 +1,10 @@
+.render/
+.mix/
+*.mp4
+mix.wav
+sounds/
+__pycache__/
+music.wav
+assets/raw/*.tif
+assets/cut/*_check.jpg
+preview*.mp4
