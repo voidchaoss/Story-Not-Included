@@ -1,7 +1,7 @@
 # Channel introduction: Story Not Included
 
-**Stage now:** 5 Publishing, waiting for changes or a yes to close
-**Waiting for:** the user's answer to the publishing package
+**Stage now:** Closed 2026-12-25
+**Waiting for:** nothing
 
 | | |
 |---|---|
@@ -18,7 +18,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 | Script | version 1, 2026-12-25, the user's words unchanged | approved 2026-12-25: "Approved, I make both" |
 | Rough preview | preview 1, 2026-12-25, 26.4 s, 540 x 960, with sound | approved 2026-12-25: "Approve the preview" |
 | Final video | film 1, 2026-12-25, 26.4 s, 1080 x 1920, 30 fps, 48.6 MB, -14.8 LUFS | approved 2026-12-25: "Approve the film" |
-| Publishing package | version 1, 2026-12-25, `publish.md` and `captions.srt` | |
+| Publishing package | version 1, 2026-12-25, `publish.md` and `captions.srt` | approved 2026-12-25: "Close the project" |
 
 ## Voice and music
 Asked together with the script approval. "Own" means the user makes and sends it, "built-in" means it is made here.
@@ -60,3 +60,13 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - The film leaves its question open. An early episode should answer it
 - The film runs about 26 s and not 30, because the recorded voice is quicker than planned. Tell the user at the preview
 - `voice.py plan` does not count the word "and". The script has 51 words, not 49
+
+## Delivered
+- Final film: 26.4 s, 1080 x 1920, 30 fps, with sound, sent to the user on 2026-12-25. Not in the repository. To make it again: `mix.py`, then `render.py final`
+- `publish.md`: two thumbnail prompts, title with alternatives, description with the required credits, tags, hashtags, pinned comment, settings, share text
+- `captions.srt`: captions
+- `stills/`: seven frames from the film
+- `script.md`, `research.md`, `CREDITS.md`, `audio/CREDITS.md`: script, sources and rights
+
+## Results after publishing
+Nothing reported yet.
