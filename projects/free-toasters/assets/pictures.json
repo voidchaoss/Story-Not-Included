@@ -412,5 +412,11 @@
   "from": [
    "flickr_4106215673.jpg"
   ]
+ },
+ "set/marble.jpg": {
+  "kind": "scan",
+  "from": [
+   "loc_ca1295_11.tif"
+  ]
  }
 }

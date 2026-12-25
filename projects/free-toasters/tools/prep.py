@@ -4,7 +4,7 @@ import cv2, numpy as np, os, sys
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R, S, C = P + "/assets/raw/", P + "/assets/set/", P + "/assets/cut/"
 SETS = {  # name: (file, left, top, right, bottom, width in px)
  "hear72": ("loc_2020631033.tif", .02, .025, .975, .965, 3000), "senate": ("loc_2025164447.tif", .02, .025, .975, .965, 2800), "senate2": ("loc_2025164446.tif", .02, .025, .975, .965, 2800),
- "teller": ("loc_ca1295_11.tif", .045, .04, .97, .98, 2200), "teller95": ("loc_2016811485.tif", .08, .03, .94, .9, 2600),
+ "teller": ("loc_ca1295_11.tif", .045, .04, .97, .98, 2200), "marble": ("loc_ca1295_11.tif", .26, .535, .76, .70, 1900), "teller95": ("loc_2016811485.tif", .08, .03, .94, .9, 2600),
  "crowd33": ("loc_2002709319.tif", .05, .05, .945, .93, 3000), "vault": ("loc_ca1295_18.tif", .04, .045, .975, .985, 2000), "fedvault": ("loc_mt0187_8.tif", .02, .02, .97, .955, 2400),
  "dome": ("loc_ca1295_13.tif", .02, .03, .98, .955, 2800), "hall": ("loc_ca1295_10.tif", .1, .045, .96, .965, 2800), "chicago": ("loc_2017702562.tif", .03, .04, .9, .965, 2800),
  "aisle76": ("loc_2024630174.tif", .035, .045, .965, .955, 3000), "check80": ("loc_2026162830.tif", .03, .04, .965, .95, 2800), "byob74": ("loc_2018654079.tif", .02, .05, .97, .95, 2800),
