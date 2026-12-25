@@ -1,0 +1,91 @@
+{
+ "everyday objects with a missing part": {
+  "queries": [
+   "alarm clock",
+   "toaster",
+   "rotary telephone",
+   "iron clothes vintage",
+   "light bulb",
+   "umbrella",
+   "tea kettle",
+   "radio",
+   "camera",
+   "pencil sharpener",
+   "typewriter",
+   "scissors",
+   "desk fan",
+   "clock",
+   "zipper",
+   "roller skates",
+   "sewing machine",
+   "telephone",
+   "sneakers"
+  ],
+  "answered": [
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 248,
+  "last": "2026-12-25"
+ },
+ "period living room": {
+  "queries": [
+   "vardagsrum",
+   "olohuone 1960",
+   "living room interior",
+   "sofa coffee table 1950s",
+   "house living room gottscho",
+   "living room 1955"
+  ],
+  "answered": [
+   "commons",
+   "europeana",
+   "flickr",
+   "loc"
+  ],
+  "silent": {},
+  "hits": 53,
+  "last": "2026-12-25"
+ },
+ "bowl and lid": {
+  "queries": [
+   "plastburk lock",
+   "muovikulho",
+   "plastic lid",
+   "food storage container",
+   "plastic bowl",
+   "bowl with lid",
+   "plastic container lid",
+   "mixing bowls"
+  ],
+  "answered": [
+   "europeana",
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {},
+  "hits": 87,
+  "last": "2026-12-25"
+ },
+ "living room of the period": {
+  "queries": [
+   "vardagsrum 1950",
+   "woonkamer 1955",
+   "family living room 1956",
+   "living room 1950s",
+   "living room sofa 1955"
+  ],
+  "answered": [
+   "commons",
+   "europeana",
+   "flickr",
+   "smithsonian"
+  ],
+  "silent": {
+   "loc": "503 Server Error: Service Unavailable for url: https://www.loc.gov/photos/?q=living+room+sofa+1955&fo=json&c=18&fa=online-format%3Aimage"
+  },
+  "hits": 42,
+  "last": "2026-12-25"
+ }
+}

@@ -1,0 +1,338 @@
+{
+ "cut/bowl_yellow.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_91674_GSM_delobjekt_795425.jpg"
+  ]
+ },
+ "cut/clock.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_29501616138.jpg"
+  ]
+ },
+ "cut/bowl_blue.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_91674_GSM_delobjekt_795426.jpg"
+  ]
+ },
+ "cut/bowl_white.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_91674_GSM_delobjekt_102162.jpg"
+  ]
+ },
+ "cut/box_square.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_91674_GSM_delobjekt_866212.jpg"
+  ]
+ },
+ "cut/kettle.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643381040022-1643381058749-0.jpg"
+  ]
+ },
+ "cut/typewriter.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643398738600-1643398748138-0.jpg"
+  ]
+ },
+ "cut/camera.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643398738600-1643398738612-0.jpg"
+  ]
+ },
+ "cut/bulb.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399967153-1.jpg"
+  ]
+ },
+ "cut/sewing.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643381040022-1643381068118-1.jpg"
+  ]
+ },
+ "cut/shoe.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1790673087787-1790673091517-0.jpg"
+  ]
+ },
+ "cut/dealer.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_9005266839.jpg"
+  ]
+ },
+ "cut/lid.webp": {
+  "kind": "photo",
+  "from": [
+   "europeana_91674_GSM_delobjekt_795425.jpg"
+  ]
+ },
+ "cut/room.webp": {
+  "kind": "photo",
+  "from": [
+   "commons_134660747.jpg"
+  ]
+ },
+ "cut/party.webp": {
+  "kind": "photo",
+  "from": [
+   "flickr_9005266839.jpg"
+  ]
+ },
+ "cut/kettle_hole.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643381040022-1643381058749-0.jpg"
+  ]
+ },
+ "cut/kettle_piece.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643381040022-1643381058749-0.jpg"
+  ]
+ },
+ "cut/typewriter_hole.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643398738600-1643398748138-0.jpg"
+  ]
+ },
+ "cut/typewriter_piece.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643398738600-1643398748138-0.jpg"
+  ]
+ },
+ "cut/camera_hole.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643398738600-1643398738612-0.jpg"
+  ]
+ },
+ "cut/camera_piece.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643398738600-1643398738612-0.jpg"
+  ]
+ },
+ "cut/sewing_hole.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643381040022-1643381068118-1.jpg"
+  ]
+ },
+ "cut/sewing_piece.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643381040022-1643381068118-1.jpg"
+  ]
+ },
+ "cut/bulb_hole.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399967153-1.jpg"
+  ]
+ },
+ "cut/bulb_piece.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1643399887910-1643399967153-1.jpg"
+  ]
+ },
+ "cut/shoe_hole.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1790673087787-1790673091517-0.jpg"
+  ]
+ },
+ "cut/shoe_piece.webp": {
+  "kind": "photo",
+  "from": [
+   "smithsonian_ld1-1790673087787-1790673091517-0.jpg"
+  ]
+ },
+ "brand/front.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/front_body.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/front_slip.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/front_leg_l.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/front_leg_r.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/three.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/three_body.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/three_slip.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/three_leg_l.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/three_leg_r.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/part.png": {
+  "kind": "art",
+  "from": [
+   "logo-mark.png"
+  ]
+ },
+ "brand/mark_empty.png": {
+  "kind": "art",
+  "from": [
+   "logo-mark.png"
+  ]
+ },
+ "brand/logo_panel.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_S.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_T.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_O.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_R.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_Y.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_n0.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_n1.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_n2.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_n3.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_n4.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_n5.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_n6.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_n7.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_n8.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_n9.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ },
+ "brand/logo_n10.png": {
+  "kind": "art",
+  "from": [
+   "logo-full.webp"
+  ]
+ }
+}

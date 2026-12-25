@@ -1,0 +1,53 @@
+{
+ "logo-mark.png": {
+  "id": "own:logo-mark.png",
+  "title": "S mark of the channel logo",
+  "date": "",
+  "by": "Story Not Included, the channel itself",
+  "rights": "The channel's own artwork",
+  "page": "supplied by the channel's owner with the script on 2026-12-25",
+  "kind": "art",
+  "size": "1200x1200",
+  "file": "brand/logo-mark.png",
+  "verified": {
+   "basis": "The channel's own logo and character. The channel's owner sent them for this film: 'I have attached my channel's assets too.'",
+   "page": "message of 2026-12-25 with the script",
+   "date": "2026-12-25",
+   "by": "hand"
+  }
+ },
+ "logo-full.webp": {
+  "id": "own:logo-full.webp",
+  "title": "Full channel logo",
+  "date": "",
+  "by": "Story Not Included, the channel itself",
+  "rights": "The channel's own artwork",
+  "page": "supplied by the channel's owner with the script on 2026-12-25",
+  "kind": "art",
+  "size": "2000x1250",
+  "file": "brand/logo-full.webp",
+  "verified": {
+   "basis": "The channel's own logo and character. The channel's owner sent them for this film: 'I have attached my channel's assets too.'",
+   "page": "message of 2026-12-25 with the script",
+   "date": "2026-12-25",
+   "by": "hand"
+  }
+ },
+ "mascot-turnaround.webp": {
+  "id": "own:mascot-turnaround.webp",
+  "title": "Box character, five views",
+  "date": "",
+  "by": "Story Not Included, the channel itself",
+  "rights": "The channel's own artwork",
+  "page": "supplied by the channel's owner with the script on 2026-12-25",
+  "kind": "art",
+  "size": "2000x667",
+  "file": "brand/mascot-turnaround.webp",
+  "verified": {
+   "basis": "The channel's own logo and character. The channel's owner sent them for this film: 'I have attached my channel's assets too.'",
+   "page": "message of 2026-12-25 with the script",
+   "date": "2026-12-25",
+   "by": "hand"
+  }
+ }
+}
