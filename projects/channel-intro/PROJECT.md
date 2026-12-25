@@ -1,7 +1,7 @@
 # Channel introduction: Story Not Included
 
-**Stage now:** 4 Production. Rough preview made 2026-12-25
-**Waiting for:** the user's answer to the rough preview
+**Stage now:** 4 Production. Preview approved 2026-12-25, final render running
+**Waiting for:** nothing. Next stop: the final film
 
 | | |
 |---|---|
@@ -16,7 +16,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 | Checkpoint | Version shown, date | Result, in the user's words |
 |---|---|---|
 | Script | version 1, 2026-12-25, the user's words unchanged | approved 2026-12-25: "Approved, I make both" |
-| Rough preview | preview 1, 2026-12-25, 26.4 s, 540 x 960, with sound | |
+| Rough preview | preview 1, 2026-12-25, 26.4 s, 540 x 960, with sound | approved 2026-12-25: "Approve the preview" |
 | Final video | | |
 | Publishing package | | |
 
@@ -34,7 +34,7 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - The script is the user's own. Return it with only the corrections the facts require, marked. Suggest anything else separately
 - Look: flat paper in the channel's own colours, measured from the logo: navy `#12263f`, cream `#fcebcb`, blue `#2f67bf`, yellow `#f5b73c`, orange `#ff5a1f`. Printed dots as on the box character. Real photographs on top
 - Thread: the orange triangle of the S is the missing part. It is cut out of real objects, chased, and clicks into the logo
-- The burp in the pause is a plastic lid popping plus a real, short human burp through a hollow room. The user decides at the preview whether that joke stays
+- The burp in the pause is a plastic lid popping plus a real, short human burp through a hollow room. The user saw it in the preview and approved it
 - Every step of the box falls on the music (137 beats a minute), and the track's final chord meets the lid at 25.0 s
 - Type: the reference typography, unchanged. The lettering inside the logo is artwork and stays as it is
 - Pictures that are not real, each with its reason, and whether the user has seen them: the logo and the box character are the channel's own artwork, sent by the user for this film. They fill 56% of the picture area over time. Every other picture is a photograph
