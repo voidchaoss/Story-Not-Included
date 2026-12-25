@@ -334,5 +334,23 @@
   "from": [
    "logo-full.webp"
   ]
+ },
+ "brand/front_lip.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/three_lip.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
+ },
+ "brand/three_eyes.png": {
+  "kind": "art",
+  "from": [
+   "mascot-turnaround.webp"
+  ]
  }
 }

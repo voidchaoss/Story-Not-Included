@@ -1,7 +1,7 @@
 # Channel introduction: Story Not Included
 
-**Stage now:** 4 Production. Voice and music received 2026-12-25, pictures being cut out
-**Waiting for:** nothing. Next stop: the rough preview
+**Stage now:** 4 Production. Rough preview made 2026-12-25
+**Waiting for:** the user's answer to the rough preview
 
 | | |
 |---|---|
@@ -16,7 +16,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 | Checkpoint | Version shown, date | Result, in the user's words |
 |---|---|---|
 | Script | version 1, 2026-12-25, the user's words unchanged | approved 2026-12-25: "Approved, I make both" |
-| Rough preview | | |
+| Rough preview | preview 1, 2026-12-25, 26.4 s, 540 x 960, with sound | |
 | Final video | | |
 | Publishing package | | |
 
@@ -32,19 +32,27 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 
 ## Decisions
 - The script is the user's own. Return it with only the corrections the facts require, marked. Suggest anything else separately
-- Look: not decided yet. Colours sampled by eye from the logo so far: navy, cream, blue, yellow, orange. Measure them from `brand/` before use
+- Look: flat paper in the channel's own colours, measured from the logo: navy `#12263f`, cream `#fcebcb`, blue `#2f67bf`, yellow `#f5b73c`, orange `#ff5a1f`. Printed dots as on the box character. Real photographs on top
+- Thread: the orange triangle of the S is the missing part. It is cut out of real objects, chased, and clicks into the logo
+- The burp in the pause is a plastic lid popping plus a real, short human burp through a hollow room. The user decides at the preview whether that joke stays
+- Every step of the box falls on the music (137 beats a minute), and the track's final chord meets the lid at 25.0 s
 - Type: the reference typography, unchanged. The lettering inside the logo is artwork and stays as it is
-- Pictures that are not real, each with its reason, and whether the user has seen them: the logo and the box character are the channel's own artwork, sent by the user for this film
+- Pictures that are not real, each with its reason, and whether the user has seen them: the logo and the box character are the channel's own artwork, sent by the user for this film. They fill 56% of the picture area over time. Every other picture is a photograph
 
 ## Files
 - `script.md`: script, direction, delivery, Suno prompt, sources, version 1, current
 - `research.md`: fact ledger, and which pictures exist
 - `script.txt`: the user's script, spoken words only, unchanged
+- `storyboard.md`, `shots.md`: scenes, and where each picture comes from
+- `film.py`: the film. `mix.py`, `clips.py`: the sound. `prep_brand.py`, `prep_photo.py`: the cutouts
+- `CREDITS.md`, `audio/CREDITS.md`: pictures and sounds
 - `brand/logo-mark.png`: the S mark, 1200 x 1200, transparent
 - `brand/logo-full.webp`: the full logo on cream
 - `brand/mascot-turnaround.webp`: the box character from five sides, on one sheet, with labels that must be cut away
 
 ## Open points
 - The bowls come from Gothenburg City Museum (1960, GM:38188), reached through the environment `story-not-included`. Helsinki City Museum refuses downloads, and floridamemory.com blocks automated readers, so the 1958 party photo stays at 600 px
+- Video description needs, besides the four lines in `CREDITS.md`: Joseph Janney Steinmetz Collection, State Library and Archives of Florida (JJS1342)
+- The voice file is 24 kHz, a little dull. A 44.1 or 48 kHz export would sound brighter. Optional
 - The film runs about 26 s and not 30, because the recorded voice is quicker than planned. Tell the user at the preview
 - `voice.py plan` does not count the word "and". The script has 51 words, not 49

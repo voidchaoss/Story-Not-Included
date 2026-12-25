@@ -32,7 +32,7 @@ def paint(n, L, a, trim=True):
     c = P[L] * a[..., None]; f = lambda v: cv2.resize(v.astype("f4"), None, fx=1 / SS, fy=1 / SS, interpolation=cv2.INTER_AREA)
     c, a = f(c), f(a); r = save(n, c / np.maximum(a, 1e-3)[..., None], a, trim); print(n, r); return r
 def grown(m, r): return cv2.GaussianBlur((cv2.dilate(m.astype("u1"), ell(r)) > 0).astype("f4"), (0, 0), F * .4) > .5
-def rig(name, box, gaps, slip, hip, split, back, flip_eyes=None):
+def rig(name, box, gaps, slip, hip, split, back, front, eyes=None):
     L, out = classes(*box, gaps, slip); h, w = L.shape; yy, xx = np.mgrid[:h, :w]; solid = ~out; paint(name, L, solid.astype("f4"), False)
     # paper slip, with its own outline. Its lower half is continued in the same slant, because it can rise out of the box
     face = L == N.index("slip"); ys, xs = np.where(face); foot = ys.max(); hull = cv2.convexHull(np.stack([xs, ys], 1).astype("i4")); m = np.zeros((h, w), "u1"); cv2.fillConvexPoly(m, hull, 1)
@@ -51,10 +51,12 @@ def rig(name, box, gaps, slip, hip, split, back, flip_eyes=None):
         row = (L == 0) & solid & side; r0 = int(hy + F * 9); n, C, S = comps(row[r0:r0 + 1]); q = 1 + S[1:, 4].argmax(); x0, x1 = S[q, 0], S[q, 0] + S[q, 2]; tube = (xx >= x0) & (xx < x1) & (yy > hy - F * 14) & (yy < r0 + F * 14)
         g = grown(col & side, int(F * 6.5)) | tube; paint(f"{name}_leg_{k}", np.where(col & side, L, 0), g.astype("f4"), False); body &= ~((yy > hy) & side & ((xx >= x0 - F * 4) & (xx < x1 + F * 4) | (yy > (max(hip) + 9) * F)))
     paint(name + "_body", B, body.astype("f4"), False)
+    lip = np.zeros((h, w), "u1"); cv2.fillPoly(lip, [(np.array(front) * F).astype("i4")], 1); paint(name + "_lip", B, (body & (lip == 0)).astype("f4"), False)      # the box without its opening: goes in front of the slip
+    if eyes: e = np.zeros((h, w), "u1"); [cv2.circle(e, (int(x * F), int(y * F)), int(r * F), 1, -1) for x, y, r in eyes]; paint(name + "_eyes", L, (e > 0).astype("f4"), False)
 
 if __name__ == "__main__":
-    rig("front", (70, 100, 452, 548), [(60, 250), (322, 245), (195, 350)], [(147, 80), (162, 21), (172, 13), (268, 13), (277, 24), (252, 80)], (333, 333), 196, [(0, 57), (382, 57)])
-    rig("three", (484, 100, 846, 548), [(48, 250), (185, 350)], [(127, 81), (142, 21), (153, 12), (242, 6), (251, 16), (226, 81)], (332, 334), 163, [(0, 60), (112, 53), (233, 51), (300, 60)])
+    rig("front", (70, 100, 452, 548), [(60, 250), (322, 245), (195, 350)], [(147, 80), (162, 21), (172, 13), (268, 13), (277, 24), (252, 80)], (333, 333), 196, [(0, 57), (382, 57)], [(74, 0), (306, 0), (306, 78), (74, 78)])
+    rig("three", (484, 100, 846, 548), [(48, 250), (185, 350)], [(127, 81), (142, 21), (153, 12), (242, 6), (251, 16), (226, 81)], (332, 334), 163, [(0, 60), (112, 53), (233, 51), (300, 60)], [(66, 0), (290, 0), (290, 58), (236, 77), (66, 79)], [(115, 175, 33), (171.5, 176.5, 35)])
     # ---- the S mark and its missing part
     m = cv2.imread(H + "/brand/logo-mark.png", -1).astype("f4"); al = m[..., 3] / 255; c = m[..., :3]
     ora = np.clip((c[..., 2] - c[..., 0] - 90) / 100, 0, 1) * al; ys, xs = np.where(ora > .5); x, y, w, h = xs.min(), ys.min(), np.ptp(xs) + 1, np.ptp(ys) + 1; q = np.s_[y - 6:y + h + 6, x - 6:x + w + 6]
