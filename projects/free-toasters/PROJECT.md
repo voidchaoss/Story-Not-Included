@@ -35,7 +35,7 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - Colours: ledger green `#1f3a31`, ledger cream `#e9dfc4`, brass `#b58a4a`, vault black `#0f1311`, red `#dc2f1c` only for the line and one word at a time. 1933 is cold steel, the gift years warm cream, Chicago neon at night, the savers' loss cold and pale, the end glows orange like a heating coil
 - Type: the reference typography, unchanged.
 - Pictures that are not real: none. Only paper, light, shadow, labels, the drawn line and the rate chart are made
-- Real stand-ins, labelled on screen: a plush dog for the toy of 1980 ("Not the original dog"), another seniors' group of 1981 for the Gray Panthers, a Cadillac of the time for the Chicago bank's car, a committee room of 1972 for the 1979 hearing (the man in it is labelled: Congressman Wright Patman, not the lawyer), Senator Proxmire in a photo of 1967. To name at the preview
+- Real stand-ins, labelled on screen: a plush dog for the toy of 1980 ("Not the original dog"), another seniors' group of 1981 for the Gray Panthers, a Cadillac Sedan de Ville for the Chicago bank's car ("Sedan de Ville, not the original car"; its source gives the model but no year), a committee room of 1972 for the 1979 hearing (the man in it is labelled: Congressman Wright Patman, not the lawyer), Senator Proxmire in a photo of 1967. To name at the preview
 - Sound: every object has its own recording, the drawn line is always the same marker. The user's track is cut so that its breaks and returns land on the turns of the story, and it stops on its own last note after the last word
 
 - Camera: floats on a slow circle through the whole film (`film.py`), so no shot ever stands still

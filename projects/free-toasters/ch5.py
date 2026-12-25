@@ -3,7 +3,7 @@ from lib import *
 A, B, C_, D = 94.42, 102.86, 112.02, 119.42
 T0, T1, T2, T3 = Through(A, 1.3), Through(B, 1.2), Through(C_, 1.2), Through(D, 1.3)
 def build():
-    label("free", "Free", "red", "hero", 2); label("bought", "Bought", "ink", "hero", 5); label("pl", " ", "ink"); label("carp", "The car", "paper", seed=4); label("lost", "Interest lost", "paper", seed=8); label("time", "Time, February 1971", "ink", seed=2)
+    label("free", "Free", "red", "hero", 2); label("bought", "Bought", "ink", "hero", 5); label("pl", " ", "ink"); label("carp", "The car", "paper", seed=4); label("lost", "Interest lost", "paper", seed=8); label("time", "Time, February 1971", "ink", seed=2); label("deville", "Sedan de Ville, not the original car", "ink", seed=6)
 PLATE = (0, -5.52)
 def car(S, x, y, z, w, dim=1., lights=0.): S.quad(tex("blob"), x, y - .205 * w, z - .1, w=1.12 * w, h=.16 * w, op=.8); S.quad(tex("car"), x, y, z, w=w, tint=(dim, dim, dim * 1.02)); k = w / 11.6; S.quad(S.white, x, y - 1.95 * k, z + .01, w=2.3 * k, h=1.45 * k, tint=(.02, .02, .022)); [S.quad(tex("glow"), x + a * k, y + .25 * k, z + .3, w=(2.6 + 4 * lights) * k, tint=hexc("#ffe9b8"), op=.55 * lights, blend=1) for a in (-4.65, -2.8, 3.23, 5.04)] if lights else None
 def street(S, x=0, blur=0., dim=0.):
@@ -17,7 +17,7 @@ def s15(S, t):
     on = Track((96.28, 0), (96.36, .7), (96.42, .25), (96.52, 1, SNAP))(t); last = ez(t, 100.9, .8); d = max(1.25 * (1 - on), dark + .3 * last); street(S, 0, 5 * dark + 4 * last + 3 * (1 - on), d); far = 1 - ez(t, 94.5, .8)
     if far > 0: q = tex("chicago"); fall(S, 4.1 + 16 * q.ch / q.cw - 4.2, -9.3, 90, 9, .84 * far, up=True)      # the picture ends in the night sky while the camera is still far away
     stack(S, t, [("1971", "hero", 8.8, 94.85)], 8.6, -4, x=-1.9, out=96.2)
-    car(S, 0, mix(-3.4, -3.4, r), mix(-7.5, 0, r), 11.4, .92, .55); u = ez(t, 97.15, .5); tag(S, "free", 0, -5.35, .4, 4.6 * (1.5 - .5 * u), -4, u, -1.5)
+    car(S, 0, mix(-3.4, -3.4, r), mix(-7.5, 0, r), 11.4, .92, .55); u = ez(t, 97.15, .5); tag(S, "free", 0, -5.35, .4, 4.6 * (1.5 - .5 * u), -4, u, -1.5); tag(S, "deville", 0, -7.35, .5, 8.2, 1.5, ez(t, 97.6, .7), .8)
     stack(S, t, [("just leave", "info", 6.0, 98.65), ("$25,000", "hero", 10.0, 98.95), ("for five years", "info", 7.8, 100.05), ("and earn", "info", 5.0, 101.2), ("nothing", "voice", 8.4, 101.55, dict(key=True, gap=.25))], 9.2, -3, out=None)
     specks(S, 26, (-8, 24, -8, 9), 1, 7, .3, 3, t)
 def s16(S, t):
