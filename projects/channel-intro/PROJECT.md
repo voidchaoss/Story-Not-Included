@@ -1,7 +1,7 @@
 # Channel introduction: Story Not Included
 
-**Stage now:** 4 Production. Preview approved 2026-12-25, final render running
-**Waiting for:** nothing. Next stop: the final film
+**Stage now:** 4 Production. Final film rendered 2026-12-25
+**Waiting for:** the user's answer to the final film. Stage 5 (thumbnail prompt, YouTube package) opens only after an approval
 
 | | |
 |---|---|
@@ -17,7 +17,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 |---|---|---|
 | Script | version 1, 2026-12-25, the user's words unchanged | approved 2026-12-25: "Approved, I make both" |
 | Rough preview | preview 1, 2026-12-25, 26.4 s, 540 x 960, with sound | approved 2026-12-25: "Approve the preview" |
-| Final video | | |
+| Final video | film 1, 2026-12-25, 26.4 s, 1080 x 1920, 30 fps, 48.6 MB, -14.8 LUFS | |
 | Publishing package | | |
 
 ## Voice and music
@@ -32,7 +32,7 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 
 ## Decisions
 - The script is the user's own. Return it with only the corrections the facts require, marked. Suggest anything else separately
-- Look: flat paper in the channel's own colours, measured from the logo: navy `#12263f`, cream `#fcebcb`, blue `#2f67bf`, yellow `#f5b73c`, orange `#ff5a1f`. Printed dots as on the box character. Real photographs on top
+- Look: flat paper in the channel's own colours, measured from the logo: navy `#12263f`, cream `#fcebcb`, blue `#2f67bf`, yellow `#f5b73c`, orange `#ff5a1f`. Printed dots as on the box character. Real photographs on top. Type in ink `#10131a` or cream `#f6ecd9`, the one key word in red `#dc2f1c`. Grading: light grain, almost no glow on the flat colours, warm lamp glow only in the living room, dusk `#0a1a2c` behind its words
 - Thread: the orange triangle of the S is the missing part. It is cut out of real objects, chased, and clicks into the logo
 - The burp in the pause is a plastic lid popping plus a real, short human burp through a hollow room. The user saw it in the preview and approved it
 - Every step of the box falls on the music (137 beats a minute), and the track's final chord meets the lid at 25.0 s
@@ -45,6 +45,7 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - `script.txt`: the user's script, spoken words only, unchanged
 - `storyboard.md`, `shots.md`: scenes, and where each picture comes from
 - `film.py`: the film. `mix.py`, `clips.py`: the sound. `prep_brand.py`, `prep_photo.py`: the cutouts
+- `stills/`: seven frames from the finished film, for the thumbnail stage. The film itself is not in the repository. `render.py final` makes it again
 - `CREDITS.md`, `audio/CREDITS.md`: pictures and sounds
 - `brand/logo-mark.png`: the S mark, 1200 x 1200, transparent
 - `brand/logo-full.webp`: the full logo on cream
