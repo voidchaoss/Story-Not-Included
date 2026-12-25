@@ -1,13 +1,13 @@
 # Channel introduction: Story Not Included
 
-**Stage now:** 1 Setup
-**Waiting for:** orientation (9:16 or 16:9)
+**Stage now:** 3 Script, version 1 sent 2026-12-25
+**Waiting for:** script approval, voice choice, music choice
 
 | | |
 |---|---|
 | Topic | Introduction video for the channel Story Not Included. The bowl with the burping lid is the example |
-| Orientation | asked 2026-12-25 |
-| Target duration | about 30 s, taken from the user's own script: 49 words, about 27 s with 6 s of pauses at 140 words a minute, plus the logo at the end |
+| Orientation | 9:16. "Vertical", 2026-12-25 |
+| Target duration | 30 s, from the user's own script: 51 words at 145 a minute, 6.5 s of pauses, voice ends about 0:28, logo to 0:30 |
 | Working title | This Is Story Not Included |
 
 ## Approvals
@@ -15,7 +15,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 
 | Checkpoint | Version shown, date | Result, in the user's words |
 |---|---|---|
-| Script | | |
+| Script | version 1, 2026-12-25, the user's words unchanged | |
 | Rough preview | | |
 | Final video | | |
 | Publishing package | | |
@@ -37,10 +37,14 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - Pictures that are not real, each with its reason, and whether the user has seen them: the logo and the box character are the channel's own artwork, sent by the user for this film
 
 ## Files
+- `script.md`: script, direction, delivery, Suno prompt, sources, version 1, current
+- `research.md`: fact ledger, and which pictures exist
 - `script.txt`: the user's script, spoken words only, unchanged
 - `brand/logo-mark.png`: the S mark, 1200 x 1200, transparent
 - `brand/logo-full.webp`: the full logo on cream
 - `brand/mascot-turnaround.webp`: the box character from five sides, on one sheet, with labels that must be cut away
 
 ## Open points
-- Research has not started. To check first: what the "burp" is and who used the word, how the bowls were sold, by whom, and why in living rooms
+- At the start of production: ask for access to `mpfinlandrepox.zetcom.app` (Helsinki City Museum, bowl and lid pictures, CC BY 4.0). Try Wikimedia Commons first, it was overloaded on 2026-12-25
+- No free photograph of a real selling party found yet. Fallback: the bowl in a real living room
+- `voice.py plan` does not count the word "and". The script has 51 words, not 49
