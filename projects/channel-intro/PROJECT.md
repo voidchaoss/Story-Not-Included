@@ -1,7 +1,7 @@
 # Channel introduction: Story Not Included
 
-**Stage now:** 3 Script, approved 2026-12-25. Production starts when the voiceover arrives
-**Waiting for:** the user's voiceover (WAV) and music track (instrumental, 35 s or longer)
+**Stage now:** 4 Production. Voice and music received 2026-12-25, pictures being cut out
+**Waiting for:** nothing. Next stop: the rough preview
 
 | | |
 |---|---|
@@ -25,8 +25,8 @@ Asked together with the script approval. "Own" means the user makes and sends it
 
 | | Choice: own / built-in | Chosen on, in the user's words | File, and its state |
 |---|---|---|---|
-| Voice | own | 2026-12-25: "Approved, I make both" | not received yet |
-| Music | own, from the Suno prompt in `script.md` 4 | 2026-12-25: "Approved, I make both" | not received yet. Remind once if the voice comes without it |
+| Voice | own | 2026-12-25: "Approved, I make both" | `voice.wav`, received 2026-12-25: 23.14 s, 24 kHz mono, all words match the script, not clipped, very quiet background |
+| Music | own, from the Suno prompt in `script.md` 4 | 2026-12-25: "Approved, I make both" | `music.wav`, received 2026-12-25: 50.4 s, 48 kHz stereo, about 136 beats a minute, last hit at 48.7 s |
 
 Built-in voice: which `voices/N.wav`, so that later films can keep the same narrator:
 
@@ -45,6 +45,6 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - `brand/mascot-turnaround.webp`: the box character from five sides, on one sheet, with labels that must be cut away
 
 ## Open points
-- At the start of production: ask for access to `mpfinlandrepox.zetcom.app` (Helsinki City Museum, bowl and lid pictures, CC BY 4.0). Try Wikimedia Commons first, it was overloaded on 2026-12-25
-- No free photograph of a real selling party found yet. Fallback: the bowl in a real living room
+- The bowls come from Gothenburg City Museum (1960, GM:38188), reached through the environment `story-not-included`. Helsinki City Museum refuses downloads, and floridamemory.com blocks automated readers, so the 1958 party photo stays at 600 px
+- The film runs about 26 s and not 30, because the recorded voice is quicker than planned. Tell the user at the preview
 - `voice.py plan` does not count the word "and". The script has 51 words, not 49
