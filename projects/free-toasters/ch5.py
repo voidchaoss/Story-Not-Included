@@ -13,8 +13,8 @@ def street(S, x=0, blur=0., dim=0.):
 def s15(S, t):
     """State Street at night. The car rolls up under the sign, wearing its price: free."""
     i = (T0.inn(t) + 1 - T0.k) / (1 - T0.k); dark = ez(t, 98.5, .9); go = T1.out(t); r = ez(t, 95.0, 2.0)
-    S.camera(Cam(drift(t, 1, .16) + 15 * go + Track((94.6, -3.4), (97.6, 0, GLIDE))(t), .5 * (1 - i) + drift(t, 2, .12) + .2, zoom(7.5, 19.2, i) - 1.4 * ez(t, 97.0, 6, e=GLIDE), 0, 0, Track((A, -2), (96, 0), (102.8, 1.2))(t), focus=mix(-9, 0, ez(t, 95.6, 1.2)), ap=.4))
-    on = Track((96.28, 0), (96.36, .7), (96.42, .25), (96.52, 1, SNAP))(t); d = max(1.25 * (1 - on), dark); street(S, 0, 5 * dark + 3 * (1 - on), d); stack(S, t, [("1971", "hero", 8.8, 94.85)], 8.6, -4, out=96.2)
+    S.camera(Cam(drift(t, 1, .16) + 15 * go + Track((94.6, -3.4), (97.6, 0, GLIDE))(t), .5 * (1 - i) + drift(t, 2, .12) + .2, zoom(23, 19.2, i) - 1.4 * ez(t, 97.0, 6, e=GLIDE), 0, 0, Track((A, -2), (96, 0), (102.8, 1.2))(t), focus=mix(-9, 0, ez(t, 95.6, 1.2)), ap=.4))
+    on = Track((96.28, 0), (96.36, .7), (96.42, .25), (96.52, 1, SNAP))(t); last = ez(t, 100.9, .8); d = max(1.25 * (1 - on), dark + .3 * last); street(S, 0, 5 * dark + 4 * last + 3 * (1 - on), d); stack(S, t, [("1971", "hero", 8.8, 94.85)], 8.6, -4, out=96.2)
     car(S, 0, mix(-3.4, -3.4, r), mix(-7.5, 0, r), 11.4, .92, .55); u = ez(t, 97.15, .5); tag(S, "free", 0, -5.35, .4, 4.6 * (1.5 - .5 * u), -4, u, -1.5)
     stack(S, t, [("just leave", "info", 6.0, 98.65), ("$25,000", "hero", 10.0, 98.95), ("for five years", "info", 7.8, 100.05), ("and earn", "info", 5.0, 101.2), ("nothing", "voice", 8.4, 101.55, dict(key=True, gap=.25))], 9.2, -3, out=None)
     specks(S, 26, (-8, 24, -8, 9), 1, 7, .3, 3, t)

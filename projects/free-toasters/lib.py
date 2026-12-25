@@ -76,9 +76,10 @@ def cap(role):
     if role not in _CAP: b = ImageFont.truetype(os.path.join(FONTS, TYPE[role][0] + ".ttf"), 1000).getbbox("d" if role == "voice" else "H", anchor="ls"); _CAP[role] = -b[1] / 1000
     return _CAP[role]
 def stack(S, t, rows, y, z, x=0, gap=.42, on="dark", out=None):
-    """Lines of type under each other, the first one with its top at y. rows: (words, role, width, start[, options]). A voice line tucks up to the foot of the big word above it."""
+    """Lines of type under each other, the first one with its top at y. rows: (words, role, width, start[, options]). A voice line tucks up to the foot of the big word above it: over it when one of the two is red, only touching it when both have the same colour."""
+    red = [bool(q[4:] and q[4].get("key")) for q in rows]
     for i, (w, role, width, t0, *o) in enumerate(rows):
-        o = dict(o[0]) if o else {}; h = textw(w, role, width, height=o.get("height", 99)).em * cap(role); y -= h if i == 0 else h + o.pop("gap", gap if role != "voice" else -.10 * h if rows[i - 1][1] == "hero" else .20 * h); o.pop("gap", None)
+        o = dict(o[0]) if o else {}; tuck = -.10 if red[i] != red[i - 1] else .07; h = textw(w, role, width, height=o.get("height", 99)).em * cap(role); y -= h if i == 0 else h + o.pop("gap", gap if role != "voice" else tuck * h if rows[i - 1][1] == "hero" else .20 * h); o.pop("gap", None)
         line(S, t, w, role, width, x + o.pop("dx", 0), y, z, t0, on=o.pop("on", on), out=o.pop("out", out), **o)
     return y
 def table(S, name, y, z0, z1, w=30, front=9, tint=(1, 1, 1), x=0):

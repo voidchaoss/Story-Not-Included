@@ -9,7 +9,7 @@ def s1(S, t):
     go = 15 * T1.out(t); d = zoom(8.6, 18, ez(t, -.35, 2.7)) - .5 * ez(t, 3.0, 3.4, e=GLIDE)
     S.camera(Cam(go + ez(t, -.35, 2.7, -1.1, 0) + drift(t, 1, .16), ez(t, -.35, 2.7, -2.6, 0) + drift(t, 2, .12), d, 0, 0, Track((-.4, -4), (2.4, 0), (6.4, 1.2))(t), focus=mix(.4, -.6, ez(t, .3, 1.6)), ap=.5))
     cover(S, "hear72", -9, 18, 0, 1.4, tx=8, ty=1.2, fx=.36, fy=.42); fall(S, -9.5, -8.5, 60, 13, .75); fall(S, 8.4, -8.4, 60, 19, .8 * ez(t, .1, 1.2), up=True)
-    stack(S, t, [("1979", "hero", 8.8, .42)], 9.6, -6, out=3.3); u = ez(t, 1.0, .7) - ez(t, 3.35, .5); tag(S, "cap72", 1.3, 5.55, -5.4, 7.4, -2, u, .8)
+    stack(S, t, [("1979", "hero", 8.8, .42)], 9.6, -6, out=3.3); u = ez(t, 1.0, .7) - ez(t, 3.35, .5); tag(S, "cap72", 1.3, 4.55, -5.4, 7.4, -2, u, .8)
     stack(S, t, [("the end of the", "info", 7.8, 3.85), ("four-toaster", "hero", 12.6, 4.42), ("family", "voice", 7.8, 5.25, dict(key=True))], 9.9, -6)
     S.quad(tex("patman"), 5.6, -1.2, -4.6, h=12.5, shadow=SOFTSH)
     S.quad(tex("toB"), -4.7, -2.5, -2.6, w=3.5, r=(0, 0, 4), shadow=SH); toaster(S, 3.0, -2.6, -1.6, 4.6, (popup(t, 4.95), popup(t, 5.02)), kind="toG", flip=True)

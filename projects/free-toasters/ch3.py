@@ -11,9 +11,9 @@ def build():
     label("lceil", "The ceiling", "red"); label("lmark", "Market rates", "paper", seed=3); label("max1", "Legal maximum", "paper"); label("max2", "Legal maximum", "paper", seed=6)
 def s9(S, t):
     """A real glass ceiling, and on it the two rates: what banks could pay, and what money was worth."""
-    inn = -11 * T0.inn(t); go = 16 * T1.out(t); br = ez(t, 58.35, .9); k = math.exp(-max(0, t - 58.75) * 4) * math.sin((t - 58.75) * 38) * .16 * (t > 58.75)
+    inn = 9.5 * T0.inn(t); go = 16 * T1.out(t); br = ez(t, 58.35, .9); k = math.exp(-max(0, t - 58.75) * 4) * math.sin((t - 58.75) * 38) * .16 * (t > 58.75)
     S.camera(Cam(go + drift(t, 1, .14) + k, inn * 1 + .3 + drift(t, 2, .12) + 1.0 * ez(t, 56.9, 2.4), 18.6 - .9 * ez(t, 52.4, 4.5, e=GLIDE) - .9 * br, 0, 0, Track((A, -5), (53.6, 0), (57, .6), (59.4, -1.6), (60.3, -1))(t) + k * 4, focus=-1, ap=.4))
-    cover(S, "dome", -10, 18.6, 0, 1, tx=8, ty=6, fx=.5, fy=.5, extra=1.0); S.quad(S.white, 0, 0, -9.9, w=90, h=80, tint=(.012, .016, .015), op=.62)
+    cover(S, "dome", -10, 18.6, 0, 1, tx=8, ty=8, fx=.5, fy=.5, extra=1.0); S.quad(S.white, 0, 0, -9.9, w=90, h=80, tint=(.012, .016, .015), op=.62)
     e = 53.0 + (t - 53.0); yrs = Track((52.3, 1933.8), (55.9, 1953, GLIDE), (57.2, 1957, GLIDE), (59.3, 1969.2, Bez(.5, 0, .35, 1)))(t)
     def upto(P, z):
         Q = [p for p in P if p[0] <= yrs]; n = next((p for p in P if p[0] > yrs), None)

@@ -43,7 +43,7 @@ def s6(S, t):
 def s7(S, t):
     """The printed rule itself. Down the column to its name, up to the number."""
     W = 22.6; H = W * 2649 / 2000; px = lambda fx, fy: ((fx - .5) * W, (.5 - fy) * H); inn = (T3.inn(t)) * 9; up = ez(t, 41.25, 1.15); (ax, ay), (bx, by) = px(.708, .289), px(.712, .222); out = T4.out(t)
-    S.camera(Cam(mix(ax, bx, up) + drift(t, 7, .12) + 15 * out, mix(ay - 1.3, by - 2.1, up) + drift(t, 8, .1) - inn * -1, mix(zoom(17, 13.4, ez(t, D, 1.6)), 14.6, up), 0, 0, Track((D, -3), (40.8, -1), (43.9, .5))(t), focus=0, ap=.35))
+    S.camera(Cam(mix(ax, bx, up) + drift(t, 7, .12) + 15 * out, mix(ay - 1.3, by - 2.1, up) + drift(t, 8, .1) - inn, mix(zoom(17, 13.4, ez(t, D, 1.6)), 14.6, up), 0, 0, Track((D, -3), (40.8, -1), (43.9, .5))(t), focus=0, ap=.35))
     S.quad(tex("wallG"), 0, 0, -6, w=90, h=90, tint=(.6, .72, .8)); S.quad(tex("doc_frb"), 0, 0, 0, w=W, shadow=SOFTSH)
     x0, y0 = px(.545, .3005); x1, _ = px(.852, 0); S.ribbon(tex("red"), pen(x0, x1, y0, .02, wob=.03), .17, b=ez(t, 40.3, .75, e=GLIDE), op=.95)
     x0, y0 = px(.497, .2405); x1, _ = px(.80, 0); S.ribbon(tex("red"), pen(x0, x1, y0, .02, wob=.03, seed=4), .17, b=ez(t, 41.95, .8, e=GLIDE), op=.95)

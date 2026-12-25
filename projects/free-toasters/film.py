@@ -10,4 +10,6 @@ def build():
     pictures()
     for _, c in CHAPTERS: c.build()
 def scene(S, t):
-    S.bg = hexc(VAULT); S.fx = finish(); [c for a, c in CHAPTERS if t >= a][-1].play(S, t)
+    S.bg = hexc(VAULT); S.fx = finish(); fix = type(S).camera; a = 2 * math.pi * t / 7.5
+    def held(c): k = min(1, max(0, c.z / 14)); c.x += .20 * k * math.cos(a); c.y += .26 * k * math.sin(a); fix(S, c)       # the camera floats on a slow circle through the whole film: never still, and the same on both sides of a cut
+    S.camera = held; [c for a_, c in CHAPTERS if t >= a_][-1].play(S, t); del S.camera

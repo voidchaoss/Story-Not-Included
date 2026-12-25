@@ -41,7 +41,7 @@ def s31(S, t):
     pile(S, -2.75, L + .1, .3, a, 4.1, .104, seed=5) if a > 0 else None; pile(S, 2.35, L + .1, .1, u if t > 216.9 else 0.01, 4.1, .104)
     tag(S, "u11", -2.3, L + 2.5, 1.2, 5.2, -3, ez(t, 215.95, .7)); tag(S, "m18", 1.4, L - .75, 2.6, 6.2, 3, ez(t, 217.2, .7))
     stack(S, t, [("in", "info", 1.5, 214.5), ("18 months", "hero", 9.6, 214.7)], 9.3, -3, out=216.85)
-    if t > 217.05: stack(S, t, [("more than", "info", 5.4, 217.15)], 9.3, -3); w = text(f"${round(u)}", "hero", 3.4); q = ez(t, 217.1, .35); S.word(w, 0, 5.35, -3, op=q, tint=hexc(CREAM), shadow=(.1, -.16, 20, .65)); line(S, t, "billion", "voice", 5.6, 0, 3.75, -2.9, 218.35)
+    if t > 217.05: stack(S, t, [("more than", "info", 5.4, 217.15)], 9.3, -3); w = text(f"${round(u)}", "hero", 3.4); q = ez(t, 217.1, .35); S.word(w, 0, 5.35, -3, op=q, tint=hexc(CREAM), shadow=(.1, -.16, 20, .65)); line(S, t, "billion", "voice", 5.6, 0, 3.55, -2.9, 218.35)
     specks(S, 22, (-8, 24, -8, 12), 1, 7, .3, 3, t)
 def halves(t, y, z, t0):
     """The red line breaks in the middle. Each half swings down from its end and falls."""
