@@ -13,7 +13,7 @@ def s12(S, t):
     M = rot(0, 0, -1.2)
     for i, (x0, x1, y) in enumerate(((.128, .805, .3795),)): a, b = M @ np.array([*px(x0, y), .03]), M @ np.array([*px(x1, y), .03]); u = np.linspace(0, 1, 50)[:, None]; S.ribbon(tex("red"), a * (1 - u) + b * u + np.c_[np.zeros(50), .03 * np.sin(np.arange(50) * .3 + i), np.zeros(50)], .15, b=ez(t, 77.75, 1.55, e=GLIDE), op=.95)
     S.quad(S.white, 0, 6.4, .6, w=60, h=14.4, tint=(.03, .028, .02), op=.72 * (ez(t, 73.9, .6) - ez(t, 76.2, .7))) if 0 else None
-    stack(S, t, [("when does a gift", "info", 9.4, 74.25), ("become", "info", 4.8, 74.95), ("interest?", "voice", 9.4, 75.3, dict(key=True, gap=.3))], 6.8, 1.6, out=76.3)
+    stack(S, t, [("when does a gift", "info", 9.4, 74.25), ("become", "info", 4.8, 74.95), ("interest?", "voice", 9.4, 75.05, dict(key=True, gap=.3))], 6.8, 1.6, out=76.4)
     g = ez(t, 74.0, .8) - ez(t, 76.25, .7); toaster(S, .2, -5.4 - 9 * (1 - g), 2.4, 6.0, shadow=SH) if g > .01 else None; S.quad(tex("bow"), 1.35, -4.0 - 9 * (1 - g), 2.6, w=3.1, shadow=SH) if g > .01 else None
     tag(S, "m70", ax + .4, ay + 4.3, 1.0, 5.6, 3, ez(t, 76.7, .7)); specks(S, 18, (-8, 22, -9, 9), 1, 7, .25, 3, t)
 def s13(S, t):

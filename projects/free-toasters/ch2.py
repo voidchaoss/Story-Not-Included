@@ -3,7 +3,7 @@ from lib import *
 A, B, C_, D, E, F = 16.72, 22.98, 32.42, 39.36, 43.92, 51.72
 T0, T1, T2, T3, T4, T5 = Through(A, 1.5), Through(B, 1.3), Through(C_, 1.3), Through(D, 1.2), Through(E, 1.3), Through(F, 1.4)
 def build():
-    label("closed", "Bank closed, 1933", "ink"); label("more1", "More", "paper", "hero"); label("more2", "And more", "paper", "hero", 4); label("three", "3%", "ink", "hero", 9); label("inter", "Interest", "red", "hero", 7); label("savings", "Savings", "paper"); label("brod", "Joseph Broderick"); label("brod2", "New York, 1934", "ink", seed=4)
+    label("closed", "Bank closed, 1933", "ink"); label("more1", "More", "paper", "hero"); label("more2", "And more", "paper", "hero", 4); label("three", "3%", "ink", "hero", 9); label("inter", "Interest", "red", "hero", 7); label("savings", "Savings", "paper"); label("wall", "Wall Street, photo 1927", "ink", seed=4)
 def s4(S, t):
     """Out of the dark of the slot: the crowd in front of a closed bank."""
     go = 16 * T1.out(t); i = (T0.inn(t) + 1 - T0.k) / (1 - T0.k); d = mix(zoom(6.2, 18.2, i), 16.6, ez(t, 18.4, 4.4, e=GLIDE))
@@ -54,7 +54,8 @@ def s8(S, t):
     inn = 15 * T4.inn(t); up = T5.out(t); rise_ = ez(t, 45.0, 6.6, e=GLIDE)
     S.camera(Cam(inn + drift(t, 9, .16), -1.2 + 2.4 * rise_ + drift(t, 10, .12) + 11 * up, 18.4 - 1.0 * rise_, 5 * up, 0, Track((E, 2), (45.6, 0), (51.7, -1))(t), focus=-3, ap=.4))
     cover(S, "wall27", -10, 18.4, 0, 1.5, tx=2, ty=7, fx=.42, fy=.5, extra=1.05); S.quad(S.white, 0, 0, -9.9, w=80, h=80, tint=(.01, .014, .02), op=.30 + .28 * ez(t, 46.2, .8))
-    a = ez(t, 44.5, .8) - ez(t, 46.2, .6); tag(S, "brod", 0, 3.6, -1, 8.6, -3, a); tag(S, "brod2", 1.0, 2.2, -.8, 6.4, 2, ez(t, 44.8, .8) - ez(t, 46.25, .6))
+    fall(S, 9.6, -9.8, 90, 24, .62, up=True); tag(S, "wall", -.3, -4.6, -.8, 7.4, 2, ez(t, 44.4, .8) - ez(t, 46.4, .6))
+    stack(S, t, [("New York's", "info", 5.6, 44.1), ("bank regulator", "info", 8.4, 44.35), ("Joseph Broderick", "voice", 10.2, 44.7), ("1934", "info", 3.0, 45.2)], 8.8, -3, out=46.4)
     stack(S, t, [("\u201cwe want", "info", 5.2, 46.6), ("no competition", "hero", 11.2, 46.95, dict(key=True)), ("on the basis of", "info", 7.2, 48.0), ("interest rates", "hero", 10.6, 48.55), ("again.\u201d", "voice", 6.6, 50.0)], 8.3, -3)
     S.quad(tex("crowdR"), 4.6, -9.6 - 1.5 * rise_, 4.5, w=8, blur=9); specks(S, 26, (-9, 9, -9, 14), 0, 7, .3, 2, t)
 def play(S, t): (s4 if t < B else s5 if t < C_ else s6 if t < D else s7 if t < E else s8)(S, t)

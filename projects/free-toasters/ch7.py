@@ -17,8 +17,9 @@ def s23(S, t):
     S.quad(tex("wallG"), 0, 0, -14, w=60, h=66, tint=(1.15, 1.0, .78)); glow(S, 1, 4, -13.5, 32, "#ffb566", .55)
     S.quad(tex("capitol"), 1.2, mix(-19, -9.0, ez(t, 164.3, 1.5)), -8, w=22, anchor=(.5, 1), shadow=SOFTSH, tint=(1.10, .97, .80)); fall(S, -8.4, -7.6, 70, 9, .7)
     stack(S, t, [("1980", "hero", 8.8, 165.45)], 9.4, -6, out=166.75); stack(S, t, [("phase out", "info", 6.6, 166.95), ("the ceilings", "hero", 11.0, 167.3)], 9.5, -6, out=168.5)
-    stack(S, t, [("deregulate", "hero", 11.4, 169.55), ("the banks", "voice", 7.6, 170.35)], 9.5, -6)
+    stack(S, t, [("deregulate", "hero", 11.4, 169.55), ("the banks", "voice", 7.6, 170.05)], 9.5, -6)
     if b > 0: S.quad(tex("bankA"), -3.6, mix(-20, -6.4, b), -4.4, w=9.4, anchor=(.5, 1), r=(0, 14, 0), shadow=SOFTSH, tint=(1.05, .94, .78)); S.quad(tex("bankB"), 3.8, mix(-22, -6.9, c), -3.4, w=8.8, anchor=(.5, 1), r=(0, -12, 0), shadow=SOFTSH, tint=(1.05, .94, .78))
+    table(S, "marble", -6.3, -3.0, 4.4, w=60, tint=(.52, .44, .32))
     S.ribbon(tex("red"), slack(t, 4.0, -1.2, s), .34, b=ez(t, 165.0, .9, e=GLIDE), shadow=(.05, -.22, 12, .5)); specks(S, 24, (-8, 24, -8, 12), 0, 7, .35, 3, t)
 def s24(S, t):
     """The gifts stand on the counter, each with a question on its tag. A magnifying glass goes from one to the next."""
@@ -29,7 +30,7 @@ def s24(S, t):
     stack(S, t, [("examiners checked", "info", 9.4, 176.3), ("every gift", "voice", 8.4, 177.0)], 9.2, -5.5)
     G = ((-3.5, -1.0, "q1", .15), (-.1, .4, "q2", -.3), (3.2, -.6, "q3", .1)); h = lambda x: max(0, 1 - abs(lx - x) / 1.7) ** .7 if t > 175.5 else 0
     S.quad(tex("umb"), 4.6, 1.2, -4.6, w=6.0, r=(0, 0, 14), shadow=SOFTSH); blob(S, -3.4, L + .1, -1.6, 6, 1.2, .55); S.quad(tex("tvset"), -3.5, L, -1.5, w=4.6, anchor=(.5, 1)); blob(S, 3.3, L + .05, -1.1, 4.6, 1.1, .55); S.quad(tex("hatbox"), 3.3, L, -1.0, w=3.9, anchor=(.5, 1)); toaster(S, -.1, stand(L, 4.4), .3, 4.4, shadow=None, floor=.55)
-    for i, (x, z, n, d) in enumerate(G): u = ez(t, 172.3 + .22 * i, .7); S.quad(tex(n), x + .4, L - .55 + d, z + 1.6, w=2.2 * (1 + .75 * h(x)) * max(u, .01), r=(0, 0, (-5, 4, -3)[i] + 3 * math.sin(t * 2 + i)), op=clamp(u * 3), shadow=(.2, -.28, 14, .45, -.4))
+    for i, (x, z, n, d) in enumerate(G): u = ez(t, 172.3 + .22 * i, .7); S.quad(tex(n), x + .4, L - .75 + d, z + 1.6, w=2.8 * (1 + .6 * h(x)) * max(u, .01), r=(0, 0, (-5, 4, -3)[i] + 3 * math.sin(t * 2 + i)), op=clamp(u * 3), shadow=(.2, -.28, 14, .45, -.4))
     if t > 175.5: S.quad(tex("lensG"), lx + 1.0, L + .15 + .25 * math.sin(t * 1.6), 3.2, w=11.6, r=(0, 0, 14), anchor=(.76, .43), flip=False, shadow=(.4, -.6, 30, .4, -1))
     specks(S, 22, (-8, 24, -8, 9), 1, 7, .3, 5, t)
 def play(S, t): (s23 if t < B else s24)(S, t)

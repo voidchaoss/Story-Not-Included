@@ -50,7 +50,7 @@ def toaster(S, x, y, z, w, pop=(0, 0), what="toastS", kind="toA", r=(0, 0, 0), f
         x0, y0, s = SLOTS[i]
         if heat > 0: S.quad(tex("glow"), m * (x0 + 245 * s - 585) * u, -(y0 + 90 - 573) * u, 0, w=640 * u, h=120 * u, r=(0, 0, -20 * m), tint=hexc("#ff7a1e"), op=.9 * heat, blend=1, M=M)
         if pop[i] > .001:
-            tx = tex(whats[i]); W, H = (v * s for v in PX[whats[i]]); rise_ = pop[i] * (H - 190); X = m * (x0 + W / 2 - 585) * u; Y = -(y0 + 46 - rise_ + H / 2 - 573) * u; S.quad(tx, X, Y, 0, w=W * u, **q)
+            tx = tex(whats[i]); W, H = (v * s for v in PX[whats[i]]); rise_ = pop[i] * (H - 190) * (1.28 if whats[i] == "billS" else 1); X = m * (x0 + W / 2 - 585) * u; Y = -(y0 + 46 - rise_ + H / 2 - 573) * u; S.quad(tx, X, Y, 0, w=W * u, **q)
         S.quad(tex(kind + layer), 0, 0, 0, w=w, **q)
     if heat > 0: S.quad(tex("glow"), 0, .55 * w, 0, w=1.5 * w, h=1.1 * w, tint=hexc("#ff7a1e"), op=.22 * heat, blend=1, M=M)
 def popup(t, t0, d=.42, over=.12):
@@ -78,7 +78,7 @@ def cap(role):
 def stack(S, t, rows, y, z, x=0, gap=.42, on="dark", out=None):
     """Lines of type under each other, the first one with its top at y. rows: (words, role, width, start[, options]). A voice line tucks up to the foot of the big word above it."""
     for i, (w, role, width, t0, *o) in enumerate(rows):
-        o = dict(o[0]) if o else {}; h = textw(w, role, width, height=o.get("height", 99)).em * cap(role); y -= h if i == 0 else h + (o.pop("gap", gap) if role != "voice" else o.pop("gap", -.12 * h)); o.pop("gap", None)
+        o = dict(o[0]) if o else {}; h = textw(w, role, width, height=o.get("height", 99)).em * cap(role); y -= h if i == 0 else h + o.pop("gap", gap if role != "voice" else -.10 * h if rows[i - 1][1] == "hero" else .20 * h); o.pop("gap", None)
         line(S, t, w, role, width, x + o.pop("dx", 0), y, z, t0, on=o.pop("on", on), out=o.pop("out", out), **o)
     return y
 def table(S, name, y, z0, z1, w=30, front=9, tint=(1, 1, 1), x=0):
