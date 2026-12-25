@@ -1,10 +1,16 @@
 """Set the words on the thumbnail picture, in the reference typography. Run: python make.py"""
 import os
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "../../../.claude/skills/video-production-workflow/assets/fonts")
 W, T, CREAM = 2160, 3840, (246, 236, 217)
-pic = Image.open(f"{H}/picture.webp").convert("RGB").resize((W, T), Image.LANCZOS)
+raw = np.asarray(Image.open(f"{H}/picture.webp").convert("RGB")).copy()
+# the small star at the bottom right, taken out at the user's request: blue paper from just above it, blended to the shading around the spot
+CX, CY, R, UP = 937, 1812, 56, 150
+m = np.zeros((2 * R + 9,) * 2, np.uint8); cv2.circle(m, (R + 4, R + 4), R, 255, -1); k = R + 4
+raw = cv2.seamlessClone(raw[CY - UP - k:CY - UP + k + 1, CX - k:CX + k + 1].copy(), raw, m, (CX, CY), cv2.NORMAL_CLONE)
+pic = Image.fromarray(raw).resize((W, T), Image.LANCZOS)
 
 def line(words, font, width=None, height=None, base=0, x=None):
     """Ink of one line: fitted to a width, or to a capital height, standing on the baseline."""
