@@ -1,7 +1,7 @@
 # Channel introduction: Story Not Included
 
-**Stage now:** 3 Script, version 1 sent 2026-12-25
-**Waiting for:** script approval, voice choice, music choice
+**Stage now:** 3 Script, approved 2026-12-25. Production starts when the voiceover arrives
+**Waiting for:** the user's voiceover (WAV) and music track (instrumental, 35 s or longer)
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ One row for each version shown. Result is "approved" or "changes asked", with th
 
 | Checkpoint | Version shown, date | Result, in the user's words |
 |---|---|---|
-| Script | version 1, 2026-12-25, the user's words unchanged | |
+| Script | version 1, 2026-12-25, the user's words unchanged | approved 2026-12-25: "Approved, I make both" |
 | Rough preview | | |
 | Final video | | |
 | Publishing package | | |
@@ -25,8 +25,8 @@ Asked together with the script approval. "Own" means the user makes and sends it
 
 | | Choice: own / built-in | Chosen on, in the user's words | File, and its state |
 |---|---|---|---|
-| Voice | | | |
-| Music | | | |
+| Voice | own | 2026-12-25: "Approved, I make both" | not received yet |
+| Music | own, from the Suno prompt in `script.md` 4 | 2026-12-25: "Approved, I make both" | not received yet. Remind once if the voice comes without it |
 
 Built-in voice: which `voices/N.wav`, so that later films can keep the same narrator:
 
