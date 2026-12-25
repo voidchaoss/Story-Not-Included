@@ -65,6 +65,7 @@ Built-in voice: which `voices/N.wav`, so that later films can keep the same narr
 - Final film: 26.4 s, 1080 x 1920, 30 fps, with sound, sent to the user on 2026-12-25. Not in the repository. To make it again: `mix.py`, then `render.py final`
 - `publish.md`: two thumbnail prompts, title with alternatives, description with the required credits, tags, hashtags, pinned comment, settings, share text
 - `captions.srt`: captions
+- `thumbnail/thumbnail.jpg`: finished thumbnail, 2160 x 3840. Picture sent by the user on 2026-12-25 (made with an AI tool, its small star mark left in), words set by `thumbnail/make.py`
 - `stills/`: seven frames from the film
 - `script.md`, `research.md`, `CREDITS.md`, `audio/CREDITS.md`: script, sources and rights
 

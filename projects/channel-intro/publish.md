@@ -1,4 +1,6 @@
 # Publishing package: channel introduction, version 1
+**Thumbnail: finished, `thumbnail/thumbnail.jpg`, 2160 x 3840.** The picture was made by the user with an AI image tool from the main prompt below, the words were set here by `thumbnail/make.py`.
+
 Made from the finished film, 2026-12-25. 26 seconds, vertical, so YouTube treats it as a Short.
 
 ## 1. Thumbnail prompt
@@ -120,7 +122,7 @@ Be honest: do you still have the lid? And if you know who sold it to your family
 | Language | English, also for the captions |
 | Captions | Upload `captions.srt` |
 | Made for kids | No. The box is a cartoon, but the film talks to adults who remember the bowl |
-| AI use | Recommended answer: No. The pictures are real photographs and your own artwork, moved as an obvious paper collage, with nothing generated. YouTube asks for a Yes when AI music is the main focus of the video, and here it is background. Answer Yes if the voice imitates a real person other than you |
+| AI use | Recommended answer: No. The pictures are real photographs and your own artwork, moved as an obvious paper collage, with nothing in the film generated. The thumbnail picture was made with an AI tool, and YouTube does not ask for a Yes for that. It does ask for a Yes when AI music is the main focus of the video, and here it is background. Answer Yes if the voice imitates a real person other than you |
 | Chapters | None. They are not for a film this short |
 | Related video | Link your first full episode here as soon as it is online |
 | Playlist | "Start here" |
