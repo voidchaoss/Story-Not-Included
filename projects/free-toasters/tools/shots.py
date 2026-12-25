@@ -4,7 +4,8 @@ SK = os.path.abspath("../../.claude/skills/video-production-workflow/scripts"); 
 import audit
 m, kit, words, pics = audit.watch("."); C = json.load(open("assets/raw/credits.json")); O = json.load(open("assets/pictures.json")); cuts = [0, *m.CUTS, m.DUR]
 def src(name):
-    path = kit._SPEC[name][0] if name in kit._SPEC else ""; key = next((k for k in O if str(path).endswith(k)), None); return key and O[key]
+    path = str(kit._SPEC[name][0] or "") if name in kit._SPEC else ""
+    return next((v for k, v in O.items() if path and path in (k, os.path.splitext(k)[0])), None)
 def scene_type(a, b): return [w for (w, r), L in sorted(words.items(), key=lambda q: q[1][0][0]) if a + .3 <= L[0][0] < b - .2 and not re.fullmatch(r"\$[\d,]+", w)]
 rows = []; used = collections.OrderedDict()
 for n, (a, b) in enumerate(zip(cuts, cuts[1:]), 1):

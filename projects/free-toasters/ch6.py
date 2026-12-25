@@ -3,7 +3,7 @@ from lib import *
 A, B, C_, D, E, F = 119.42, 129.52, 140.86, 149.36, 159.72, 164.40
 T0, T1, T2, T3, T4, T5 = Through(A, 1.3), Through(B, 1.3), Through(C_, 1.3), Through(D, 1.3), Through(E, 1.3), Through(F, 1.4)
 def build():
-    label("p500", "$500", "paper", "hero"); label("lmax", "Highest legal rate", "ink"); label("p10k", "$10,000", "paper", "hero", 4); label("q500", "$500", "paper", "hero", 6); label("s81", "Another seniors' group, 1981", "ink", seed=3); label("s72", "Committee room, photo 1972", "ink", seed=3)
+    label("p500", "$500", "paper", "hero"); label("lmax", "Highest legal rate", "ink"); label("p10k", "$10,000", "paper", "hero", 4); label("q500", "$500", "paper", "hero", 6); label("s81", "Another seniors' group, 1981", "ink", seed=3); label("s72", "Congressman Wright Patman, 1972", "ink", seed=3)
     cutbill("bill87", .87)
 def s18(S, t):
     """A kitchen counter at home. Five hundred dollars, and the best rate the law allowed."""
@@ -20,7 +20,7 @@ def s19(S, t):
     cover(S, "aisle76", -11, 19, 0, 1.0, tx=8, ty=5, fx=.50, fy=.52, extra=1.0, blur=3.5 * p); S.quad(S.white, 0, 0, -10.9, w=90, h=80, tint=(.012, .018, .024), op=.34 + .22 * p)
     v = Track((129.9, 500), (132.9, 869, GLIDE))(t); a = ez(t, 129.75, .6) - ez(t, 133.7, .5)
     if a > .01: stack(S, t, [("by 1978, almost", "info", 8.8, 129.85)], 8.9, -3, out=133.7); S.word(text(f"${v if v < 868.5 else 870:,.0f}", "hero", 3.7), 0, 4.6, -3, tint=hexc(CREAM), op=a, blur=(1 - a) * 14, shadow=(.1, -.16, 20, .65))
-    stack(S, t, [("but prices", "info", 6.6, 134.1), ("doubled", "hero", 10.6, 134.7, dict(key=True))], 8.9, -3, out=136.2)
+    stack(S, t, [("but prices", "info", 6.6, 134.1), ("doubled", "hero", 9.6, 134.7, dict(key=True))], 8.9, -3, out=136.2)
     stack(S, t, [("your savings now buy", "info", 9.2, 136.4), ("13% less", "hero", 9.4, 137.35, dict(key=True))], 8.3, -3)
     b = ez(t, 129.6, 1.1); y = -3.0 + .2 * math.sin(t * .9); w = 9.4; r = (0, 0, -3 + drift(t, 9, 1.2)); q = dict(w=w, r=r, shadow=SH, sat=.75); S.quad(tex("bill87L"), 0, y - 10 * (1 - b), .4, **q); S.quad(tex("bill87R"), .9 * cut, y - 10 * (1 - b) - 9 * cut * cut, .4 + 1.5 * cut, **{**q, "r": (30 * cut, 0, r[2] - 34 * cut)})
     specks(S, 24, (-8, 24, -14, 9), 1, 7, .3, 7, t)
@@ -51,7 +51,8 @@ def s22(S, t):
     inn = 16 * T4.inn(t); go = T5.out(t)
     S.camera(Cam(inn + drift(t, 1, .16), drift(t, 2, .12) - 9 * go, 18.2 - 1.6 * ez(t, 160, 4.4, e=GLIDE), 0, 0, Track((E, 2), (161.4, 0), (164.4, -.8))(t), focus=-.6, ap=.45))
     cover(S, "hear72", -9, 18, 0, 1.4, tx=8, ty=5, fx=.36, fy=.42, extra=1.0); fall(S, -9.5, -8.5, 60, 13, .75); fall(S, 8.4, -8.4, 60, 19, .8, up=True)
+    blob(S, 0, 5.1, -6.3, 17, 6.5, .8 * ez(t, 162.1, .7))
     stack(S, t, [("their lawyer", "info", 7.0, 160.25), ("same man", "hero", 9.6, 161.05), ("same toasters", "voice", 9.0, 162.3, dict(key=True))], 9.6, -6)
-    S.quad(tex("patman"), 5.6, -1.2, -4.6, h=12.5, shadow=SOFTSH); S.quad(tex("toB"), -4.7, -2.5, -2.6, w=3.5, r=(0, 0, 4), shadow=SH); toaster(S, 3.0, -2.6, -1.6, 4.6, (popup(t, 162.75), popup(t, 162.8)), kind="toG", flip=True)
+    S.quad(tex("patman"), 5.6, -1.2, -4.6, h=12.5, shadow=SOFTSH); tag(S, "s72", -1.15, 2.75, -4.7, 7.8, -2, ez(t, 160.45, .7), .8); S.quad(tex("toB"), -4.7, -2.5, -2.6, w=3.5, r=(0, 0, 4), shadow=SH); toaster(S, 3.0, -2.6, -1.6, 4.6, (popup(t, 162.75), popup(t, 162.8)), kind="toG", flip=True)
     toaster(S, -1.0, -3.6, .3, 5.4, (popup(t, 162.55), popup(t, 162.6)), kind="toA"); toaster(S, 3.4, -6.6, 2.2, 5.0, (popup(t, 162.95), popup(t, 163.0)), kind="toO", flip=True); specks(S, 24, (-8, 24, -12, 9), 0, 7, .3, t=t)
 def play(S, t): (s18 if t < B else s19 if t < C_ else s20 if t < D else s21 if t < E else s22)(S, t)
